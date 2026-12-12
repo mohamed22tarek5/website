@@ -248,6 +248,17 @@ const tools = [
   },
   {
     category: 'circuits',
+    badge: 'Digital Logic',
+    title: 'Boolean Simplifier & K-Map',
+    desc: 'Simplify Boolean functions (2–8 variables) into minimal SOP & POS forms via Quine–McCluskey with interactive K-map, truth table, logic circuit, and Verilog HDL.',
+    tag: 'K-Map • SOP/POS • Verilog',
+    href: '/sites/kmap-boolean-simplifier.html',
+    cta: 'Launch Solver',
+    svg: '<path d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm88 64v64H64V96h88zm56 0h88v64H208V96zm240 0v64H352V96h96zM64 216h88v80H64V216zm232 0v80H208V216h88zm56 0h96v80H352V216zM152 352v64H64V352h88zm56 0h88v64H208V352zm240 0v64H352V352h96z"/>',
+    viewBox: '0 0 512 512'
+  },
+  {
+    category: 'circuits',
     badge: 'Circuits',
     title: 'Electrical System Calculator',
     desc: 'Comprehensive calculator for single-phase and three-phase AC systems, power factor, apparent power, and impedance.',
@@ -411,6 +422,28 @@ const tools = [
     desc: 'Primary/secondary voltage, current, turns ratio, and impedance transformation for step-up/down transformers.',
     tag: 'Np/Ns & Impedance',
     href: '/sites/transformer-turns-calculator.html',
+    cta: 'Launch Calculator',
+    svg: '<path d="M0 256L224 0 160 208h176L80 512 160 288H0z"/>',
+    viewBox: '0 0 384 512'
+  },
+  {
+    category: 'power',
+    badge: 'Power & Billing',
+    title: 'Appliance Electricity & Bill Calculator',
+    desc: 'Calculate monthly kWh consumption, peak load watts, appliance share breakdown, and electricity bills with Egypt residential tiered tariffs.',
+    tag: 'kWh • Egypt Tariffs',
+    href: '/sites/appliance-electricity-calculator.html',
+    cta: 'Launch Calculator',
+    svg: '<path d="M0 256L224 0 160 208h176L80 512 160 288H0z"/>',
+    viewBox: '0 0 384 512'
+  },
+  {
+    category: 'power',
+    badge: 'Power & Billing',
+    title: 'Egypt Electricity Bill Calculator',
+    desc: 'Calculate monthly electricity bills from kWh or two meter readings using August 2026 residential tiers, service fees, and cliff-jump savings alerts.',
+    tag: 'Bill • Meter • Tiers',
+    href: '/sites/electricity-bill-calculator.html',
     cta: 'Launch Calculator',
     svg: '<path d="M0 256L224 0 160 208h176L80 512 160 288H0z"/>',
     viewBox: '0 0 384 512'

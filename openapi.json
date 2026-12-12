@@ -298,6 +298,42 @@
           }
         }
       }
+    },
+    "/sites/kmap-boolean-simplifier.html": {
+      "get": {
+        "operationId": "kmapBooleanSimplifier",
+        "summary": "Boolean Logic Simplifier & Karnaugh Map (K-map) Calculator",
+        "description": "Simplify Boolean expressions and K-maps (2 to 8 variables) into minimal SOP and POS forms using Quine-McCluskey with interactive K-map, truth table, SVG logic circuit, and Verilog HDL.",
+        "responses": {
+          "200": {
+            "description": "Calculator page"
+          }
+        }
+      }
+    },
+    "/sites/appliance-electricity-calculator.html": {
+      "get": {
+        "operationId": "applianceElectricityCalculator",
+        "summary": "Appliance Electricity Consumption & Bill Calculator",
+        "description": "Calculate monthly kWh consumption, peak simultaneous wattage, appliance consumption ranking, and estimated electricity bill using Egypt residential tiered tariffs or a custom flat rate.",
+        "responses": {
+          "200": {
+            "description": "Calculator page"
+          }
+        }
+      }
+    },
+    "/sites/electricity-bill-calculator.html": {
+      "get": {
+        "operationId": "electricityBillCalculator",
+        "summary": "Egypt Electricity Bill Calculator",
+        "description": "Calculate monthly Egypt residential electricity bill from kWh consumption or meter readings with August 2026 tiered breakdown, customer service fees, and cliff savings alerts.",
+        "responses": {
+          "200": {
+            "description": "Calculator page"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

@@ -1,39 +1,1359 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="canonical" href="https://mohamed-tarek-abdelhady.vercel.app/sites/555-timer-calculator.html">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>555 Timer Calculator | Mohamed Tarek Abdelhady</title>
-  <meta name="description" content="Free 555 timer calculator: astable frequency & duty cycle, monostable pulse width, and bistable flip-flop latch with interactive logic simulator and practical checks.">
-  <meta name="author" content="Mohamed Tarek Abdelhady"><meta name="robots" content="index, follow"><meta name="theme-color" content="#0a0e1a">
-  <meta property="og:type" content="website"><meta property="og:title" content="555 Timer Calculator | Mohamed Tarek Abdelhady">
-  <meta property="og:description" content="Astable frequency + duty, monostable pulse width, and bistable flip-flop latch for NE555."><meta property="og:image" content="https://mohamed-tarek-abdelhady.vercel.app/photo.jpg">
+  <meta name="description" content="Free 555 timer calculator: astable frequency &amp; duty cycle, monostable pulse width, and bistable flip-flop latch with interactive logic simulator and practical checks.">
+  <meta name="author" content="Mohamed Tarek Abdelhady">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0e1a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="555 Timer Calculator | Mohamed Tarek Abdelhady">
+  <meta property="og:description" content="Free 555 timer calculator: astable frequency &amp; duty cycle, monostable pulse width, and bistable flip-flop latch with interactive logic simulator and practical checks.">
+  <meta property="og:image" content="https://mohamed-tarek-abdelhady.vercel.app/photo.jpg">
   <meta property="og:image:width" content="851">
   <meta property="og:image:height" content="1134">
   <meta property="og:image:alt" content="Mohamed Tarek Abdelhady — Communication Engineer">
-  <meta property="og:url" content="https://mohamed-tarek-abdelhady.vercel.app/sites/555-timer-calculator.html"><meta property="og:updated_time" content="2026-11-15T00:00:00+02:00">
-  <meta property="article:modified_time" content="2026-11-15T00:00:00+02:00">
+  <meta property="og:url" content="https://mohamed-tarek-abdelhady.vercel.app/sites/555-timer-calculator.html">
+  <meta property="og:updated_time" content="2026-12-12T00:00:00+02:00">
+  <meta property="article:modified_time" content="2026-12-12T00:00:00+02:00">
   <meta property="og:site_name" content="Mohamed Tarek Abdelhady Portfolio">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="555 Timer Calculator | Mohamed Tarek Abdelhady">
-  <meta name="twitter:description" content="Astable frequency + duty, monostable pulse width, and bistable flip-flop latch for NE555."><meta name="twitter:image" content="https://mohamed-tarek-abdelhady.vercel.app/photo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="555 Timer Calculator | Mohamed Tarek Abdelhady">
+  <meta name="twitter:description" content="Free 555 timer calculator: astable frequency &amp; duty cycle, monostable pulse width, and bistable flip-flop latch with interactive logic simulator and practical checks.">
+  <meta name="twitter:image" content="https://mohamed-tarek-abdelhady.vercel.app/photo.jpg">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="M. Tarek">
-  <meta name="application-name" content="M. Tarek">
+  <meta name="apple-mobile-web-app-title" content="555 Timer Calculator">
+  <meta name="application-name" content="555 Timer Calculator">
   <meta name="msapplication-TileColor" content="#0a0e1a">
   <meta name="msapplication-TileImage" content="/mstile-150x150.png">
   <meta name="msapplication-config" content="/browserconfig.xml">
-  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="/icon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icon.png" type="image/png" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"555 Timer Calculator","description":"Astable, monostable, and bistable NE555 timer calculator with interactive latch simulator.","url":"https://mohamed-tarek-abdelhady.vercel.app/sites/555-timer-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","author":{"@type":"Person","name":"Mohamed Tarek Abdelhady","url":"https://mohamed-tarek-abdelhady.vercel.app"}}</script>
+  <link rel="stylesheet" href="mta-chrome.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "555 Timer Calculator",
+  "description": "Free 555 timer calculator: astable frequency & duty cycle, monostable pulse width, and bistable flip-flop latch with interactive logic simulator and practical checks.",
+  "url": "https://mohamed-tarek-abdelhady.vercel.app/sites/555-timer-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "author": {
+    "@type": "Person",
+    "name": "Mohamed Tarek Abdelhady",
+    "url": "https://mohamed-tarek-abdelhady.vercel.app"
+  }
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mohamed-tarek-abdelhady.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://mohamed-tarek-abdelhady.vercel.app/tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "555 Timer Calculator",
+      "item": "https://mohamed-tarek-abdelhady.vercel.app/sites/555-timer-calculator.html"
+    }
+  ]
+}</script>
   <style>
-    :root{--bg:#0a0e1a;--bg2:#0f1322;--card:#161b2e;--acc:#3b82f6;--txt:#f1f5f9;--mut:#94a3b8;--mut2:#64748b;--br:rgba(255,255,255,.08);--ok:#22c55e;--warn:#f59e0b;--err:#ef4444;--r:14px;--mono:'JetBrains Mono',monospace}
-    [data-theme="light"]{--bg:#f8fafc;--bg2:#f1f5f9;--card:#fff;--txt:#0f172a;--mut:#475569;--mut2:#94a3b8;--br:rgba(0,0,0,.1)}
+    :root {
+      --bg: #0a0e1a;
+      --bg2: #0f1322;
+      --bg3: #141829;
+      --card: #161b2e;
+      --card2: #1c2240;
+      --acc: #3b82f6;
+      --acc-hover: #2563eb;
+      --acc-subtle: rgba(59, 130, 246, 0.12);
+      --acc-border: rgba(59, 130, 246, 0.35);
+      --txt: #f1f5f9;
+      --mut: #94a3b8;
+      --mut2: #64748b;
+      --br: rgba(255, 255, 255, 0.08);
+      --br-hover: rgba(255, 255, 255, 0.16);
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --cyan: #06b6d4;
+      --purple: #8b5cf6;
+      --r: 14px;
+      --r-sm: 8px;
+      --mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #06b6d4 55%, #8b5cf6 100%);
+      --gradient-glow: radial-gradient(circle at top center, rgba(59, 130, 246, 0.18) 0%, transparent 70%);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg2: #f1f5f9;
+      --bg3: #e2e8f0;
+      --card: #ffffff;
+      --card2: #f8fafc;
+      --acc: #2563eb;
+      --acc-hover: #1d4ed8;
+      --acc-subtle: rgba(37, 99, 235, 0.08);
+      --acc-border: rgba(37, 99, 235, 0.25);
+      --txt: #0f172a;
+      --mut: #475569;
+      --mut2: #94a3b8;
+      --br: rgba(0, 0, 0, 0.09);
+      --br-hover: rgba(0, 0, 0, 0.16);
+      --gradient-glow: radial-gradient(circle at top center, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: var(--gradient-glow);
+      background-attachment: fixed;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* Chrome bar tweaks for bilingual toggle */
+    .mta-bar-in {
+      direction: ltr;
+    }
+    .mta-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .lang-toggle-btn {
+      height: 42px;
+      padding: 0 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #161b2e;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .lang-toggle-btn:hover {
+      color: #60a5fa;
+      border-color: rgba(59, 130, 246, 0.45);
+      transform: translateY(-1px);
+    }
+    [data-theme="light"] .lang-toggle-btn {
+      background: #ffffff;
+      border-color: rgba(0, 0, 0, 0.1);
+      color: #0f172a;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      padding-top: 0.5rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      background: var(--acc-subtle);
+      border: 1px solid var(--acc-border);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--acc);
+      margin-bottom: 0.9rem;
+    }
+
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--acc);
+      box-shadow: 0 0 8px var(--acc);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+      line-height: 1.25;
+    }
+
+    .hero .grad {
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: var(--mut);
+      font-size: 0.96rem;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--acc-border);
+      border-radius: var(--r);
+      padding: 1.1rem 1.35rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-card::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 4px;
+      background: var(--gradient-accent);
+    }
+
+    .summary-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--acc);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-card p {
+      font-size: 0.9rem;
+      color: var(--mut);
+    }
+
+    .summary-card code {
+      font-family: var(--mono);
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      padding: 0.1rem 0.4rem;
+      border-radius: 5px;
+      color: var(--cyan);
+      font-size: 0.85em;
+    }
+
+    /* Cards & Grids */
+    .card, .content-card, .history-card {
+      background: var(--card);
+      border: 1px solid var(--br);
+      border-radius: var(--r);
+      padding: 1.4rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .card h2, .content-card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--txt);
+      border-bottom: 1px solid var(--br);
+      padding-bottom: 0.7rem;
+    }
+
+    .card h2 i, .content-card h2 i {
+      color: var(--acc);
+    }
+
+    .calc-input-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 0.8fr 1fr;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    @media (max-width: 820px) {
+      .calc-input-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label.lbl {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--txt);
+      margin-bottom: 0.4rem;
+    }
+
+    label.lbl .opt {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--mut2);
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      color: var(--txt);
+      font-size: 0.95rem;
+      font-family: var(--mono);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    select {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--acc);
+      box-shadow: 0 0 0 3px var(--acc-subtle);
+    }
+
+    .input-error-banner {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--r-sm);
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: var(--err);
+      font-size: 0.86rem;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .input-error-banner.show {
+      display: flex;
+    }
+
+    .input-warn-banner {
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--r-sm);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--warn);
+      font-size: 0.84rem;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .input-warn-banner.show {
+      display: flex;
+    }
+
+    /* Presets & Empty Map Rows */
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.95rem;
+    }
+
+    .presets-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--mut);
+      margin-inline-end: 0.25rem;
+    }
+
+    .preset-btn {
+      padding: 0.34rem 0.7rem;
+      border-radius: 8px;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      color: var(--txt);
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: var(--mono);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .preset-btn.text-pill {
+      font-family: inherit;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--acc-subtle);
+      border-color: var(--acc);
+      color: var(--acc);
+    }
+
+    /* Action Toolbar */
+    .btn-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--br);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .action-btn {
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--br);
+      background: var(--bg2);
+      color: var(--txt);
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 150ms ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--acc);
+      color: var(--acc);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.primary {
+      background: var(--acc);
+      border-color: var(--acc);
+      color: #ffffff;
+    }
+
+    .action-btn.primary:hover {
+      background: var(--acc-hover);
+      color: #ffffff;
+    }
+
+    /* Results Summary Grid */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .res-cell {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      transition: border-color 150ms ease;
+    }
+
+    .res-cell.highlight {
+      border-color: var(--acc-border);
+      background: linear-gradient(135deg, var(--acc-subtle), var(--bg2));
+    }
+
+    .res-cell.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .res-cell small {
+      font-size: 0.78rem;
+      color: var(--mut);
+      font-weight: 600;
+    }
+
+    .res-cell b {
+      font-family: var(--mono);
+      font-size: 1.08rem;
+      color: var(--txt);
+      word-break: break-word;
+    }
+
+    .res-cell.highlight b {
+      color: var(--cyan);
+      font-size: 1.15rem;
+    }
+
+    .res-cell-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .copy-mini {
+      background: var(--bg3);
+      border: 1px solid var(--br);
+      color: var(--mut);
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-family: inherit;
+    }
+
+    .copy-mini:hover {
+      color: var(--acc);
+      border-color: var(--acc);
+    }
+
+    /* SOP / POS Segmented Switch */
+    .mode-switch-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: 10px;
+      padding: 0.25rem;
+      gap: 0.25rem;
+    }
+
+    .seg-tab {
+      padding: 0.45rem 1rem;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--mut);
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .seg-tab.active {
+      background: var(--acc);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
+    }
+
+    /* Two-column middle section: K-map + Circuit */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+
+    @media (max-width: 920px) {
+      .visual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .visual-grid > .card {
+      margin-bottom: 0;
+    }
+
+    /* K-Map Container */
+    .kmap-planes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.35rem;
+      direction: ltr;
+    }
+
+    .kmap-plane-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .kmap-plane-title {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .kmap-grid-wrap {
+      display: inline-grid;
+      align-items: center;
+      gap: 0;
+      user-select: none;
+    }
+
+    .kmap-corner {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--acc);
+      padding: 0.35rem 0.55rem;
+      text-align: center;
+      border-bottom: 1px solid var(--br-hover);
+      border-right: 1px solid var(--br-hover);
+      background: var(--bg2);
+      border-top-left-radius: 8px;
+    }
+
+    .kmap-col-hdr {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--mut);
+      text-align: center;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--br-hover);
+      background: var(--bg2);
+    }
+
+    .kmap-col-hdr:last-of-type {
+      border-top-right-radius: 8px;
+    }
+
+    .kmap-row-hdr {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--mut);
+      text-align: center;
+      padding: 0 0.55rem;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--br-hover);
+      background: var(--bg2);
+    }
+
+    .kmap-matrix {
+      position: relative;
+      display: grid;
+      background: var(--bg2);
+      border: 1px solid var(--br-hover);
+      border-bottom-right-radius: 8px;
+      overflow: hidden;
+    }
+
+    .kmap-cell {
+      width: 64px;
+      height: 58px;
+      border: 1px solid var(--br);
+      background: transparent;
+      color: var(--txt);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      transition: background 120ms ease, transform 80ms ease;
+    }
+
+    @media (max-width: 480px) {
+      .kmap-cell {
+        width: 54px;
+        height: 50px;
+      }
+      .kmap-row-hdr {
+        height: 50px;
+      }
+    }
+
+    .kmap-cell:hover {
+      background: var(--acc-subtle);
+    }
+
+    .kmap-cell .kval {
+      font-size: 1.2rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .kmap-cell[data-val="1"] .kval {
+      color: var(--ok);
+    }
+
+    .kmap-cell[data-val="0"] .kval {
+      color: var(--mut2);
+    }
+
+    .kmap-cell[data-val="X"] .kval {
+      color: var(--warn);
+    }
+
+    .kmap-cell .kidx {
+      position: absolute;
+      bottom: 3px;
+      right: 5px;
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--mut2);
+      z-index: 2;
+    }
+
+    .kmap-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .kmap-group-rect {
+      position: absolute;
+      border-width: 2.5px;
+      border-style: solid;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
+
+    .kmap-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      direction: ltr;
+    }
+
+    .kmap-legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--bg2);
+      border: 1.5px solid;
+    }
+
+    .kmap-legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .kmap-note {
+      text-align: center;
+      padding: 1.25rem;
+      background: var(--bg2);
+      border: 1px dashed var(--br-hover);
+      border-radius: var(--r-sm);
+      color: var(--mut);
+      font-size: 0.88rem;
+    }
+
+    /* Circuit Diagram */
+    .circuit-box {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      padding: 0.85rem;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circuit-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .ic-summary {
+      margin-top: 0.9rem;
+      padding: 0.75rem 1rem;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      font-size: 0.86rem;
+      color: var(--mut);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .ic-chips-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .ic-badge {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--acc-subtle);
+      border: 1px solid var(--acc-border);
+      color: var(--acc);
+    }
+
+    /* Collapsible / Section Tables */
+    .section-toggle-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      direction: ltr;
+    }
+
+    table.calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    table.calc-table th {
+      padding: 0.65rem 0.8rem;
+      background: var(--bg2);
+      color: var(--mut);
+      font-weight: 700;
+      border-bottom: 1px solid var(--br);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    table.calc-table td {
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1px solid var(--br);
+      font-family: var(--mono);
+      color: var(--txt);
+    }
+
+    table.calc-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.calc-table tr:hover td {
+      background: var(--bg2);
+    }
+
+    .tt-btn {
+      min-width: 34px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--br);
+      background: var(--bg3);
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tt-btn[data-val="1"] { color: var(--ok); border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.1); }
+    .tt-btn[data-val="0"] { color: var(--mut2); }
+    .tt-btn[data-val="X"] { color: var(--warn); border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.1); }
+
+    /* Quine-McCluskey Steps */
+    .qm-step-block {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+    }
+
+    .qm-step-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--txt);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .qm-rounds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .qm-round-card {
+      background: var(--card);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+    }
+
+    .qm-round-card h4 {
+      padding: 0.55rem 0.85rem;
+      background: var(--bg3);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cyan);
+      border-bottom: 1px solid var(--br);
+    }
+
+    .qm-status-merged {
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .qm-status-pi {
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .qm-epi-row {
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    /* Verilog Code Boxes */
+    .code-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 780px) {
+      .code-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .code-panel {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .code-panel-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.9rem;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--br);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--txt);
+    }
+
+    .code-panel pre {
+      padding: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--cyan);
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      margin: 0;
+      flex: 1;
+    }
+
+    /* Reference / Method / FAQ */
+    .info-list {
+      margin-inline-start: 1.25rem;
+      color: var(--mut);
+      font-size: 0.9rem;
+    }
+    .info-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    .formula-box {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--cyan);
+      direction: ltr;
+      text-align: center;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .faq-item {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 0.9rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+    }
+
+    .faq-question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item[open] .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-question i {
+      color: var(--acc);
+      transition: transform 200ms ease;
+    }
+
+    .faq-answer {
+      padding: 0 1.1rem 0.95rem;
+      color: var(--mut);
+      font-size: 0.88rem;
+    }
+
+    /* Saved History */
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--br);
+      padding-bottom: 0.75rem;
+    }
+
+    .history-header h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      background: var(--bg3);
+      border: 1px solid var(--br);
+      color: var(--mut);
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 150ms ease;
+    }
+
+    .btn-sm:hover {
+      color: var(--txt);
+      border-color: var(--acc);
+    }
+
+    .btn-sm.del:hover {
+      color: var(--err);
+      border-color: var(--err);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      font-size: 0.85rem;
+    }
+
+    .history-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .history-meta strong {
+      color: var(--txt);
+      font-family: var(--mono);
+    }
+
+    .history-meta span {
+      color: var(--mut2);
+      font-size: 0.75rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--mut2);
+      font-size: 0.88rem;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--br-hover);
+      border-radius: var(--r);
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--br);
+      padding-bottom: 0.7rem;
+    }
+
+    .close-modal-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      color: var(--mut);
+      cursor: pointer;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .tool-tile {
+      display: block;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      padding: 0.9rem;
+      text-decoration: none;
+      color: var(--txt);
+      transition: all 150ms ease;
+    }
+
+    .tool-tile:hover {
+      border-color: var(--acc-border);
+      background: var(--card2);
+      transform: translateY(-2px);
+    }
+
+    .tool-tile-header {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 0.3rem;
+      color: var(--acc);
+    }
+
+    .tool-tile p {
+      font-size: 0.8rem;
+      color: var(--mut);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--card2);
+      border: 1px solid var(--acc-border);
+      color: var(--txt);
+      padding: 0.8rem 1.2rem;
+      border-radius: var(--r-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      transform: translateY(100px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 250ms ease, opacity 250ms ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Print Styles */
+    .print-header {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .mta-bar, .mta-foot, .btn-toolbar, .presets-row, .modal-overlay, .toast, .copy-mini, .btn-sm, .seg-tabs {
+        display: none !important;
+      }
+      .print-header {
+        display: block !important;
+        border-bottom: 2px solid #000;
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+      }
+      .card, .summary-card, .content-card, .history-card, .res-cell, .qm-step-block, .qm-round-card {
+        background: #ffffff !important;
+        border: 1px solid #ccc !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+      .kmap-cell, .kmap-corner, .kmap-col-hdr, .kmap-row-hdr, .kmap-matrix {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #999 !important;
+      }
+    }
+  
+
+    :root{--bg:#0a0e1a;--bg2:#0f1322;--card:#161b2e;--acc:#3b82f6;--txt:#f1f5f9;--mut:#94a3b8;--mut2:#64748b;--br:rgba(255,255,255,.08);--ok:#22c55e;--warn:#f59e0b;--err:#ef4444;--r:14px;--mono:'JetBrains Mono',monospace;--sch-wire:#cbd5e1;--sch-ic-bg:#11172a;--sch-ic-stroke:#e2e8f0;--sch-lbl:#f59e0b;--sch-pin:#cbd5e1;--sch-txt:#f8fafc}
+    [data-theme="light"]{--bg:#f8fafc;--bg2:#f1f5f9;--card:#fff;--txt:#0f172a;--mut:#475569;--mut2:#94a3b8;--br:rgba(0,0,0,.1);--sch-wire:#334155;--sch-ic-bg:#f8fafc;--sch-ic-stroke:#1e293b;--sch-lbl:#d97706;--sch-pin:#334155;--sch-txt:#0f172a}
     *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}
     .wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem 4rem}
     header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--br)}.back:hover{color:var(--acc)}
@@ -53,22 +1373,61 @@
     .bar{height:26px;border-radius:8px;overflow:hidden;display:flex;border:1px solid var(--br);margin-top:.8rem}.bar div{height:100%}.bh{background:var(--acc)}.bl{background:repeating-linear-gradient(45deg,#334155,#334155 6px,#1e293b 6px,#1e293b 12px)}
     .note{margin-top:.9rem;font-size:.85rem;color:var(--mut);background:var(--bg2);border:1px dashed var(--br);border-radius:10px;padding:.75rem .9rem}
     .formula{font-family:var(--mono);font-size:.82rem;background:var(--bg2);border:1px solid var(--br);padding:.7rem .9rem;border-radius:10px;margin-top:1rem;color:var(--mut)}
+    .schem-card{margin-top:1.2rem;padding:1.2rem 1.4rem}
+    .schem-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
+    .schem-hdr h2{margin:0}
+    .schem-badge{font-family:var(--mono);font-size:.76rem;font-weight:700;color:var(--acc);background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);padding:.25rem .65rem;border-radius:999px}
+    .schem-wrap{background:var(--bg2);border:1px solid var(--br);border-radius:12px;padding:.75rem;display:flex;justify-content:center;align-items:center;overflow-x:auto}
+    .schem-wrap svg{max-width:100%;height:auto;display:block}
+    .schem-pins{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.45rem;font-size:.78rem;color:var(--mut)}
+    .schem-pin-tag{background:var(--bg2);border:1px solid var(--br);border-radius:7px;padding:.22rem .55rem;font-family:var(--mono)}
     footer{text-align:center;color:var(--mut2);font-size:.82rem;margin-top:2.5rem}
+  
+
+    :root{--bg:#0a0e1a;--bg2:#0f1322;--bg3:#141829;--card:#161b2e;--card2:#1c2240;--acc:#3b82f6;--acc-hover:#2563eb;--acc-subtle:rgba(59,130,246,0.12);--acc-border:rgba(59,130,246,0.35);--txt:#f1f5f9;--mut:#94a3b8;--mut2:#64748b;--br:rgba(255,255,255,0.08);--br-hover:rgba(255,255,255,0.16);--ok:#22c55e;--warn:#f59e0b;--err:#ef4444;--cyan:#06b6d4;--purple:#8b5cf6;--gradient-accent:linear-gradient(135deg,#3b82f6 0%,#06b6d4 55%,#8b5cf6 100%);--gradient-glow:radial-gradient(circle at top center,rgba(59,130,246,0.18) 0%,transparent 70%)}
+    [data-theme="light"]{--bg:#f8fafc;--bg2:#f1f5f9;--bg3:#e2e8f0;--card:#ffffff;--card2:#f8fafc;--acc:#2563eb;--acc-hover:#1d4ed8;--acc-subtle:rgba(37,99,235,0.08);--acc-border:rgba(37,99,235,0.25);--txt:#0f172a;--mut:#475569;--mut2:#94a3b8;--br:rgba(0,0,0,0.09);--gradient-glow:radial-gradient(circle at top center,rgba(37,99,235,0.08) 0%,transparent 70%)}
+    body{font-family:'Cairo','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background-image:var(--gradient-glow);background-attachment:fixed}
+    html[dir="ltr"] body{font-family:'Inter','Cairo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+    input[type="number"]{width:100%;padding:0.7rem 0.9rem;background:var(--bg2);border:1px solid var(--br);border-radius:var(--r-sm);color:var(--txt);font-size:0.95rem;font-family:var(--mono);transition:border-color 150ms ease,box-shadow 150ms ease}
+    input[type="number"]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-subtle)}
+    select option{background:var(--card);color:var(--txt)}
+    .fields-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;align-items:start}
+    html[lang="en"] .i18n-ar{display:none!important}
+    html[lang="ar"] .i18n-en{display:none!important}
+    .txt-injected{line-height:1.8}
+    .txt-injected p{color:var(--mut);font-size:0.92rem;margin-bottom:0.7rem}
+    .txt-injected li{color:var(--mut);font-size:0.9rem;margin-bottom:0.4rem}
+    .txt-injected strong{color:var(--txt)}
   </style>
-<link rel="stylesheet" href="mta-chrome.css">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
 </head>
 <body>
 <header class="mta-bar" id="header" role="banner">
   <div class="mta-bar-in">
-    <nav aria-label="Breadcrumb" class="mta-crumbs"><ol><li><a href="/">Home</a></li><li><a href="/tools.html">Tools</a></li><li aria-current="page">555 Timer Calculator</li></ol></nav><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mohamed-tarek-abdelhady.vercel.app/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mohamed-tarek-abdelhady.vercel.app/tools.html"},{"@type":"ListItem","position":3,"name":"555 Timer Calculator","item":"https://mohamed-tarek-abdelhady.vercel.app/sites/555-timer-calculator.html"}]}</script>
-    <button class="mta-btn" id="th" type="button" aria-label="Toggle dark/light mode"><i class="fas fa-moon" data-mta-icon></i></button>
+    <nav aria-label="Breadcrumb" class="mta-crumbs">
+      <ol>
+        <li><a href="/" data-i18n="navHome">الرئيسية</a></li>
+        <li><a href="/tools.html" data-i18n="navTools">الأدوات</a></li>
+        <li aria-current="page" data-i18n="navCurrent">555 Timer Calculator</li>
+      </ol>
+    </nav>
+    <div class="mta-bar-actions">
+      
+      <button class="mta-btn" id="th" type="button" aria-label="Toggle dark/light mode"><i class="fas fa-moon" data-mta-icon></i></button>
+    </div>
   </div>
 </header>
 <main class="wrap" id="main">
-  <div class="hero"><span class="pill">Timers · NE555 / LM555</span><h1>555 Timer Calculator</h1><p>Design astable oscillators, monostable one-shots, and bistable flip-flop latches. Live frequency, duty, pulse width, trigger levels and practical checks.</p></div>
+  <div class="hero"><div class="pill"><span class="dot"></span>Timers · NE555 / LM555</div><h1>555 Timer Calculator</h1><p>Design astable oscillators, monostable one-shots, and bistable flip-flop latches. Live frequency, duty, pulse width, trigger levels and practical checks.</p></div>
+  <div class="summary-card"><div class="summary-card-header"><i class="fas fa-circle-check"></i> In a Nutshell</div><p>Free 555 timer calculator: astable frequency &amp; duty cycle, monostable pulse width, and bistable flip-flop latch with interactive logic simulator and practical checks.</p></div>
   <div class="seg" role="tablist"><button class="on" id="bA" role="tab" aria-selected="true">Astable</button><button id="bM" role="tab" aria-selected="false">Monostable</button><button id="bB" role="tab" aria-selected="false">Bistable</button></div>
+  <div class="card schem-card" aria-labelledby="schemTitle">
+    <div class="schem-hdr">
+      <h2 id="schemTitle"><i class="fas fa-diagram-project"></i> <span id="schemModeTitle">Astable Connection Diagram</span></h2>
+      <span class="schem-badge" id="schemBadge">NE555 · Free-Running Oscillator</span>
+    </div>
+    <div class="schem-wrap" id="schemWrap"></div>
+    <div class="schem-pins" id="schemPins"></div>
+  </div>
   <div class="grid">
     <div class="card">
       <h2><i class="fas fa-sliders"></i> Inputs</h2>
@@ -140,8 +1499,8 @@
   <footer class="mta-foot" role="contentinfo">
   <div class="mta-foot-in">
     <div class="mta-social">
-      <a href="https://www.linkedin.com/in/mohamedtarek225" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       <a href="https://github.com/mohamed22tarek5" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/mohamedtarek225" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       <a href="https://www.instagram.com/_m7md_tarek_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
       <a href="https://wa.me/+201090637406" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
     </div>
@@ -163,6 +1522,156 @@ $('bM').onclick=()=>{mode='m';$('bM').classList.add('on');$('bA').classList.remo
 $('bB').onclick=()=>{mode='b';$('bB').classList.add('on');$('bA').classList.remove('on');$('bM').classList.remove('on');$('ast').style.display='none';$('mon').style.display='none';$('bis').style.display='';$('bisSim').style.display='block';$('dutybar').style.display='none';$('fml').textContent='Pin 2 < 1/3·Vcc → SET (HIGH)   ·   Pin 4 < 0.7V → RESET (LOW)   ·   Pin 6 → GND';calc();};
 function fmtT(s){if(!isFinite(s)||s<0)return'–';if(s<1e-6)return(s*1e9).toFixed(1)+' ns';if(s<1e-3)return(s*1e6).toFixed(2)+' µs';if(s<1)return(s*1e3).toFixed(2)+' ms';if(s<60)return s.toFixed(3)+' s';return (s/60).toFixed(2)+' min';}
 function fmtF(f){if(!isFinite(f)||f<0)return'–';if(f>=1e6)return(f/1e6).toFixed(4)+' MHz';if(f>=1e3)return(f/1e3).toFixed(4)+' kHz';return f.toFixed(3)+' Hz';}
+function fmtR(r){if(!(r>0))return'';if(r>=1e6)return(r/1e6).toFixed(r%1e6===0?0:2)+' MΩ';if(r>=1e3)return(r/1e3).toFixed(r%1e3===0?0:2)+' kΩ';return r.toFixed(r%1===0?0:1)+' Ω';}
+function fmtC(c){if(!(c>0))return'';if(c>=1e-3)return(c*1e3).toFixed(c*1e3%1===0?0:2)+' mF';if(c>=1e-6)return(c*1e6).toFixed(c*1e6%1===0?0:2)+' µF';if(c>=1e-9)return(c*1e9).toFixed(c*1e9%1===0?0:2)+' nF';return(c*1e12).toFixed(0)+' pF';}
+function svgResistorV(x,y1,y2){
+  const mid=(y1+y2)/2, h=18, top=mid-h, bot=mid+h, dx=7;
+  const pts=[`${x},${y1}`,`${x},${top}`,`${x+dx},${top+4}`,`${x-dx},${top+10}`,`${x+dx},${top+16}`,`${x-dx},${top+22}`,`${x+dx},${top+28}`,`${x-dx},${top+33}`,`${x},${bot}`,`${x},${y2}`];
+  return `<polyline points="${pts.join(' ')}" fill="none" stroke="var(--sch-wire)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+}
+function svgCapV(x,yTop,yBot){
+  const mid=(yTop+yBot)/2;
+  return `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${mid-4}" stroke="var(--sch-wire)" stroke-width="2"/>
+          <line x1="${x-12}" y1="${mid-4}" x2="${x+12}" y2="${mid-4}" stroke="var(--sch-wire)" stroke-width="2.5"/>
+          <line x1="${x-12}" y1="${mid+4}" x2="${x+12}" y2="${mid+4}" stroke="var(--sch-wire)" stroke-width="2.5"/>
+          <line x1="${x}" y1="${mid+4}" x2="${x}" y2="${yBot}" stroke="var(--sch-wire)" stroke-width="2"/>`;
+}
+function svgGnd(x,y){
+  return `<line x1="${x}" y1="${y-8}" x2="${x}" y2="${y}" stroke="var(--sch-wire)" stroke-width="2"/>
+          <line x1="${x-12}" y1="${y}" x2="${x+12}" y2="${y}" stroke="var(--sch-wire)" stroke-width="2.2"/>
+          <line x1="${x-8}" y1="${y+5}" x2="${x+8}" y2="${y+5}" stroke="var(--sch-wire)" stroke-width="2"/>
+          <line x1="${x-4}" y1="${y+10}" x2="${x+4}" y2="${y+10}" stroke="var(--sch-wire)" stroke-width="2"/>`;
+}
+function svgSwitchV(x,yTop,yBot,label){
+  const mid=(yTop+yBot)/2;
+  return `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${mid-10}" stroke="var(--sch-wire)" stroke-width="2"/>
+          <circle cx="${x}" cy="${mid-10}" r="2.8" fill="var(--bg2)" stroke="var(--sch-wire)" stroke-width="1.8"/>
+          <line x1="${x}" y1="${mid-10}" x2="${x+11}" y2="${mid+7}" stroke="var(--sch-lbl)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="${x}" cy="${mid+10}" r="2.8" fill="var(--bg2)" stroke="var(--sch-wire)" stroke-width="1.8"/>
+          <line x1="${x}" y1="${mid+10}" x2="${x}" y2="${yBot}" stroke="var(--sch-wire)" stroke-width="2"/>
+          <text x="${x+16}" y="${mid+4}" fill="var(--sch-lbl)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">${label}</text>`;
+}
+function svgDot(x,y){return `<circle cx="${x}" cy="${y}" r="3.4" fill="var(--sch-wire)"/>`;}
+function svgBaseIC(vccText){
+  return `
+    <line x1="120" y1="32" x2="535" y2="32" stroke="var(--sch-wire)" stroke-width="2.2"/>
+    <text x="114" y="22" fill="var(--sch-lbl)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">${vccText}</text>
+    <line x1="340" y1="32" x2="340" y2="75" stroke="var(--sch-wire)" stroke-width="2"/>
+    ${svgDot(340,32)}
+    <rect x="270" y="75" width="140" height="155" rx="9" fill="var(--sch-ic-bg)" stroke="var(--sch-ic-stroke)" stroke-width="2.2"/>
+    <text x="340" y="93" text-anchor="middle" fill="var(--sch-pin)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">8 VCC</text>
+    <text x="401" y="106" text-anchor="end" fill="var(--sch-pin)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">RST 4</text>
+    <text x="279" y="118" fill="var(--sch-pin)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">7 DIS</text>
+    <text x="279" y="162" fill="var(--sch-pin)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">6 THR</text>
+    <text x="279" y="206" fill="var(--sch-pin)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2 TRIG</text>
+    <text x="401" y="166" text-anchor="end" fill="var(--sch-pin)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">OUT 3</text>
+    <text x="340" y="152" text-anchor="middle" fill="var(--sch-txt)" font-family="Inter, sans-serif" font-size="23" font-weight="800">555</text>
+    <text x="312" y="222" text-anchor="middle" fill="var(--sch-pin)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text>
+    <text x="372" y="222" text-anchor="middle" fill="var(--sch-pin)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">5</text>
+    ${svgGnd(312,262)}
+    <line x1="312" y1="230" x2="312" y2="254" stroke="var(--sch-wire)" stroke-width="2"/>
+    ${svgCapV(372,230,270)}
+    ${svgGnd(372,278)}
+    <text x="392" y="264" fill="var(--sch-lbl)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">10nF</text>`;
+}
+function renderSchematic(){
+  const wrap=$('schemWrap'), pinsEl=$('schemPins'), titleEl=$('schemModeTitle'), badgeEl=$('schemBadge');
+  let body='', pins=[];
+  if(mode==='a'){
+    const R1=parseFloat($('r1').value)*parseFloat($('r1u').value),R2=parseFloat($('r2').value)*parseFloat($('r2u').value),C=parseFloat($('cap').value)*parseFloat($('capu').value);
+    const r1Lbl=fmtR(R1)?`R1 (${fmtR(R1)})`:'R1', r2Lbl=fmtR(R2)?`R2 (${fmtR(R2)})`:'R2', cLbl=fmtC(C)?`C (${fmtC(C)})`:'C';
+    titleEl.textContent='Astable Connection Diagram';
+    badgeEl.textContent='Pin 4 → Vcc · Pin 6 ↔ Pin 2 · Pin 7 → R1/R2';
+    body=`${svgBaseIC('+Vcc')}
+      <line x1="410" y1="102" x2="475" y2="102" stroke="var(--sch-wire)" stroke-width="2"/>
+      <line x1="475" y1="102" x2="475" y2="32" stroke="var(--sch-wire)" stroke-width="2"/>
+      ${svgDot(475,32)}
+      ${svgDot(190,32)}
+      ${svgResistorV(190,32,114)}
+      <text x="172" y="76" text-anchor="end" fill="var(--sch-lbl)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${r1Lbl}</text>
+      <line x1="190" y1="114" x2="270" y2="114" stroke="var(--sch-wire)" stroke-width="2"/>
+      ${svgDot(190,114)}
+      ${svgResistorV(190,114,158)}
+      <text x="172" y="140" text-anchor="end" fill="var(--sch-lbl)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${r2Lbl}</text>
+      <line x1="190" y1="158" x2="270" y2="158" stroke="var(--sch-wire)" stroke-width="2"/>
+      ${svgDot(190,158)}
+      <line x1="190" y1="158" x2="190" y2="202" stroke="var(--sch-wire)" stroke-width="2"/>
+      <line x1="190" y1="202" x2="270" y2="202" stroke="var(--sch-wire)" stroke-width="2"/>
+      ${svgDot(190,202)}
+      ${svgCapV(190,202,256)}
+      ${svgGnd(190,264)}
+      <text x="172" y="233" text-anchor="end" fill="var(--sch-lbl)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${cLbl}</text>
+      <line x1="410" y1="162" x2="540" y2="162" stroke="var(--sch-wire)" stroke-width="2"/>
+      <circle cx="546" cy="162" r="5" fill="var(--bg2)" stroke="var(--sch-wire)" stroke-width="2"/>
+      <text x="546" y="185" text-anchor="middle" fill="var(--sch-lbl)" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">OUT</text>
+      <polyline points="452,146 462,146 462,134 474,134 474,146 486,146 486,134 498,134 498,146 508,146" fill="none" stroke="var(--sch-lbl)" stroke-width="2.2" stroke-linejoin="round"/>`;
+    pins=['Pin 8, 4 → +Vcc','Pin 7 → R1–R2 junction','Pin 6, 2 → R2–C junction','Pin 5 → 10nF → GND','Pin 1 → GND','Pin 3 → Square Wave OUT'];
+  }else if(mode==='m'){
+    const R=parseFloat($('rm').value)*parseFloat($('rmu').value),C=parseFloat($('cm').value)*parseFloat($('cmu').value);
+    const rLbl=fmtR(R)?`R (${fmtR(R)})`:'R', cLbl=fmtC(C)?`C (${fmtC(C)})`:'C';
+    titleEl.textContent='Monostable (One-Shot) Connection Diagram';
+    badgeEl.textContent='Pin 4 → Vcc · Pin 7 ↔ Pin 6 · Pin 2 → TRIG Pulse';
+    body=`${svgBaseIC('+Vcc')}
+      <line x1="410" y1="102" x2="475" y2="102" stroke="var(--sch-wire)" stroke-width="2"/>
+      <line x1="475" y1="102" x2="475" y2="32" stroke="var(--sch-wire)" stroke-width="2"/>
+      ${svgDot(475,32)}
+      ${svgDot(155,32)}
+      ${svgResistorV(155,32,114)}
+      <text x="137" y="76" text-anchor="end" fill="var(--sch-lbl)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${rLbl}</text>
+      <line x1="155" y1="114" x2="270" y2="114" stroke="var(--sch-wire)" stroke-width="2"/>
+      ${svgDot(155,114)}
+      <line x1="155" y1="114" x2="155" y2="158" stroke="var(--sch-wire)" stroke-width="2"/>
+      <line x1="155" y1="158" x2="270" y2="158" stroke="var(--sch-wire)" stroke-width="2"/>
+      ${svgDot(155,158)}
+      ${svgCapV(155,158,256)}
+      ${svgGnd(155,264)}
+      <text x="137" y="212" text-anchor="end" fill="var(--sch-lbl)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${cLbl}</text>
+      <line x1="215" y1="202" x2="270" y2="202" stroke="var(--sch-wire)" stroke-width="2"/>
+      <line x1="215" y1="202" x2="215" y2="248" stroke="var(--sch-wire)" stroke-width="2"/>
+      <circle cx="215" cy="254" r="5" fill="var(--bg2)" stroke="var(--sch-lbl)" stroke-width="2"/>
+      <text x="215" y="276" text-anchor="middle" fill="var(--sch-lbl)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">TRIG</text>
+      <polyline points="227,232 235,232 235,244 247,244 247,232 255,232" fill="none" stroke="var(--sch-lbl)" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="410" y1="162" x2="540" y2="162" stroke="var(--sch-wire)" stroke-width="2"/>
+      <circle cx="546" cy="162" r="5" fill="var(--bg2)" stroke="var(--sch-wire)" stroke-width="2"/>
+      <text x="546" y="185" text-anchor="middle" fill="var(--sch-lbl)" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">OUT</text>
+      <polyline points="454,146 468,146 468,133 492,133 492,146 506,146" fill="none" stroke="var(--sch-lbl)" stroke-width="2.2" stroke-linejoin="round"/>`;
+    pins=['Pin 8, 4 → +Vcc','Pin 7, 6 tied → R–C junction','Pin 2 → Negative TRIG pulse (< 1/3 Vcc)','Pin 5 → 10nF → GND','Pin 1 → GND','Pin 3 → One-Shot HIGH Pulse'];
+  }else{
+    const Vcc=parseFloat($('vcc').value)||5, Rpu=(parseFloat($('rpu').value)||10)*parseFloat($('rpuUnit').value);
+    const rpuLbl=fmtR(Rpu)?`${fmtR(Rpu)}`:'10kΩ';
+    const outCol=bistableState?'var(--ok)':'var(--mut2)';
+    const outLbl=bistableState?'HIGH':'LOW';
+    titleEl.textContent='Bistable (SR Flip-Flop) Connection Diagram';
+    badgeEl.textContent='Pin 6 → GND · Pin 7 NC · Pin 2 SET · Pin 4 RESET';
+    body=`${svgBaseIC(`+Vcc (${Vcc}V)`)}
+      <line x1="254" y1="114" x2="270" y2="114" stroke="var(--sch-wire)" stroke-width="2" stroke-dasharray="3 3"/>
+      <text x="249" y="118" text-anchor="end" fill="var(--mut)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">NC</text>
+      <line x1="215" y1="158" x2="270" y2="158" stroke="var(--sch-wire)" stroke-width="2"/>
+      <line x1="215" y1="158" x2="215" y2="180" stroke="var(--sch-wire)" stroke-width="2"/>
+      ${svgGnd(215,186)}
+      ${svgDot(145,32)}
+      ${svgResistorV(145,32,145)}
+      <text x="128" y="92" text-anchor="end" fill="var(--sch-lbl)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Rpu (${rpuLbl})</text>
+      <line x1="145" y1="145" x2="145" y2="202" stroke="var(--sch-wire)" stroke-width="2"/>
+      <line x1="145" y1="202" x2="270" y2="202" stroke="var(--sch-wire)" stroke-width="2"/>
+      ${svgDot(145,202)}
+      ${svgSwitchV(145,202,262,'SET')}
+      ${svgGnd(145,270)}
+      ${svgDot(455,32)}
+      ${svgResistorV(455,32,102)}
+      <text x="470" y="72" fill="var(--sch-lbl)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Rpu (${rpuLbl})</text>
+      <line x1="410" y1="102" x2="555" y2="102" stroke="var(--sch-wire)" stroke-width="2"/>
+      ${svgDot(455,102)}
+      ${svgSwitchV(555,102,202,'RST')}
+      ${svgGnd(555,210)}
+      <line x1="410" y1="162" x2="495" y2="162" stroke="${outCol}" stroke-width="2.4"/>
+      <circle cx="502" cy="162" r="6" fill="${outCol}" stroke="var(--sch-ic-stroke)" stroke-width="1.8"/>
+      <text x="502" y="186" text-anchor="middle" fill="${outCol}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">OUT (${outLbl})</text>`;
+    pins=['Pin 8 → +Vcc','Pin 2 → Rpu to +Vcc & SET button to GND','Pin 4 → Rpu to +Vcc & RESET button to GND','Pin 6 → Tied to GND','Pin 7 → Floating (NC)','Pin 5 → 10nF → GND','Pin 1 → GND'];
+  }
+  wrap.innerHTML=`<svg viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="${titleEl.textContent}">${body}</svg>`;
+  pinsEl.innerHTML=pins.map(p=>`<span class="schem-pin-tag">${p}</span>`).join('');
+}
 function updateBisSim(){
   if(mode!=='b')return;
   const Vcc=parseFloat($('vcc').value)||5,isCmos=$('icFam').value==='cmos';
@@ -173,8 +1682,10 @@ function updateBisSim(){
   }else{
     st.innerHTML=`<span style="color:var(--mut2);"><i class="fas fa-circle"></i> LOW (~${vOL.toFixed(2)} V) · OFF</span>`;
   }
+  renderSchematic();
 }
 function calc(){
+  renderSchematic();
   if(mode==='a'){
     const R1=parseFloat($('r1').value)*parseFloat($('r1u').value),R2=parseFloat($('r2').value)*parseFloat($('r2u').value),C=parseFloat($('cap').value)*parseFloat($('capu').value);
     if(!(R1>0&&R2>0&&C>0)){$('note').textContent='Enter R1, R2, C > 0.';$('res').innerHTML='';return;}
@@ -203,6 +1714,7 @@ function calc(){
     $('note').innerHTML=(w.length?'<span style="color:var(--warn)">⚠ '+w.join('<br>')+'</span><br>':'<span style="color:var(--ok)">✓ Clean bistable flip-flop circuit.</span><br>')+'<strong>Wiring:</strong> Pull Pin 2 &amp; Pin 4 to Vcc via 10kΩ with pushbuttons to GND. Tie Pin 6 to GND. Leave Pin 7 floating. Decouple Pin 5 with 10nF to GND.';
     updateBisSim();
   }
+  renderSchematic();
 }
 $('go').onclick=calc;
 $('btnSet').onclick=()=>{bistableState=true;updateBisSim();};

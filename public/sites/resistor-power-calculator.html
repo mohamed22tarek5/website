@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="canonical" href="https://mohamed-tarek-abdelhady.vercel.app/sites/resistor-power-calculator.html">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Resistor Power Dissipation Calculator | Mohamed Tarek Abdelhady</title>
+  <meta name="description" content="Calculate resistor power dissipation, current, and recommended wattage rating from voltage and resistance. Avoid overheating with safe derating.">
+  <meta name="author" content="Mohamed Tarek Abdelhady">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0e1a">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Resistor Power Dissipation Calculator | Mohamed Tarek Abdelhady">
+  <meta property="og:description" content="Calculate resistor power dissipation, current, and recommended wattage rating from voltage and resistance. Avoid overheating with safe derating.">
+  <meta property="og:image" content="https://mohamed-tarek-abdelhady.vercel.app/photo.jpg">
+  <meta property="og:image:width" content="851">
+  <meta property="og:image:height" content="1134">
+  <meta property="og:image:alt" content="Mohamed Tarek Abdelhady — Communication Engineer">
+  <meta property="og:url" content="https://mohamed-tarek-abdelhady.vercel.app/sites/resistor-power-calculator.html">
+  <meta property="og:updated_time" content="2026-12-12T00:00:00+02:00">
+  <meta property="article:modified_time" content="2026-12-12T00:00:00+02:00">
+  <meta property="og:site_name" content="Mohamed Tarek Abdelhady Portfolio">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Resistor Power Dissipation Calculator | Mohamed Tarek Abdelhady">
+  <meta name="twitter:description" content="Calculate resistor power dissipation, current, and recommended wattage rating from voltage and resistance. Avoid overheating with safe derating.">
+  <meta name="twitter:image" content="https://mohamed-tarek-abdelhady.vercel.app/photo.jpg">
+
+  <!-- PWA & Mobile Icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Resistor Power Dissipation">
+  <meta name="application-name" content="Resistor Power Dissipation">
+  <meta name="msapplication-TileColor" content="#0a0e1a">
+  <meta name="msapplication-TileImage" content="/mstile-150x150.png">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icon.png" type="image/png" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+
+  <link rel="stylesheet" href="mta-chrome.css">
+
+  <!-- Schema.org WebApplication & BreadcrumbList -->
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Resistor Power Dissipation Calculator",
+  "description": "Calculate resistor power dissipation, current, and recommended wattage rating from voltage and resistance. Avoid overheating with safe derating.",
+  "url": "https://mohamed-tarek-abdelhady.vercel.app/sites/resistor-power-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "author": {
+    "@type": "Person",
+    "name": "Mohamed Tarek Abdelhady",
+    "url": "https://mohamed-tarek-abdelhady.vercel.app"
+  }
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mohamed-tarek-abdelhady.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://mohamed-tarek-abdelhady.vercel.app/tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Resistor Power Dissipation Calculator",
+      "item": "https://mohamed-tarek-abdelhady.vercel.app/sites/resistor-power-calculator.html"
+    }
+  ]
+}</script>
+
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --bg2: #0f1322;
+      --bg3: #141829;
+      --card: #161b2e;
+      --card2: #1c2240;
+      --acc: #3b82f6;
+      --acc-hover: #2563eb;
+      --acc-subtle: rgba(59, 130, 246, 0.12);
+      --acc-border: rgba(59, 130, 246, 0.35);
+      --txt: #f1f5f9;
+      --mut: #94a3b8;
+      --mut2: #64748b;
+      --br: rgba(255, 255, 255, 0.08);
+      --br-hover: rgba(255, 255, 255, 0.16);
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --cyan: #06b6d4;
+      --purple: #8b5cf6;
+      --r: 14px;
+      --r-sm: 8px;
+      --mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #06b6d4 55%, #8b5cf6 100%);
+      --gradient-glow: radial-gradient(circle at top center, rgba(59, 130, 246, 0.18) 0%, transparent 70%);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg2: #f1f5f9;
+      --bg3: #e2e8f0;
+      --card: #ffffff;
+      --card2: #f8fafc;
+      --acc: #2563eb;
+      --acc-hover: #1d4ed8;
+      --acc-subtle: rgba(37, 99, 235, 0.08);
+      --acc-border: rgba(37, 99, 235, 0.25);
+      --txt: #0f172a;
+      --mut: #475569;
+      --mut2: #94a3b8;
+      --br: rgba(0, 0, 0, 0.09);
+      --br-hover: rgba(0, 0, 0, 0.16);
+      --gradient-glow: radial-gradient(circle at top center, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: var(--gradient-glow);
+      background-attachment: fixed;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* Chrome bar tweaks for bilingual toggle */
+    .mta-bar-in {
+      direction: ltr;
+    }
+    .mta-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .lang-toggle-btn {
+      height: 42px;
+      padding: 0 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #161b2e;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .lang-toggle-btn:hover {
+      color: #60a5fa;
+      border-color: rgba(59, 130, 246, 0.45);
+      transform: translateY(-1px);
+    }
+    [data-theme="light"] .lang-toggle-btn {
+      background: #ffffff;
+      border-color: rgba(0, 0, 0, 0.1);
+      color: #0f172a;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      padding-top: 0.5rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      background: var(--acc-subtle);
+      border: 1px solid var(--acc-border);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--acc);
+      margin-bottom: 0.9rem;
+    }
+
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--acc);
+      box-shadow: 0 0 8px var(--acc);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+      line-height: 1.25;
+    }
+
+    .hero .grad {
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: var(--mut);
+      font-size: 0.96rem;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--acc-border);
+      border-radius: var(--r);
+      padding: 1.1rem 1.35rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-card::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 4px;
+      background: var(--gradient-accent);
+    }
+
+    .summary-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--acc);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-card p {
+      font-size: 0.9rem;
+      color: var(--mut);
+    }
+
+    .summary-card code {
+      font-family: var(--mono);
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      padding: 0.1rem 0.4rem;
+      border-radius: 5px;
+      color: var(--cyan);
+      font-size: 0.85em;
+    }
+
+    /* Cards & Grids */
+    .card, .content-card, .history-card {
+      background: var(--card);
+      border: 1px solid var(--br);
+      border-radius: var(--r);
+      padding: 1.4rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .card h2, .content-card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--txt);
+      border-bottom: 1px solid var(--br);
+      padding-bottom: 0.7rem;
+    }
+
+    .card h2 i, .content-card h2 i {
+      color: var(--acc);
+    }
+
+    .calc-input-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 0.8fr 1fr;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    @media (max-width: 820px) {
+      .calc-input-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label.lbl {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--txt);
+      margin-bottom: 0.4rem;
+    }
+
+    label.lbl .opt {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--mut2);
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      color: var(--txt);
+      font-size: 0.95rem;
+      font-family: var(--mono);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    select {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--acc);
+      box-shadow: 0 0 0 3px var(--acc-subtle);
+    }
+
+    .input-error-banner {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--r-sm);
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: var(--err);
+      font-size: 0.86rem;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .input-error-banner.show {
+      display: flex;
+    }
+
+    .input-warn-banner {
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--r-sm);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--warn);
+      font-size: 0.84rem;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .input-warn-banner.show {
+      display: flex;
+    }
+
+    /* Presets & Empty Map Rows */
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.95rem;
+    }
+
+    .presets-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--mut);
+      margin-inline-end: 0.25rem;
+    }
+
+    .preset-btn {
+      padding: 0.34rem 0.7rem;
+      border-radius: 8px;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      color: var(--txt);
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: var(--mono);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .preset-btn.text-pill {
+      font-family: inherit;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--acc-subtle);
+      border-color: var(--acc);
+      color: var(--acc);
+    }
+
+    /* Action Toolbar */
+    .btn-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--br);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .action-btn {
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--br);
+      background: var(--bg2);
+      color: var(--txt);
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 150ms ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--acc);
+      color: var(--acc);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.primary {
+      background: var(--acc);
+      border-color: var(--acc);
+      color: #ffffff;
+    }
+
+    .action-btn.primary:hover {
+      background: var(--acc-hover);
+      color: #ffffff;
+    }
+
+    /* Results Summary Grid */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .res-cell {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      transition: border-color 150ms ease;
+    }
+
+    .res-cell.highlight {
+      border-color: var(--acc-border);
+      background: linear-gradient(135deg, var(--acc-subtle), var(--bg2));
+    }
+
+    .res-cell.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .res-cell small {
+      font-size: 0.78rem;
+      color: var(--mut);
+      font-weight: 600;
+    }
+
+    .res-cell b {
+      font-family: var(--mono);
+      font-size: 1.08rem;
+      color: var(--txt);
+      word-break: break-word;
+    }
+
+    .res-cell.highlight b {
+      color: var(--cyan);
+      font-size: 1.15rem;
+    }
+
+    .res-cell-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .copy-mini {
+      background: var(--bg3);
+      border: 1px solid var(--br);
+      color: var(--mut);
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-family: inherit;
+    }
+
+    .copy-mini:hover {
+      color: var(--acc);
+      border-color: var(--acc);
+    }
+
+    /* SOP / POS Segmented Switch */
+    .mode-switch-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: 10px;
+      padding: 0.25rem;
+      gap: 0.25rem;
+    }
+
+    .seg-tab {
+      padding: 0.45rem 1rem;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--mut);
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .seg-tab.active {
+      background: var(--acc);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
+    }
+
+    /* Two-column middle section: K-map + Circuit */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+
+    @media (max-width: 920px) {
+      .visual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .visual-grid > .card {
+      margin-bottom: 0;
+    }
+
+    /* K-Map Container */
+    .kmap-planes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.35rem;
+      direction: ltr;
+    }
+
+    .kmap-plane-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .kmap-plane-title {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .kmap-grid-wrap {
+      display: inline-grid;
+      align-items: center;
+      gap: 0;
+      user-select: none;
+    }
+
+    .kmap-corner {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--acc);
+      padding: 0.35rem 0.55rem;
+      text-align: center;
+      border-bottom: 1px solid var(--br-hover);
+      border-right: 1px solid var(--br-hover);
+      background: var(--bg2);
+      border-top-left-radius: 8px;
+    }
+
+    .kmap-col-hdr {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--mut);
+      text-align: center;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--br-hover);
+      background: var(--bg2);
+    }
+
+    .kmap-col-hdr:last-of-type {
+      border-top-right-radius: 8px;
+    }
+
+    .kmap-row-hdr {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--mut);
+      text-align: center;
+      padding: 0 0.55rem;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--br-hover);
+      background: var(--bg2);
+    }
+
+    .kmap-matrix {
+      position: relative;
+      display: grid;
+      background: var(--bg2);
+      border: 1px solid var(--br-hover);
+      border-bottom-right-radius: 8px;
+      overflow: hidden;
+    }
+
+    .kmap-cell {
+      width: 64px;
+      height: 58px;
+      border: 1px solid var(--br);
+      background: transparent;
+      color: var(--txt);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      transition: background 120ms ease, transform 80ms ease;
+    }
+
+    @media (max-width: 480px) {
+      .kmap-cell {
+        width: 54px;
+        height: 50px;
+      }
+      .kmap-row-hdr {
+        height: 50px;
+      }
+    }
+
+    .kmap-cell:hover {
+      background: var(--acc-subtle);
+    }
+
+    .kmap-cell .kval {
+      font-size: 1.2rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .kmap-cell[data-val="1"] .kval {
+      color: var(--ok);
+    }
+
+    .kmap-cell[data-val="0"] .kval {
+      color: var(--mut2);
+    }
+
+    .kmap-cell[data-val="X"] .kval {
+      color: var(--warn);
+    }
+
+    .kmap-cell .kidx {
+      position: absolute;
+      bottom: 3px;
+      right: 5px;
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--mut2);
+      z-index: 2;
+    }
+
+    .kmap-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .kmap-group-rect {
+      position: absolute;
+      border-width: 2.5px;
+      border-style: solid;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
+
+    .kmap-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      direction: ltr;
+    }
+
+    .kmap-legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--bg2);
+      border: 1.5px solid;
+    }
+
+    .kmap-legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .kmap-note {
+      text-align: center;
+      padding: 1.25rem;
+      background: var(--bg2);
+      border: 1px dashed var(--br-hover);
+      border-radius: var(--r-sm);
+      color: var(--mut);
+      font-size: 0.88rem;
+    }
+
+    /* Circuit Diagram */
+    .circuit-box {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      padding: 0.85rem;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circuit-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .ic-summary {
+      margin-top: 0.9rem;
+      padding: 0.75rem 1rem;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      font-size: 0.86rem;
+      color: var(--mut);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .ic-chips-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .ic-badge {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--acc-subtle);
+      border: 1px solid var(--acc-border);
+      color: var(--acc);
+    }
+
+    /* Collapsible / Section Tables */
+    .section-toggle-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      direction: ltr;
+    }
+
+    table.calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    table.calc-table th {
+      padding: 0.65rem 0.8rem;
+      background: var(--bg2);
+      color: var(--mut);
+      font-weight: 700;
+      border-bottom: 1px solid var(--br);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    table.calc-table td {
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1px solid var(--br);
+      font-family: var(--mono);
+      color: var(--txt);
+    }
+
+    table.calc-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.calc-table tr:hover td {
+      background: var(--bg2);
+    }
+
+    .tt-btn {
+      min-width: 34px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--br);
+      background: var(--bg3);
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tt-btn[data-val="1"] { color: var(--ok); border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.1); }
+    .tt-btn[data-val="0"] { color: var(--mut2); }
+    .tt-btn[data-val="X"] { color: var(--warn); border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.1); }
+
+    /* Quine-McCluskey Steps */
+    .qm-step-block {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+    }
+
+    .qm-step-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--txt);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .qm-rounds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .qm-round-card {
+      background: var(--card);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+    }
+
+    .qm-round-card h4 {
+      padding: 0.55rem 0.85rem;
+      background: var(--bg3);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cyan);
+      border-bottom: 1px solid var(--br);
+    }
+
+    .qm-status-merged {
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .qm-status-pi {
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .qm-epi-row {
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    /* Verilog Code Boxes */
+    .code-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 780px) {
+      .code-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .code-panel {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .code-panel-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.9rem;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--br);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--txt);
+    }
+
+    .code-panel pre {
+      padding: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--cyan);
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      margin: 0;
+      flex: 1;
+    }
+
+    /* Reference / Method / FAQ */
+    .info-list {
+      margin-inline-start: 1.25rem;
+      color: var(--mut);
+      font-size: 0.9rem;
+    }
+    .info-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    .formula-box {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--cyan);
+      direction: ltr;
+      text-align: center;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .faq-item {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 0.9rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+    }
+
+    .faq-question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item[open] .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-question i {
+      color: var(--acc);
+      transition: transform 200ms ease;
+    }
+
+    .faq-answer {
+      padding: 0 1.1rem 0.95rem;
+      color: var(--mut);
+      font-size: 0.88rem;
+    }
+
+    /* Saved History */
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--br);
+      padding-bottom: 0.75rem;
+    }
+
+    .history-header h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      background: var(--bg3);
+      border: 1px solid var(--br);
+      color: var(--mut);
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 150ms ease;
+    }
+
+    .btn-sm:hover {
+      color: var(--txt);
+      border-color: var(--acc);
+    }
+
+    .btn-sm.del:hover {
+      color: var(--err);
+      border-color: var(--err);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      font-size: 0.85rem;
+    }
+
+    .history-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .history-meta strong {
+      color: var(--txt);
+      font-family: var(--mono);
+    }
+
+    .history-meta span {
+      color: var(--mut2);
+      font-size: 0.75rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--mut2);
+      font-size: 0.88rem;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--br-hover);
+      border-radius: var(--r);
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--br);
+      padding-bottom: 0.7rem;
+    }
+
+    .close-modal-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      color: var(--mut);
+      cursor: pointer;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .tool-tile {
+      display: block;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      padding: 0.9rem;
+      text-decoration: none;
+      color: var(--txt);
+      transition: all 150ms ease;
+    }
+
+    .tool-tile:hover {
+      border-color: var(--acc-border);
+      background: var(--card2);
+      transform: translateY(-2px);
+    }
+
+    .tool-tile-header {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 0.3rem;
+      color: var(--acc);
+    }
+
+    .tool-tile p {
+      font-size: 0.8rem;
+      color: var(--mut);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--card2);
+      border: 1px solid var(--acc-border);
+      color: var(--txt);
+      padding: 0.8rem 1.2rem;
+      border-radius: var(--r-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      transform: translateY(100px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 250ms ease, opacity 250ms ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Print Styles */
+    .print-header {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .mta-bar, .mta-foot, .btn-toolbar, .presets-row, .modal-overlay, .toast, .copy-mini, .btn-sm, .seg-tabs {
+        display: none !important;
+      }
+      .print-header {
+        display: block !important;
+        border-bottom: 2px solid #000;
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+      }
+      .card, .summary-card, .content-card, .history-card, .res-cell, .qm-step-block, .qm-round-card {
+        background: #ffffff !important;
+        border: 1px solid #ccc !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+      .kmap-cell, .kmap-corner, .kmap-col-hdr, .kmap-row-hdr, .kmap-matrix {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #999 !important;
+      }
+    }
+  
+    input[type="number"]{width:100%;padding:0.7rem 0.9rem;background:var(--bg2);border:1px solid var(--br);border-radius:var(--r-sm);color:var(--txt);font-size:0.95rem;font-family:var(--mono);transition:border-color 150ms ease,box-shadow 150ms ease}
+    input[type="number"]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-subtle)}
+    select option{background:var(--card);color:var(--txt)}
+    .fields-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;align-items:start}
+  </style>
+</head>
+<body>
+
+<!-- Header Chrome -->
+<header class="mta-bar" id="header" role="banner">
+  <div class="mta-bar-in">
+    <nav aria-label="Breadcrumb" class="mta-crumbs">
+      <ol>
+        <li><a href="/" data-i18n="navHome">الرئيسية</a></li>
+        <li><a href="/tools.html" data-i18n="navTools">الأدوات</a></li>
+        <li aria-current="page" data-i18n="navCurrent">حاسبة قدرة المقاومة</li>
+      </ol>
+    </nav>
+    <div class="mta-bar-actions">
+      <button class="lang-toggle-btn" id="btnLangToggle" type="button" aria-label="Switch Language">
+        <i class="fas fa-language"></i> <span id="langLabel">English</span>
+      </button>
+      <button class="mta-btn" id="th" data-mta-toggle type="button" aria-label="Toggle dark/light mode">
+        <i class="fas fa-moon" data-mta-icon></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <!-- Print Header -->
+  <div class="print-header">
+    <h1>Mohamed Tarek Abdelhady — Resistor Power Dissipation Calculator Report</h1>
+    <p><strong><span data-i18n="printDateLabel">تاريخ الإنشاء:</span></strong> <span id="printDate"></span></p>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="pill">
+      <span class="dot"></span>
+      <span data-i18n="heroBadge">إلكترونيات • قدرة وأمان</span>
+    </div>
+    <h1 data-i18n-html="heroTitle">حاسبة قدرة <span class="grad">المقاومة</span></h1>
+    <p data-i18n="heroSubtitle">اعرف المقاومة بتحرق كام وات، ومحتاج تشتري مقاومة ¼ ولا ½ ولا 1 وات.</p>
+  </div>
+
+  <!-- In a Nutshell -->
+  <div class="summary-card">
+    <div class="summary-card-header">
+      <i class="fas fa-circle-check"></i>
+      <span data-i18n="nutshellTitle">باختصار</span>
+    </div>
+    <p data-i18n-html="nutshellBody"><code>P = V × I = V²/R = I² × R</code> — أي مقاومة بيعدي فيها تيار بتحوّل الطاقة لحرارة، والحاسبة تقترح مقاومة بقدرة آمنة بهامش ضعف تقريبًا.</p>
+  </div>
+
+  <!-- Calculator Inputs -->
+  <section class="card" id="calcCard" aria-labelledby="calcHeading">
+    <h2 id="calcHeading"><i class="fas fa-calculator"></i> <span data-i18n="calcHeading">الحاسبة</span></h2>
+
+    <div class="fields-grid">
+        <div>
+          <label class="lbl" for="mode"><span data-i18n="f_mode">طريقة الحساب</span></label>
+          <select id="mode"><option value="vr" selected data-i18n="opt_mode_vr">الجهد والمقاومة</option><option value="ir" data-i18n="opt_mode_ir">التيار والمقاومة</option><option value="vi" data-i18n="opt_mode_vi">الجهد والتيار</option></select>
+        </div>
+        <div id="f_v">
+          <div>
+          <label class="lbl" for="v"><span data-i18n="f_v">الجهد على المقاومة</span></label>
+          <input id="v" type="number" min="0" step="any" value="12" placeholder="e.g., 12">
+          </div>
+        </div>
+        <div id="f_r">
+          <div>
+          <label class="lbl" for="r"><span data-i18n="f_r">قيمة المقاومة</span> <span class="opt">(Ω)</span></label>
+          <input id="r" type="number" min="0.0001" step="any" value="220" placeholder="e.g., 220">
+          </div>
+        </div>
+        <div id="f_i" style="display:none">
+          <div>
+          <label class="lbl" for="i"><span data-i18n="f_i">التيار</span> <span class="opt">(A)</span></label>
+          <input id="i" type="number" min="0" step="any" value="0.05" placeholder="e.g., 0.05">
+          </div>
+        </div>
+    </div>
+
+    <div class="input-warn-banner show" id="warnBanner">
+      <i class="fas fa-circle-info"></i>
+      <span id="note">القاعدة: خلّي المقاومة شغالة على نص قدرتها أو أقل، عشان متسخنش جامد وتعيش.</span>
+    </div>
+
+    <!-- Example preset -->
+    <div class="presets-row">
+      <span class="presets-label" data-i18n="lblExamples">مثال:</span>
+      <button type="button" class="preset-btn ltr" id="btnPresetExample" data-i18n="presetLabel">12V · 220Ω</button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="btn-toolbar">
+      <div class="btn-group">
+        <button class="action-btn primary" id="btnSaveCalc" type="button">
+          <i class="fas fa-floppy-disk"></i> <span data-i18n="btnSave">حفظ الحساب</span>
+        </button>
+        <button class="action-btn" id="btnCopyLink" type="button">
+          <i class="fas fa-link"></i> <span data-i18n="btnCopyLink">نسخ رابط بالقيم</span>
+        </button>
+        <button class="action-btn" id="btnShareResult" type="button">
+          <i class="fas fa-share-nodes"></i> <span data-i18n="btnShare">مشاركة النتيجة</span>
+        </button>
+        <button class="action-btn" id="btnPrintPdf" type="button">
+          <i class="fas fa-file-pdf"></i> <span data-i18n="btnPdf">تقرير PDF</span>
+        </button>
+        <button class="action-btn" id="btnAdvTools" type="button">
+          <i class="fas fa-star"></i> <span data-i18n="btnAdvTools">أدوات هندسية أخرى</span>
+        </button>
+      </div>
+      <button class="action-btn" id="btnReset" type="button">
+        <i class="fas fa-rotate-left"></i> <span data-i18n="btnReset">إعادة ضبط</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="card" aria-labelledby="resHeading">
+    <h2 id="resHeading"><i class="fas fa-sparkles"></i> <span data-i18n="resHeading">النتائج</span></h2>
+    <div class="res-grid">
+        <div class="res-cell highlight">
+          <div class="res-cell-top"><small data-i18n="r_p">القدرة اللي بتتحرق فيها</small> <button type="button" class="copy-mini" data-copy="p"><i class="fas fa-copy"></i> <span data-i18n="btnCopy">نسخ</span></button></div>
+          <b id="p" class="ltr">—</b>
+        </div>
+        <div class="res-cell highlight">
+          <div class="res-cell-top"><small data-i18n="r_iout">التيار في المقاومة</small> <button type="button" class="copy-mini" data-copy="iout"><i class="fas fa-copy"></i> <span data-i18n="btnCopy">نسخ</span></button></div>
+          <b id="iout" class="ltr">—</b>
+        </div>
+        <div class="res-cell">
+          <div class="res-cell-top"><small data-i18n="r_rec">اشتري مقاومة قدرتها</small> <button type="button" class="copy-mini" data-copy="rec"><i class="fas fa-copy"></i> <span data-i18n="btnCopy">نسخ</span></button></div>
+          <b id="rec" class="ltr">—</b>
+        </div>
+        <div class="res-cell">
+          <div class="res-cell-top"><small data-i18n="r_headroom">نسبة القدرة لقدرة المقاومة المقترحة</small> <button type="button" class="copy-mini" data-copy="headroom"><i class="fas fa-copy"></i> <span data-i18n="btnCopy">نسخ</span></button></div>
+          <b id="headroom" class="ltr">—</b>
+        </div>
+    </div>
+  </section>
+
+  <!-- Method Explanation & Example -->
+  <section class="content-card" aria-labelledby="methodHeading">
+    <h2 id="methodHeading"><i class="fas fa-compass-drafting"></i> <span data-i18n="methodHeading">طريقة الحساب</span></h2>
+    <p style="color:var(--mut); font-size:0.92rem;" data-i18n-html="methodP1">أي مقاومة بيعدي فيها تيار بتحوّل جزء من الطاقة لحرارة: <strong>P = I² × R = V² ÷ R</strong>. لو القدرة أكبر من تحمّل المقاومة (⅛ أو ¼ أو ½ أو 1W…) هتسخن، قيمتها هتتغير، وممكن تتحرق.</p>
+    <div class="formula-box">P = V × I = V² / R = I² × R</div>
+    <p style="color:var(--mut); font-size:0.9rem; margin-bottom:0.8rem;" data-i18n-html="methodP2">الحاسبة بتحسب القدرة وبتقترح المقاس الآمن بهامش، عشان المقاومة متشتغلش على حدها.</p>
+    <ul class="info-list">
+        <li data-i18n-html="sym1"><strong>P</strong> = القدرة المتبددة كحرارة (W)</li>
+        <li data-i18n-html="sym2"><strong>V</strong> = الجهد على المقاومة (V)</li>
+        <li data-i18n-html="sym3"><strong>I</strong> = التيار المار فيها (A)</li>
+        <li data-i18n-html="sym4"><strong>R</strong> = قيمة المقاومة (Ω)</li>
+    </ul>
+
+    <div class="qm-step-block" style="margin-top:1rem;">
+      <div class="qm-step-title" style="justify-content:space-between;">
+        <span><i class="fas fa-lightbulb" style="color:var(--warn);"></i> <span data-i18n="exHeading">مثال تطبيقي</span></span>
+        <button type="button" class="btn-sm" id="btnLoadMainEx"><i class="fas fa-play"></i> <span data-i18n="btnLoadEx">تطبيق المثال</span></button>
+      </div>
+      <ul class="info-list">
+          <li data-i18n-html="exLi1"><strong>12V</strong> على مقاومة <strong>220Ω</strong></li>
+          <li data-i18n-html="exLi2">التيار: I = 12 ÷ 220 = <strong>54.5mA</strong></li>
+          <li data-i18n-html="exLi3">القدرة: P ≈ <strong>655mW</strong></li>
+          <li data-i18n-html="exLi4">اشتري مقاومة <strong>2W</strong> — هتشتغل على <strong>33%</strong> بس من قدرتها</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Tips -->
+  <section class="content-card" aria-labelledby="tipsHeading">
+    <h2 id="tipsHeading"><i class="fas fa-lightbulb"></i> <span data-i18n="tipsHeading">نصائح وتحذيرات</span></h2>
+    <ul class="info-list">
+        <li data-i18n-html="tip1">خلّي المقاومة شغالة على <strong>نص قدرتها أو أقل</strong> عشان متسخنش جامد وتعيش.</li>
+        <li data-i18n-html="tip2">متشغّلش المقاومة عند قدرتها الاسمية باستمرار؛ سيب هامش حوالي 2×.</li>
+        <li data-i18n-html="tip3">اتأكد كمان من <strong>أقصى جهد</strong> تتحمله المقاومة، مش الوات بس.</li>
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section class="content-card" aria-labelledby="faqHeading">
+    <h2 id="faqHeading"><i class="fas fa-circle-question"></i> <span data-i18n="faqHeading">الأسئلة الشائعة</span></h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary class="faq-question"><span data-i18n="faq1Q">ليه أختار مقاومة بقدرة ضعف اللي محتاجها؟</span> <i class="fas fa-chevron-down"></i></summary>
+        <div class="faq-answer" data-i18n="faq1A">المقاومة اللي شغالة قرب حدها بتسخن جامد وقيمتها بتتغير وعمرها بيقل. بهامش 2× بتشتغل أبرد وتعيش أطول بكتير.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span data-i18n="faq2Q">المقاومة عندي بتسخن جامد، أعمل إيه؟</span> <i class="fas fa-chevron-down"></i></summary>
+        <div class="faq-answer" data-i18n="faq2A">زوّد قدرتها (وات أكبر) أو قلّل الجهد/التيار عليها. لو لسه سخنة، شوف التهوية ومساحة النحاس حواليها.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span data-i18n="faq3Q">هل القدرة هي الحاجة الوحيدة المهمة؟</span> <i class="fas fa-chevron-down"></i></summary>
+        <div class="faq-answer" data-i18n="faq3A">لأ. اتأكد كمان إن الجهد على المقاومة أقل من أقصى جهد تشغيل مكتوب في الداتاشيت.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Saved History -->
+  <section class="history-card" aria-labelledby="historyHeading">
+    <div class="history-header">
+      <h3 id="historyHeading"><i class="fas fa-clock-rotate-left"></i> <span data-i18n="historyHeading">الحسابات المحفوظة</span></h3>
+      <div class="history-actions">
+        <button class="btn-sm" id="btnExportJson" type="button"><i class="fas fa-download"></i> <span data-i18n="btnExport">تصدير JSON</span></button>
+        <button class="btn-sm del" id="btnClearHistory" type="button"><i class="fas fa-trash"></i> <span data-i18n="btnClear">مسح الكل</span></button>
+      </div>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </section>
+</main>
+
+<!-- Advanced Tools Modal -->
+<div class="modal-overlay" id="advToolsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="modalTitle"><i class="fas fa-star" style="color:var(--acc);"></i> <span data-i18n="modalTitle">أدوات هندسية ذات صلة</span></h3>
+      <button class="close-modal-btn" id="btnCloseModal" type="button" aria-label="Close"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="tools-grid">
+      <a href="/sites/appliance-electricity-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-plug-circle-bolt"></i> Household Electricity Consumption</div><p>List home appliances and daily hours to estimate monthly kWh, cost and the biggest energy users.</p></a>
+      <a href="/sites/rc-filter-lc-resonance-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-wave-square"></i> LC Impedance &amp; Resonance</div><p>Capacitor/inductor impedance, LC resonance frequency and the capacitance for a target resonance.</p></a>
+      <a href="/sites/op-amp-gain-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-arrow-trend-up"></i> Op-Amp Gain Calculator</div><p>Inverting and non-inverting gain, resistor pairs for a target gain, and output clipping checks.</p></a>
+      <a href="/sites/lm317-voltage-regulator-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-bolt"></i> LM317 Voltage Regulator</div><p>Resistors for a target output voltage, nearest E24 flavours, and regulator dissipation.</p></a>
+      <a href="/sites/pwm-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-wave-square"></i> PWM Calculator</div><p>analogWrite value to duty cycle, average voltage, and on/off times for Arduino &amp; ESP32.</p></a>
+      <a href="/sites/led-room-lighting-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-lightbulb"></i> LED Room Lighting Calculator</div><p>How many LED bulbs a room needs from area, lux, lumens and wall utilisation.</p></a>
+      <a href="/sites/voltage-stabilizer-sizing-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-scale-balanced"></i> Voltage Stabilizer Sizing</div><p>AVR kVA sizing from load watts, lowest mains voltage and motor starting surge.</p></a>
+      <a href="/sites/generator-sizing-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-gas-pump"></i> Generator Sizing Calculator</div><p>Running vs motor-surge kVA with power factor and headroom for a backup generator.</p></a>
+      <a href="/sites/electric-water-heater-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-temperature-high"></i> Electric Water Heater Calculator</div><p>Heating time, energy per heat, showers per tank and monthly bill impact.</p></a>
+      <a href="/sites/transistor-base-resistor-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-toggle-on"></i> Transistor Base Resistor</div><p>NPN base resistor to saturate a switch from an MCU pin, with nearest E24 value.</p></a>
+      <a href="/sites/linear-regulator-thermal-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-fan"></i> Linear Regulator Thermal</div><p>Dissipation, efficiency and junction temperature for 7805/LM317/LDO regulators.</p></a>
+      <a href="/sites/mosfet-thermal-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-microchip"></i> MOSFET Thermal Calculator</div><p>Conduction + switching losses and junction temperature from Rds(on).</p></a>
+      <a href="/sites/arduino-timer-ctc-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-stopwatch"></i> Arduino Timer CTC Calculator</div><p>AVR Timer1/Timer2 CTC prescaler + OCR for a target interrupt frequency.</p></a>
+      <a href="/sites/i2c-pullup-resistor-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-link"></i> I2C Pull-up Resistor</div><p>Allowed SDA/SCL pull-up range from bus voltage, capacitance and speed.</p></a>
+      <a href="/sites/ntc-thermistor-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-temperature-half"></i> NTC Thermistor Calculator</div><p>Beta-equation temperature from resistance or ADC divider reading, with Arduino code.</p></a>
+      <a href="/sites/antenna-length-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-tower-broadcast"></i> Antenna Length Calculator</div><p>Quarter-wave and half-wave wire lengths from frequency, velocity factor and end effect.</p></a>
+      <a href="/sites/crystal-load-capacitor-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-clock"></i> Crystal Load Capacitors</div><p>C1 = C2 load capacitors from crystal CL and stray capacitance, with standard values.</p></a>
+      <a href="/sites/fuse-selection-calculator.html" class="tool-tile"><div class="tool-tile-header"><i class="fas fa-shield-halved"></i> Fuse Selection Calculator</div><p>Fuse rating from load current, load type inrush factor and temperature derating.</p></a>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><i class="fas fa-check-circle" style="color:var(--ok);"></i> <span id="toastMsg"></span></div>
+
+<!-- Footer Chrome -->
+<footer class="mta-foot" role="contentinfo">
+  <div class="mta-foot-in">
+    <div class="mta-social">
+      <a href="https://github.com/mohamed22tarek5" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/mohamedtarek225" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://www.instagram.com/_m7md_tarek_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/+201090637406" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p class="mta-copy">&copy; <span id="currentYear">2026</span> Mohamed Tarek Abdelhady. All Rights Reserved. | <a href="/">Back to Portfolio</a></p>
+    <div class="mta-actions">
+      <button class="mta-btn" data-mta-toggle type="button" aria-label="Toggle dark/light mode"><i class="fas fa-moon" data-mta-icon></i></button>
+      <button class="mta-btn" id="backToTop" data-mta-top type="button" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  const I18N = { ar: {"navHome": "الرئيسية", "navTools": "الأدوات", "langSwitch": "English", "nutshellTitle": "باختصار", "calcHeading": "الحاسبة", "btnSave": "حفظ الحساب", "btnPdf": "تقرير PDF", "btnAdvTools": "أدوات هندسية أخرى", "btnReset": "إعادة ضبط", "btnCopy": "نسخ", "btnCopyLink": "نسخ رابط بالقيم", "btnShare": "مشاركة النتيجة", "lblExamples": "مثال:", "resHeading": "النتائج", "methodHeading": "طريقة الحساب", "exHeading": "مثال تطبيقي", "btnLoadEx": "تطبيق المثال", "tipsHeading": "نصائح وتحذيرات", "faqHeading": "الأسئلة الشائعة", "historyHeading": "الحسابات المحفوظة", "btnExport": "تصدير JSON", "btnClear": "مسح الكل", "modalTitle": "أدوات هندسية ذات صلة", "codeLabel": "الكود:", "emptyHistory": "لسه مفيش حسابات محفوظة. أي حساب تحفظه هيظهر هنا.", "confirmClear": "متأكد إنك عايز تمسح كل الحسابات المحفوظة؟", "toastCopied": "اتنسخ!", "toastSaved": "اتحفظت!", "toastReset": "اتعملت إعادة ضبط", "toastLoaded": "اتحمّلت القيمة المحفوظة", "toastDeleted": "اتمسحت", "toastCleared": "اتمسحت كل الحسابات", "toastExported": "اتصدّرت", "toastExample": "اتطبق المثال", "printDateLabel": "تاريخ الإنشاء:", "navCurrent": "حاسبة قدرة المقاومة", "heroBadge": "إلكترونيات • قدرة وأمان", "heroTitle": "حاسبة قدرة <span class=\"grad\">المقاومة</span>", "heroSubtitle": "اعرف المقاومة بتحرق كام وات، ومحتاج تشتري مقاومة ¼ ولا ½ ولا 1 وات.", "nutshellBody": "<code>P = V × I = V²/R = I² × R</code> — أي مقاومة بيعدي فيها تيار بتحوّل الطاقة لحرارة، والحاسبة تقترح مقاومة بقدرة آمنة بهامش ضعف تقريبًا.", "warnBody": "القاعدة: خلّي المقاومة شغالة على نص قدرتها أو أقل، عشان متسخنش جامد وتعيش.", "presetLabel": "12V · 220Ω", "f_mode": "طريقة الحساب", "f_v": "الجهد على المقاومة", "f_r": "قيمة المقاومة", "f_i": "التيار", "opt_mode_vr": "الجهد والمقاومة", "opt_mode_ir": "التيار والمقاومة", "opt_mode_vi": "الجهد والتيار", "r_p": "القدرة اللي بتتحرق فيها", "r_iout": "التيار في المقاومة", "r_rec": "اشتري مقاومة قدرتها", "r_headroom": "نسبة القدرة لقدرة المقاومة المقترحة", "methodP1": "أي مقاومة بيعدي فيها تيار بتحوّل جزء من الطاقة لحرارة: <strong>P = I² × R = V² ÷ R</strong>. لو القدرة أكبر من تحمّل المقاومة (⅛ أو ¼ أو ½ أو 1W…) هتسخن، قيمتها هتتغير، وممكن تتحرق.", "methodP2": "الحاسبة بتحسب القدرة وبتقترح المقاس الآمن بهامش، عشان المقاومة متشتغلش على حدها.", "sym1": "<strong>P</strong> = القدرة المتبددة كحرارة (W)", "sym2": "<strong>V</strong> = الجهد على المقاومة (V)", "sym3": "<strong>I</strong> = التيار المار فيها (A)", "sym4": "<strong>R</strong> = قيمة المقاومة (Ω)", "exLi1": "<strong>12V</strong> على مقاومة <strong>220Ω</strong>", "exLi2": "التيار: I = 12 ÷ 220 = <strong>54.5mA</strong>", "exLi3": "القدرة: P ≈ <strong>655mW</strong>", "exLi4": "اشتري مقاومة <strong>2W</strong> — هتشتغل على <strong>33%</strong> بس من قدرتها", "tip1": "خلّي المقاومة شغالة على <strong>نص قدرتها أو أقل</strong> عشان متسخنش جامد وتعيش.", "tip2": "متشغّلش المقاومة عند قدرتها الاسمية باستمرار؛ سيب هامش حوالي 2×.", "tip3": "اتأكد كمان من <strong>أقصى جهد</strong> تتحمله المقاومة، مش الوات بس.", "faq1Q": "ليه أختار مقاومة بقدرة ضعف اللي محتاجها؟", "faq1A": "المقاومة اللي شغالة قرب حدها بتسخن جامد وقيمتها بتتغير وعمرها بيقل. بهامش 2× بتشتغل أبرد وتعيش أطول بكتير.", "faq2Q": "المقاومة عندي بتسخن جامد، أعمل إيه؟", "faq2A": "زوّد قدرتها (وات أكبر) أو قلّل الجهد/التيار عليها. لو لسه سخنة، شوف التهوية ومساحة النحاس حواليها.", "faq3Q": "هل القدرة هي الحاجة الوحيدة المهمة؟", "faq3A": "لأ. اتأكد كمان إن الجهد على المقاومة أقل من أقصى جهد تشغيل مكتوب في الداتاشيت."}, en: {"navHome": "Home", "navTools": "Tools", "langSwitch": "العربية", "nutshellTitle": "In a Nutshell", "calcHeading": "Calculator", "btnSave": "Save calculation", "btnPdf": "PDF report", "btnAdvTools": "More engineering tools", "btnReset": "Reset", "btnCopy": "Copy", "btnCopyLink": "Copy link with values", "btnShare": "Share result", "lblExamples": "Example:", "resHeading": "Results", "methodHeading": "How it works", "exHeading": "Worked example", "btnLoadEx": "Load example", "tipsHeading": "Tips & warnings", "faqHeading": "FAQ", "historyHeading": "Saved calculations", "btnExport": "Export JSON", "btnClear": "Clear all", "modalTitle": "Related engineering tools", "codeLabel": "Code:", "emptyHistory": "No saved calculations yet. Saved ones will appear here.", "confirmClear": "Are you sure you want to clear all saved calculations?", "toastCopied": "Copied!", "toastSaved": "Saved!", "toastReset": "Reset done", "toastLoaded": "Saved calculation loaded", "toastDeleted": "Deleted", "toastCleared": "All saved calculations cleared", "toastExported": "Exported", "toastExample": "Example loaded", "printDateLabel": "Date Generated:", "navCurrent": "Resistor Power Dissipation Calculator", "heroBadge": "Electronics • Power & Safety", "heroTitle": "<span class=\"grad\">Resistor Power Dissipation</span> Calculator", "heroSubtitle": "Calculate resistor power dissipation, current, and recommended wattage rating from voltage and resistance. Avoid overheating with safe derating.", "nutshellBody": "Current through a resistor turns energy into heat — <code>P = V × I = V²/R = I² × R</code> — and the calculator suggests a safe rating with about 2× headroom.", "warnBody": "Do not run resistors at their rated wattage continuously; derate (use ~2×). Also check maximum working voltage.", "presetLabel": "12V · 220Ω", "f_mode": "Calculation mode", "f_v": "Voltage across resistor", "f_r": "Resistance", "f_i": "Current", "opt_mode_vr": "Voltage & Resistance", "opt_mode_ir": "Current & Resistance", "opt_mode_vi": "Voltage & Current", "r_p": "Power dissipation", "r_iout": "Current", "r_rec": "Recommended resistor rating", "r_headroom": "Load vs rating", "methodP1": "Any resistor carrying current turns part of the energy into heat: <strong>P = I² × R = V² ÷ R</strong>. If that power is above what the resistor can handle (⅛, ¼, ½, 1 W…), it overheats, its value drifts, and it can burn out.", "methodP2": "This calculator works out the dissipation and suggests the next safe standard wattage with about <strong>2× headroom (≈50% derating)</strong>, so the resistor never runs at its limit.", "sym1": "<strong>P</strong> = Power dissipated as heat (W)", "sym2": "<strong>V</strong> = Voltage across the resistor (V)", "sym3": "<strong>I</strong> = Current through it (A)", "sym4": "<strong>R</strong> = Resistance (Ω)", "exLi1": "<strong>12 V</strong> across a <strong>220 Ω</strong> resistor", "exLi2": "Current: I = 12 ÷ 220 = <strong>54.5 mA</strong>", "exLi3": "Power: P = 12 × 0.0545 ≈ <strong>655 mW</strong>", "exLi4": "Buy a <strong>2 W</strong> resistor — it runs at only <strong>33%</strong> of its rating", "tip1": "Keep a resistor at <strong>half its rated power or less</strong> so it stays cool and lasts longer.", "tip2": "Do not run resistors at their rated wattage continuously; derate by about 2×.", "tip3": "Also check the resistor's <strong>maximum working voltage</strong>, not just its wattage.", "faq1Q": "Why choose a resistor rated twice what I need?", "faq1A": "Running near the limit makes it hot, drift and die early. With 2× headroom it runs cooler and lasts much longer.", "faq2Q": "My resistor gets very hot — what should I do?", "faq2A": "Use a higher wattage rating or reduce the voltage/current across it. If still hot, check airflow and copper area around it.", "faq3Q": "Is wattage the only thing that matters?", "faq3A": "No. Also make sure the voltage across the resistor stays below its maximum working voltage in the datasheet."} };
+  const $ = id => document.getElementById(id);
+  const FIELD_IDS = ["mode", "v", "r", "i"];
+  const DEFAULTS = {"mode": "vr", "v": "12", "r": "220", "i": "0.05"};
+  const EXAMPLE = {"mode": "vr", "v": 12, "r": 220, "i": 0.05};
+  const STORAGE_KEY = 'mta-save-resistor-power-calculator';
+  const LANG_KEY = 'mta-lang-resistor-power-calculator';
+
+  let curLang = 'ar';
+  try {
+    const q = new URLSearchParams(location.search);
+    const ql = q.get('lang');
+    if (ql === 'en' || ql === 'ar') curLang = ql;
+    else {
+      const savedLang = localStorage.getItem(LANG_KEY);
+      if (savedLang === 'en' || savedLang === 'ar') curLang = savedLang;
+    }
+  } catch (e) {}
+
+  function t(key) {
+    return (I18N[curLang] && I18N[curLang][key]) || I18N.en[key] || key;
+  }
+
+  function applyLanguage(lang) {
+    curLang = lang;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const k = el.getAttribute('data-i18n-html');
+      if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
+    });
+    const ll = $('langLabel');
+    if (ll) ll.textContent = I18N[lang].langSwitch;
+    renderHistory();
+    calc();
+  }
+
+  function showToast(msg) {
+    const m = $('toastMsg'), box = $('toast');
+    if (m) m.textContent = msg;
+    if (box) { box.classList.add('show'); setTimeout(() => box.classList.remove('show'), 2600); }
+  }
+
+  function escapeHtml(x) {
+    return String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+function fmt(v,d=2){if(!Number.isFinite(v))return '—';const a=Math.abs(v);if(a!==0&&(a>=1e6||a<0.001))return v.toExponential(3);return parseFloat(v.toFixed(d)).toString();}
+      function num(id){const el=$(id);if(!el)return NaN;const v=parseFloat(el.value);return Number.isFinite(v)?v:NaN;}
+      function val(id){const el=$(id);return el?el.value:'';}
+function compute(){
+  const mode = val('mode');
+  document.getElementById('f_v').style.display = (mode==='ir') ? 'none':'';
+  document.getElementById('f_r').style.display = (mode==='vi') ? 'none':'';
+  document.getElementById('f_i').style.display = (mode==='ir'||mode==='vi') ? '':'none';
+  const V=num('v'), R=num('r'), Iin=num('i');
+  let P=NaN, I=NaN;
+  if(mode==='vr'){ if(R>0&&Number.isFinite(V)){ I=V/R; P=V*I; } }
+  else if(mode==='ir'){ if(R>0&&Number.isFinite(Iin)){ I=Iin; P=I*I*R; } }
+  else { if(Number.isFinite(V)&&Number.isFinite(Iin)&&Iin!==0){ I=Iin; P=V*I; } }
+  if(!Number.isFinite(P)||P<0){['p','iout','rec','headroom'].forEach(id=>{const el=document.getElementById(id); if(el) el.textContent='—';}); return;}
+  const ratings=[0.125,0.25,0.5,1,2,3,5,10,25,50,100];
+  let pick=ratings[ratings.length-1];
+  for(const rr of ratings){ if(rr >= P*2){ pick=rr; break; } }
+  if(P*2>ratings[ratings.length-1]) pick=Math.ceil(P*2);
+  const load = pick>0 ? (P/pick*100) : NaN;
+  document.getElementById('p').textContent=fmt(P,4)+' W';
+  document.getElementById('iout').textContent=fmt(I,6)+' A';
+  document.getElementById('rec').textContent=(pick>=1?fmt(pick,2)+' W':fmt(pick*1000,0)+' mW');
+  document.getElementById('headroom').textContent=fmt(load,1)+' %';
+  const warn=document.getElementById('note');
+  if(P<=0) warn.textContent=t('warnBody');
+  else if(load>80) warn.textContent=('Danger: resistor will run near its limit. Use a higher wattage or reduce voltage/current.');
+  else if(load>50) warn.textContent=('Warning: load is above 50% of rating. Prefer higher wattage (rule: keep at 50% or less).');
+  else warn.textContent=('Good: within safe margin (≤50%). Rule: run resistor at half its rating or less.');
+}
+      function calc() { try { compute(); } catch (e) { console.error(e); } }
+
+      function applyValues(map) {
+        for (const k in map) { const el = $(k); if (el) el.value = String(map[k]); }
+      }
+      function buildUrl() {
+        const prm = new URLSearchParams();
+        FIELD_IDS.forEach(id => { const el = $(id); if (el) prm.set(id, el.value); });
+        prm.set('lang', curLang);
+        return location.origin + location.pathname + '?' + prm.toString();
+      }
+      function restoreFromUrl() {
+        try {
+          const prm = new URLSearchParams(location.search);
+          FIELD_IDS.forEach(id => { if (prm.has(id)) { const el = $(id); if (el) el.value = prm.get(id); } });
+        } catch (e) {}
+      }
+
+      function getHistory() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (e) { return []; }
+      }
+      function firstResultText() {
+        const el = document.querySelector('.res-cell b');
+        return el ? (el.textContent || '') : '';
+      }
+      function renderHistory() {
+        const list = getHistory();
+        const el = $('historyList');
+        if (!el) return;
+        if (!list.length) {
+          el.innerHTML = '<div class="empty-state">' + escapeHtml(t('emptyHistory')) + '</div>';
+          return;
+        }
+        el.innerHTML = list.map((item, idx) =>
+          '<div class="history-item"><div class="history-meta">' +
+          '<strong class="ltr">' + escapeHtml(item.summary || '') + '</strong>' +
+          '<span class="ltr">' + escapeHtml(item.timestamp || '') + '</span></div>' +
+          '<div style="display:flex; gap:0.4rem;">' +
+          '<button type="button" class="btn-sm" data-load-idx="' + idx + '" aria-label="Load"><i class="fas fa-arrow-rotate-left"></i></button>' +
+          '<button type="button" class="btn-sm del" data-del-idx="' + idx + '" aria-label="Delete"><i class="fas fa-trash"></i></button>' +
+          '</div></div>'
+        ).join('');
+        el.querySelectorAll('[data-load-idx]').forEach(b => {
+          b.addEventListener('click', () => {
+            const item = getHistory()[Number(b.getAttribute('data-load-idx'))];
+            if (!item) return;
+            applyValues(item.values || {});
+            calc();
+            showToast(t('toastLoaded'));
+          });
+        });
+        el.querySelectorAll('[data-del-idx]').forEach(b => {
+          b.addEventListener('click', () => {
+            const arr = getHistory();
+            arr.splice(Number(b.getAttribute('data-del-idx')), 1);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (e) {}
+            renderHistory();
+            showToast(t('toastDeleted'));
+          });
+        });
+      }
+
+      FIELD_IDS.forEach(id => {
+        const el = $(id);
+        if (el) { el.addEventListener('input', calc); el.addEventListener('change', calc); }
+      });
+
+      document.querySelectorAll('.copy-mini[data-copy]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetEl = $(btn.getAttribute('data-copy'));
+          if (!targetEl) return;
+          navigator.clipboard.writeText(targetEl.textContent).then(() => showToast(t('toastCopied'))).catch(() => {});
+        });
+      });
+
+      function loadExample() {
+        applyValues(EXAMPLE);
+        calc();
+        showToast(t('toastExample'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      const btnPreset = $('btnPresetExample');
+      if (btnPreset) btnPreset.addEventListener('click', loadExample);
+      const btnLoadEx = $('btnLoadMainEx');
+      if (btnLoadEx) btnLoadEx.addEventListener('click', loadExample);
+
+      $('btnReset').addEventListener('click', () => {
+        applyValues(DEFAULTS);
+        calc();
+        if (history.replaceState) history.replaceState(null, '', location.pathname);
+        showToast(t('toastReset'));
+      });
+      $('btnPrintPdf').addEventListener('click', () => {
+        const pd = $('printDate');
+        if (pd) pd.textContent = new Date().toLocaleString();
+        window.print();
+      });
+      const advModal = $('advToolsModal');
+      $('btnAdvTools').addEventListener('click', () => advModal.classList.add('open'));
+      $('btnCloseModal').addEventListener('click', () => advModal.classList.remove('open'));
+      advModal.addEventListener('click', e => { if (e.target === advModal) advModal.classList.remove('open'); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') advModal.classList.remove('open'); });
+
+      $('btnLangToggle').addEventListener('click', () => applyLanguage(curLang === 'ar' ? 'en' : 'ar'));
+
+      $('btnCopyLink').addEventListener('click', () => {
+        navigator.clipboard.writeText(buildUrl()).then(() => showToast(t('toastCopied'))).catch(() => {});
+      });
+      $('btnShareResult').addEventListener('click', () => {
+        const url = buildUrl();
+        if (navigator.share) navigator.share({ title: t('navCurrent'), text: firstResultText(), url: url }).catch(() => {});
+        else navigator.clipboard.writeText(url).then(() => showToast(t('toastCopied'))).catch(() => {});
+      });
+
+      $('btnSaveCalc').addEventListener('click', () => {
+        const values = {};
+        FIELD_IDS.forEach(id => { const el = $(id); if (el) values[id] = el.value; });
+        const arr = getHistory();
+        arr.unshift({ values: values, summary: firstResultText(), timestamp: new Date().toLocaleString() });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 25))); } catch (e) {}
+        renderHistory();
+        showToast(t('toastSaved'));
+      });
+      $('btnExportJson').addEventListener('click', () => {
+        const arr = getHistory();
+        if (!arr.length) return;
+        const blob = new Blob([JSON.stringify(arr, null, 2)], { type: 'application/json' });
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = u;
+        a.download = 'resistor-power-calculator-history.json';
+        a.click();
+        URL.revokeObjectURL(u);
+        showToast(t('toastExported'));
+      });
+      $('btnClearHistory').addEventListener('click', () => {
+        if (confirm(t('confirmClear'))) {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          renderHistory();
+          showToast(t('toastCleared'));
+        }
+      });
+
+      restoreFromUrl();
+      applyLanguage(curLang);
+})();
+</script>
+
+<script src="/pwa.js" defer></script>
+<script src="mta-chrome.js" defer></script>
+<!-- Vercel Speed Insights -->
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>

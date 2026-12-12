@@ -1,0 +1,3759 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="canonical" href="https://mohamed-tarek-abdelhady.vercel.app/sites/kmap-boolean-simplifier.html">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Boolean Logic Simplifier &amp; Karnaugh Map (K-map) Calculator | Mohamed Tarek Abdelhady</title>
+  <meta name="description" content="Simplify Boolean expressions and Karnaugh Maps (2 to 8 variables) into minimal SOP and POS forms using Quine-McCluskey &amp; Petrick's method with interactive K-map, truth table, logic circuit diagram, 74HC IC count, and Verilog HDL code.">
+  <meta name="author" content="Mohamed Tarek Abdelhady">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0e1a">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Boolean Logic Simplifier &amp; Karnaugh Map (K-map) Calculator | Mohamed Tarek Abdelhady">
+  <meta property="og:description" content="Interactive Karnaugh Map (K-map) &amp; Quine-McCluskey Boolean simplifier with SOP/POS minimization, step-by-step grouping, truth table, SVG logic circuit, and Verilog code.">
+  <meta property="og:image" content="https://mohamed-tarek-abdelhady.vercel.app/photo.jpg">
+  <meta property="og:image:width" content="851">
+  <meta property="og:image:height" content="1134">
+  <meta property="og:image:alt" content="Mohamed Tarek Abdelhady — Communication Engineer">
+  <meta property="og:url" content="https://mohamed-tarek-abdelhady.vercel.app/sites/kmap-boolean-simplifier.html">
+  <meta property="og:updated_time" content="2026-12-12T00:00:00+02:00">
+  <meta property="article:modified_time" content="2026-12-12T00:00:00+02:00">
+  <meta property="og:site_name" content="Mohamed Tarek Abdelhady Portfolio">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boolean Logic Simplifier &amp; Karnaugh Map (K-map) Calculator | Mohamed Tarek Abdelhady">
+  <meta name="twitter:description" content="Interactive K-map &amp; Quine-McCluskey Boolean simplifier with SOP/POS forms, truth table, logic gate circuit, and Verilog HDL output.">
+  <meta name="twitter:image" content="https://mohamed-tarek-abdelhady.vercel.app/photo.jpg">
+
+  <!-- PWA & Mobile Icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="K-Map Solver">
+  <meta name="application-name" content="K-Map Solver">
+  <meta name="msapplication-TileColor" content="#0a0e1a">
+  <meta name="msapplication-TileImage" content="/mstile-150x150.png">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icon.png" type="image/png" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+
+  <link rel="stylesheet" href="mta-chrome.css">
+
+  <!-- Schema.org WebApplication & BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Boolean Logic Simplifier & Karnaugh Map (K-map) Calculator",
+    "description": "Simplify Boolean expressions and Karnaugh Maps (2 to 8 variables) into minimal SOP and POS forms using Quine-McCluskey and Petrick's method with interactive K-map, truth table, logic circuit diagram, and Verilog HDL code.",
+    "url": "https://mohamed-tarek-abdelhady.vercel.app/sites/kmap-boolean-simplifier.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "author": {
+      "@type": "Person",
+      "name": "Mohamed Tarek Abdelhady",
+      "url": "https://mohamed-tarek-abdelhady.vercel.app"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mohamed-tarek-abdelhady.vercel.app/" },
+      { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://mohamed-tarek-abdelhady.vercel.app/tools.html" },
+      { "@type": "ListItem", "position": 3, "name": "K-Map & Boolean Simplifier", "item": "https://mohamed-tarek-abdelhady.vercel.app/sites/kmap-boolean-simplifier.html" }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --bg2: #0f1322;
+      --bg3: #141829;
+      --card: #161b2e;
+      --card2: #1c2240;
+      --acc: #3b82f6;
+      --acc-hover: #2563eb;
+      --acc-subtle: rgba(59, 130, 246, 0.12);
+      --acc-border: rgba(59, 130, 246, 0.35);
+      --txt: #f1f5f9;
+      --mut: #94a3b8;
+      --mut2: #64748b;
+      --br: rgba(255, 255, 255, 0.08);
+      --br-hover: rgba(255, 255, 255, 0.16);
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --cyan: #06b6d4;
+      --purple: #8b5cf6;
+      --r: 14px;
+      --r-sm: 8px;
+      --mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #06b6d4 55%, #8b5cf6 100%);
+      --gradient-glow: radial-gradient(circle at top center, rgba(59, 130, 246, 0.18) 0%, transparent 70%);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg2: #f1f5f9;
+      --bg3: #e2e8f0;
+      --card: #ffffff;
+      --card2: #f8fafc;
+      --acc: #2563eb;
+      --acc-hover: #1d4ed8;
+      --acc-subtle: rgba(37, 99, 235, 0.08);
+      --acc-border: rgba(37, 99, 235, 0.25);
+      --txt: #0f172a;
+      --mut: #475569;
+      --mut2: #94a3b8;
+      --br: rgba(0, 0, 0, 0.09);
+      --br-hover: rgba(0, 0, 0, 0.16);
+      --gradient-glow: radial-gradient(circle at top center, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: var(--gradient-glow);
+      background-attachment: fixed;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* Chrome bar tweaks for bilingual toggle */
+    .mta-bar-in {
+      direction: ltr;
+    }
+    .mta-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .lang-toggle-btn {
+      height: 42px;
+      padding: 0 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #161b2e;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .lang-toggle-btn:hover {
+      color: #60a5fa;
+      border-color: rgba(59, 130, 246, 0.45);
+      transform: translateY(-1px);
+    }
+    [data-theme="light"] .lang-toggle-btn {
+      background: #ffffff;
+      border-color: rgba(0, 0, 0, 0.1);
+      color: #0f172a;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      padding-top: 0.5rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      background: var(--acc-subtle);
+      border: 1px solid var(--acc-border);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--acc);
+      margin-bottom: 0.9rem;
+    }
+
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--acc);
+      box-shadow: 0 0 8px var(--acc);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+      line-height: 1.25;
+    }
+
+    .hero .grad {
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: var(--mut);
+      font-size: 0.96rem;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--acc-border);
+      border-radius: var(--r);
+      padding: 1.1rem 1.35rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-card::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 4px;
+      background: var(--gradient-accent);
+    }
+
+    .summary-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--acc);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-card p {
+      font-size: 0.9rem;
+      color: var(--mut);
+    }
+
+    .summary-card code {
+      font-family: var(--mono);
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      padding: 0.1rem 0.4rem;
+      border-radius: 5px;
+      color: var(--cyan);
+      font-size: 0.85em;
+    }
+
+    /* Cards & Grids */
+    .card, .content-card, .history-card {
+      background: var(--card);
+      border: 1px solid var(--br);
+      border-radius: var(--r);
+      padding: 1.4rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .card h2, .content-card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--txt);
+      border-bottom: 1px solid var(--br);
+      padding-bottom: 0.7rem;
+    }
+
+    .card h2 i, .content-card h2 i {
+      color: var(--acc);
+    }
+
+    .calc-input-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 0.8fr 1fr;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    @media (max-width: 820px) {
+      .calc-input-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label.lbl {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--txt);
+      margin-bottom: 0.4rem;
+    }
+
+    label.lbl .opt {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--mut2);
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      color: var(--txt);
+      font-size: 0.95rem;
+      font-family: var(--mono);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    select {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--acc);
+      box-shadow: 0 0 0 3px var(--acc-subtle);
+    }
+
+    .input-error-banner {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--r-sm);
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: var(--err);
+      font-size: 0.86rem;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .input-error-banner.show {
+      display: flex;
+    }
+
+    .input-warn-banner {
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--r-sm);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--warn);
+      font-size: 0.84rem;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .input-warn-banner.show {
+      display: flex;
+    }
+
+    /* Presets & Empty Map Rows */
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.95rem;
+    }
+
+    .presets-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--mut);
+      margin-inline-end: 0.25rem;
+    }
+
+    .preset-btn {
+      padding: 0.34rem 0.7rem;
+      border-radius: 8px;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      color: var(--txt);
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: var(--mono);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .preset-btn.text-pill {
+      font-family: inherit;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--acc-subtle);
+      border-color: var(--acc);
+      color: var(--acc);
+    }
+
+    /* Action Toolbar */
+    .btn-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--br);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .action-btn {
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--br);
+      background: var(--bg2);
+      color: var(--txt);
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 150ms ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--acc);
+      color: var(--acc);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.primary {
+      background: var(--acc);
+      border-color: var(--acc);
+      color: #ffffff;
+    }
+
+    .action-btn.primary:hover {
+      background: var(--acc-hover);
+      color: #ffffff;
+    }
+
+    /* Results Summary Grid */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .res-cell {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      transition: border-color 150ms ease;
+    }
+
+    .res-cell.highlight {
+      border-color: var(--acc-border);
+      background: linear-gradient(135deg, var(--acc-subtle), var(--bg2));
+    }
+
+    .res-cell.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .res-cell small {
+      font-size: 0.78rem;
+      color: var(--mut);
+      font-weight: 600;
+    }
+
+    .res-cell b {
+      font-family: var(--mono);
+      font-size: 1.08rem;
+      color: var(--txt);
+      word-break: break-word;
+    }
+
+    .res-cell.highlight b {
+      color: var(--cyan);
+      font-size: 1.15rem;
+    }
+
+    .res-cell-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .copy-mini {
+      background: var(--bg3);
+      border: 1px solid var(--br);
+      color: var(--mut);
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-family: inherit;
+    }
+
+    .copy-mini:hover {
+      color: var(--acc);
+      border-color: var(--acc);
+    }
+
+    /* SOP / POS Segmented Switch */
+    .mode-switch-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: 10px;
+      padding: 0.25rem;
+      gap: 0.25rem;
+    }
+
+    .seg-tab {
+      padding: 0.45rem 1rem;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--mut);
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .seg-tab.active {
+      background: var(--acc);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
+    }
+
+    /* Two-column middle section: K-map + Circuit */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+
+    @media (max-width: 920px) {
+      .visual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .visual-grid > .card {
+      margin-bottom: 0;
+    }
+
+    /* K-Map Container */
+    .kmap-planes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.35rem;
+      direction: ltr;
+    }
+
+    .kmap-plane-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .kmap-plane-title {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .kmap-grid-wrap {
+      display: inline-grid;
+      align-items: center;
+      gap: 0;
+      user-select: none;
+    }
+
+    .kmap-corner {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--acc);
+      padding: 0.35rem 0.55rem;
+      text-align: center;
+      border-bottom: 1px solid var(--br-hover);
+      border-right: 1px solid var(--br-hover);
+      background: var(--bg2);
+      border-top-left-radius: 8px;
+    }
+
+    .kmap-col-hdr {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--mut);
+      text-align: center;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--br-hover);
+      background: var(--bg2);
+    }
+
+    .kmap-col-hdr:last-of-type {
+      border-top-right-radius: 8px;
+    }
+
+    .kmap-row-hdr {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--mut);
+      text-align: center;
+      padding: 0 0.55rem;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--br-hover);
+      background: var(--bg2);
+    }
+
+    .kmap-matrix {
+      position: relative;
+      display: grid;
+      background: var(--bg2);
+      border: 1px solid var(--br-hover);
+      border-bottom-right-radius: 8px;
+      overflow: hidden;
+    }
+
+    .kmap-cell {
+      width: 64px;
+      height: 58px;
+      border: 1px solid var(--br);
+      background: transparent;
+      color: var(--txt);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      transition: background 120ms ease, transform 80ms ease;
+    }
+
+    @media (max-width: 480px) {
+      .kmap-cell {
+        width: 54px;
+        height: 50px;
+      }
+      .kmap-row-hdr {
+        height: 50px;
+      }
+    }
+
+    .kmap-cell:hover {
+      background: var(--acc-subtle);
+    }
+
+    .kmap-cell .kval {
+      font-size: 1.2rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .kmap-cell[data-val="1"] .kval {
+      color: var(--ok);
+    }
+
+    .kmap-cell[data-val="0"] .kval {
+      color: var(--mut2);
+    }
+
+    .kmap-cell[data-val="X"] .kval {
+      color: var(--warn);
+    }
+
+    .kmap-cell .kidx {
+      position: absolute;
+      bottom: 3px;
+      right: 5px;
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--mut2);
+      z-index: 2;
+    }
+
+    .kmap-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .kmap-group-rect {
+      position: absolute;
+      border-width: 2.5px;
+      border-style: solid;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
+
+    .kmap-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      direction: ltr;
+    }
+
+    .kmap-legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--bg2);
+      border: 1.5px solid;
+    }
+
+    .kmap-legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .kmap-note {
+      text-align: center;
+      padding: 1.25rem;
+      background: var(--bg2);
+      border: 1px dashed var(--br-hover);
+      border-radius: var(--r-sm);
+      color: var(--mut);
+      font-size: 0.88rem;
+    }
+
+    /* Circuit Diagram */
+    .circuit-box {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      padding: 0.85rem;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circuit-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .ic-summary {
+      margin-top: 0.9rem;
+      padding: 0.75rem 1rem;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      font-size: 0.86rem;
+      color: var(--mut);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .ic-chips-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .ic-badge {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--acc-subtle);
+      border: 1px solid var(--acc-border);
+      color: var(--acc);
+    }
+
+    /* Collapsible / Section Tables */
+    .section-toggle-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      direction: ltr;
+    }
+
+    table.calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    table.calc-table th {
+      padding: 0.65rem 0.8rem;
+      background: var(--bg2);
+      color: var(--mut);
+      font-weight: 700;
+      border-bottom: 1px solid var(--br);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    table.calc-table td {
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1px solid var(--br);
+      font-family: var(--mono);
+      color: var(--txt);
+    }
+
+    table.calc-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.calc-table tr:hover td {
+      background: var(--bg2);
+    }
+
+    .tt-btn {
+      min-width: 34px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--br);
+      background: var(--bg3);
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tt-btn[data-val="1"] { color: var(--ok); border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.1); }
+    .tt-btn[data-val="0"] { color: var(--mut2); }
+    .tt-btn[data-val="X"] { color: var(--warn); border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.1); }
+
+    /* Quine-McCluskey Steps */
+    .qm-step-block {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+    }
+
+    .qm-step-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--txt);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .qm-rounds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .qm-round-card {
+      background: var(--card);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+    }
+
+    .qm-round-card h4 {
+      padding: 0.55rem 0.85rem;
+      background: var(--bg3);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cyan);
+      border-bottom: 1px solid var(--br);
+    }
+
+    .qm-status-merged {
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .qm-status-pi {
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .qm-epi-row {
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    /* Verilog Code Boxes */
+    .code-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 780px) {
+      .code-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .code-panel {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .code-panel-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.9rem;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--br);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--txt);
+    }
+
+    .code-panel pre {
+      padding: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--cyan);
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      margin: 0;
+      flex: 1;
+    }
+
+    /* Reference / Method / FAQ */
+    .info-list {
+      margin-inline-start: 1.25rem;
+      color: var(--mut);
+      font-size: 0.9rem;
+    }
+    .info-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    .formula-box {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--cyan);
+      direction: ltr;
+      text-align: center;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .faq-item {
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 0.9rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+    }
+
+    .faq-question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item[open] .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-question i {
+      color: var(--acc);
+      transition: transform 200ms ease;
+    }
+
+    .faq-answer {
+      padding: 0 1.1rem 0.95rem;
+      color: var(--mut);
+      font-size: 0.88rem;
+    }
+
+    /* Saved History */
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--br);
+      padding-bottom: 0.75rem;
+    }
+
+    .history-header h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      background: var(--bg3);
+      border: 1px solid var(--br);
+      color: var(--mut);
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 150ms ease;
+    }
+
+    .btn-sm:hover {
+      color: var(--txt);
+      border-color: var(--acc);
+    }
+
+    .btn-sm.del:hover {
+      color: var(--err);
+      border-color: var(--err);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      font-size: 0.85rem;
+    }
+
+    .history-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .history-meta strong {
+      color: var(--txt);
+      font-family: var(--mono);
+    }
+
+    .history-meta span {
+      color: var(--mut2);
+      font-size: 0.75rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--mut2);
+      font-size: 0.88rem;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--br-hover);
+      border-radius: var(--r);
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--br);
+      padding-bottom: 0.7rem;
+    }
+
+    .close-modal-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      color: var(--mut);
+      cursor: pointer;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .tool-tile {
+      display: block;
+      background: var(--bg2);
+      border: 1px solid var(--br);
+      border-radius: var(--r-sm);
+      padding: 0.9rem;
+      text-decoration: none;
+      color: var(--txt);
+      transition: all 150ms ease;
+    }
+
+    .tool-tile:hover {
+      border-color: var(--acc-border);
+      background: var(--card2);
+      transform: translateY(-2px);
+    }
+
+    .tool-tile-header {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 0.3rem;
+      color: var(--acc);
+    }
+
+    .tool-tile p {
+      font-size: 0.8rem;
+      color: var(--mut);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--card2);
+      border: 1px solid var(--acc-border);
+      color: var(--txt);
+      padding: 0.8rem 1.2rem;
+      border-radius: var(--r-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      transform: translateY(100px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 250ms ease, opacity 250ms ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Print Styles */
+    .print-header {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .mta-bar, .mta-foot, .btn-toolbar, .presets-row, .modal-overlay, .toast, .copy-mini, .btn-sm, .seg-tabs {
+        display: none !important;
+      }
+      .print-header {
+        display: block !important;
+        border-bottom: 2px solid #000;
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+      }
+      .card, .summary-card, .content-card, .history-card, .res-cell, .qm-step-block, .qm-round-card {
+        background: #ffffff !important;
+        border: 1px solid #ccc !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+      .kmap-cell, .kmap-corner, .kmap-col-hdr, .kmap-row-hdr, .kmap-matrix {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #999 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header Chrome -->
+<header class="mta-bar" id="header" role="banner">
+  <div class="mta-bar-in">
+    <nav aria-label="Breadcrumb" class="mta-crumbs">
+      <ol>
+        <li><a href="/" data-i18n="navHome">الرئيسية</a></li>
+        <li><a href="/tools.html" data-i18n="navTools">الأدوات</a></li>
+        <li aria-current="page" data-i18n="navCurrent">تبسيط الدوال المنطقية و K-map</li>
+      </ol>
+    </nav>
+    <div class="mta-bar-actions">
+      <button class="lang-toggle-btn" id="btnLangToggle" type="button" aria-label="Switch Language">
+        <i class="fas fa-language"></i> <span id="langLabel">English</span>
+      </button>
+      <button class="mta-btn" id="th" data-mta-toggle type="button" aria-label="Toggle dark/light mode">
+        <i class="fas fa-moon" data-mta-icon></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <!-- Print Header -->
+  <div class="print-header">
+    <h1>Mohamed Tarek Abdelhady — Boolean Logic &amp; K-Map Report</h1>
+    <p><strong>Date Generated:</strong> <span id="printDate"></span></p>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="pill">
+      <span class="dot"></span>
+      <span data-i18n="heroBadge">تصميم الدوائر الرقمية • خريطة كارنو وطريقة Quine–McCluskey</span>
+    </div>
+    <h1 data-i18n-html="heroTitle">حاسبة تبسيط الدوال المنطقية و<span class="grad">خريطة كارنو (K-map)</span></h1>
+    <p data-i18n="heroSubtitle">
+      بسّط أي دالة منطقية من متغيرين حتى 8 متغيرات إلى صيغتي SOP و POS بأقل عدد من البوابات، مع خريطة كارنو تفاعلية وخطوات الحل والدائرة المنطقية وكود Verilog.
+    </p>
+  </div>
+
+  <!-- In a Nutshell -->
+  <div class="summary-card">
+    <div class="summary-card-header">
+      <i class="fas fa-circle-check"></i>
+      <span data-i18n="nutshellTitle">باختصار</span>
+    </div>
+    <p data-i18n-html="nutshellBody">
+      تبسيط الدالة المنطقية يعني كتابتها بأقل عدد من الحدود والمتغيرات، فتقلّ البوابات اللازمة لبنائها. اكتب الدالة مثل <code>A'B + AB'C + ABC</code> أو حدودها الصغرى مثل <code>m(1, 3, 5, 7)</code>، فتعطيك الأداة الصيغة المبسطة بالشكلين <code>SOP</code> و <code>POS</code> مع خريطة كارنو وخطوات الحل والدائرة.
+    </p>
+  </div>
+
+  <!-- Calculator Inputs -->
+  <section class="card" aria-labelledby="calcHeading">
+    <h2 id="calcHeading"><i class="fas fa-calculator"></i> <span data-i18n="calcHeading">الحاسبة</span></h2>
+
+    <div class="calc-input-grid">
+      <div>
+        <label class="lbl" for="inpExpr">
+          <span data-i18n="lblExpr">الدالة المنطقية (Boolean Expression) أو الحدود الصغرى (Minterms)</span>
+        </label>
+        <input type="text" id="inpExpr" class="ltr" value="A'B + AB'C + ABC" placeholder="e.g. A'B + AB'C + ABC or Σm(2,3,5,7)" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div>
+        <label class="lbl" for="selVars">
+          <span data-i18n="lblVars">عدد المتغيرات (Variables)</span>
+        </label>
+        <select id="selVars">
+          <option value="auto" selected data-i18n="optAuto">تلقائي (Auto)</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="lbl" for="inpDc">
+          <span data-i18n="lblDc">حالات «لا يهم» (Don't Care)</span>
+          <span class="opt" data-i18n="optOptional">اختياري</span>
+        </label>
+        <input type="text" id="inpDc" class="ltr" value="" placeholder="e.g. 0, 4 or d(0,4)" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+
+    <div class="input-error-banner" id="errBanner" role="alert">
+      <i class="fas fa-triangle-exclamation"></i>
+      <span id="errText"></span>
+    </div>
+
+    <div class="input-warn-banner" id="warnBanner">
+      <i class="fas fa-circle-info"></i>
+      <span id="warnText"></span>
+    </div>
+
+    <!-- Examples -->
+    <div class="presets-row">
+      <span class="presets-label" data-i18n="lblExamples">أمثلة:</span>
+      <button type="button" class="preset-btn ltr active" data-expr="A'B + AB'C + ABC" data-dc="">A'B + AB'C + ABC</button>
+      <button type="button" class="preset-btn ltr" data-expr="Σm(0,1,2,5,8,9,10)" data-dc="">Σm(0,1,2,5,8,9,10)</button>
+      <button type="button" class="preset-btn ltr" data-expr="m(0,2,5,7) + d(1,6)" data-dc="1,6">m(0,2,5,7) + d(1,6)</button>
+      <button type="button" class="preset-btn ltr" data-expr="(A + B)(A + C')" data-dc="">(A + B)(A + C')</button>
+      <button type="button" class="preset-btn ltr" data-expr="A ⊕ B ⊕ C" data-dc="">A ⊕ B ⊕ C</button>
+      <button type="button" class="preset-btn ltr" data-expr="ΠM(0,3,5,6)" data-dc="">ΠM(0,3,5,6)</button>
+    </div>
+
+    <!-- Empty Maps -->
+    <div class="presets-row" style="margin-top: 0.6rem;">
+      <span class="presets-label" data-i18n="lblEmptyMap">خريطة فارغة:</span>
+      <button type="button" class="preset-btn text-pill" data-empty="2" data-i18n="empty2">متغيران</button>
+      <button type="button" class="preset-btn text-pill" data-empty="3" data-i18n="empty3">3 متغيرات</button>
+      <button type="button" class="preset-btn text-pill" data-empty="4" data-i18n="empty4">4 متغيرات</button>
+      <button type="button" class="preset-btn text-pill" data-empty="5" data-i18n="empty5">5 متغيرات</button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="btn-toolbar">
+      <div class="btn-group">
+        <button class="action-btn primary" id="btnSaveCalc" type="button">
+          <i class="fas fa-floppy-disk"></i> <span data-i18n="btnSave">حفظ الحساب</span>
+        </button>
+        <button class="action-btn" id="btnPrintPdf" type="button">
+          <i class="fas fa-file-pdf"></i> <span data-i18n="btnPdf">تقرير PDF</span>
+        </button>
+        <button class="action-btn" id="btnAdvTools" type="button">
+          <i class="fas fa-star"></i> <span data-i18n="btnAdvTools">أدوات هندسية أخرى</span>
+        </button>
+      </div>
+      <button class="action-btn" id="btnReset" type="button">
+        <i class="fas fa-rotate-left"></i> <span data-i18n="btnReset">إعادة ضبط</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Simplified Outputs Summary -->
+  <section class="card" aria-labelledby="resHeading">
+    <div class="mode-switch-wrap">
+      <h2 id="resHeading" style="border:none; margin:0; padding:0;"><i class="fas fa-sparkles"></i> <span data-i18n="resHeading">نتائج التبسيط</span></h2>
+      <div class="seg-tabs" role="tablist" aria-label="Form selection">
+        <button type="button" class="seg-tab active" data-mode="sop" role="tab" aria-selected="true" data-i18n="tabSop">مجموع جداءات (SOP)</button>
+        <button type="button" class="seg-tab" data-mode="pos" role="tab" aria-selected="false" data-i18n="tabPos">جداء مجاميع (POS)</button>
+      </div>
+    </div>
+
+    <div class="res-grid">
+      <div class="res-cell full-width">
+        <div class="res-cell-top">
+          <small data-i18n="lblParsed">الدالة كما فُهمت (Boolean Expression)</small>
+          <button type="button" class="copy-mini" data-copy="outParsed"><i class="fas fa-copy"></i> <span data-i18n="btnCopy">نسخ</span></button>
+        </div>
+        <b id="outParsed" class="ltr">F = A'B + AB'C + ABC</b>
+      </div>
+
+      <div class="res-cell highlight">
+        <div class="res-cell-top">
+          <small data-i18n="lblSop">الصيغة المبسطة (مجموع جداءات SOP)</small>
+          <button type="button" class="copy-mini" data-copy="outSop"><i class="fas fa-copy"></i> <span data-i18n="btnCopy">نسخ</span></button>
+        </div>
+        <b id="outSop" class="ltr">F = A'B + AC</b>
+      </div>
+
+      <div class="res-cell highlight">
+        <div class="res-cell-top">
+          <small data-i18n="lblPos">الصيغة المبسطة (جداء مجاميع POS)</small>
+          <button type="button" class="copy-mini" data-copy="outPos"><i class="fas fa-copy"></i> <span data-i18n="btnCopy">نسخ</span></button>
+        </div>
+        <b id="outPos" class="ltr">F = (A + B)(A' + C)</b>
+      </div>
+
+      <div class="res-cell">
+        <small data-i18n="lblMinterms">الحدود الصغرى (Minterms)</small>
+        <b id="outMinterms" class="ltr">Σm(2, 3, 5, 7)</b>
+      </div>
+
+      <div class="res-cell">
+        <small data-i18n="lblVarsOut">المتغيرات (Variables)</small>
+        <b id="outVars" class="ltr">A, B, C</b>
+      </div>
+
+      <div class="res-cell">
+        <small data-i18n="lblGates">عدد البوابات (SOP / POS) دون العواكس</small>
+        <b id="outGates" class="ltr">3 / 3</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Section: K-Map & Logic Circuit -->
+  <div class="visual-grid">
+    <!-- K-Map Card -->
+    <section class="card" aria-labelledby="kmapHeading">
+      <h2 id="kmapHeading">
+        <i class="fas fa-table-cells"></i>
+        <span data-i18n="kmapHeading">خريطة كارنو (K-map)</span>
+        <span style="font-size:0.76rem; font-weight:500; color:var(--mut); margin-inline-start:auto;" data-i18n="kmapHint">(اضغط أي خانة لتغيير قيمتها: 0 ← 1 ← X)</span>
+      </h2>
+      <div id="kmapContainer"></div>
+      <div id="kmapLegend" class="kmap-legend"></div>
+    </section>
+
+    <!-- Logic Circuit Card -->
+    <section class="card" aria-labelledby="circuitHeading">
+      <h2 id="circuitHeading">
+        <i class="fas fa-microchip"></i>
+        <span data-i18n="circuitHeading">الدائرة المنطقية (Logic Circuit)</span>
+        <span id="circuitModeTag" class="ic-badge ltr" style="margin-inline-start:auto;">SOP</span>
+      </h2>
+      <div class="circuit-box" id="circuitBox"></div>
+      <div class="ic-summary" id="icSummary"></div>
+    </section>
+  </div>
+
+  <!-- Truth Table -->
+  <section class="card" aria-labelledby="ttHeading">
+    <div class="section-toggle-hdr" id="ttToggleHdr">
+      <h2 id="ttHeading" style="border:none; margin:0; padding:0;"><i class="fas fa-table-list"></i> <span data-i18n="ttHeading">جدول الحقيقة (Truth Table)</span></h2>
+      <button type="button" class="btn-sm" id="btnToggleTt"><i class="fas fa-chevron-down"></i> <span data-i18n="btnToggle">إظهار / إخفاء</span></button>
+    </div>
+    <div id="ttBody" style="margin-top:0.85rem;">
+      <div class="table-scroll" id="ttContainer"></div>
+    </div>
+  </section>
+
+  <!-- Quine-McCluskey Step-by-Step -->
+  <section class="card" aria-labelledby="qmHeading">
+    <h2 id="qmHeading"><i class="fas fa-stairs"></i> <span data-i18n="qmHeading">خطوات الحل (Quine–McCluskey Method)</span></h2>
+    <div id="qmStepsContainer"></div>
+  </section>
+
+  <!-- Verilog HDL Code -->
+  <section class="card" aria-labelledby="verilogHeading">
+    <h2 id="verilogHeading"><i class="fas fa-code"></i> <span data-i18n="verilogHeading">كود Verilog</span></h2>
+    <div class="code-grid">
+      <div class="code-panel">
+        <div class="code-panel-hdr">
+          <span data-i18n="verilogDataflow">وصف بالتدفق (Dataflow):</span>
+          <button type="button" class="copy-mini" data-copy="codeDataflow"><i class="fas fa-copy"></i> <span data-i18n="btnCopy">نسخ</span></button>
+        </div>
+        <pre id="codeDataflow"></pre>
+      </div>
+      <div class="code-panel">
+        <div class="code-panel-hdr">
+          <span data-i18n="verilogGates">وصف بالبوابات (Gate-level):</span>
+          <button type="button" class="copy-mini" data-copy="codeGates"><i class="fas fa-copy"></i> <span data-i18n="btnCopy">نسخ</span></button>
+        </div>
+        <pre id="codeGates"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method Explanation & Example -->
+  <section class="content-card" aria-labelledby="methodHeading">
+    <h2 id="methodHeading"><i class="fas fa-compass-drafting"></i> <span data-i18n="methodHeading">طريقة الحساب وطرق الكتابة المقبولة</span></h2>
+    <p style="color:var(--mut); font-size:0.92rem;" data-i18n="methodP1">
+      تبدأ الأداة بحساب جدول الحقيقة، ثم تجمع الحدود الصغرى المتجاورة التي تختلف في متغير واحد فقط، لأن:
+    </p>
+    <div class="formula-box">AB + AB' = A(B + B') = A</div>
+    <p style="color:var(--mut); font-size:0.9rem; margin-bottom:0.8rem;" data-i18n="methodP2">
+      تتكرر هذه الخطوة حتى لا يبقى حدّان قابلان للدمج، فتنتج الحدود الأولية. تُختار أولاً الحدود الأولية الأساسية (التي تغطي حداً صغرى لا يغطيه غيرها)، ثم يُكمَل الغطاء بأقل عدد من الحدود (طريقة Petrick). هذه طريقة Quine–McCluskey، وهي النسخة المنهجية من خريطة كارنو.
+    </p>
+    <p style="color:var(--mut); font-size:0.9rem; margin-bottom:0.8rem;" data-i18n="methodP3">
+      في خريطة كارنو تُرتَّب الخانات بترميز Gray، فكل خانتين متجاورتين (ومنها الطرفان المتقابلان) تختلفان في متغير واحد، وتكون المجموعات بأحجام 1 أو 2 أو 4 أو 8 خانات. وكلما كبرت المجموعة قلّت متغيرات الحد الناتج.
+    </p>
+    <ul class="info-list">
+      <li data-i18n-html="syntaxItem1"><strong>طرق الكتابة المقبولة:</strong> النفي بـ <code class="ltr">A'</code> أو <code class="ltr">!A</code> أو <code class="ltr">~A</code>، والضرب بالتجاور <code class="ltr">AB</code> أو <code class="ltr">A·B</code> أو <code class="ltr">A&amp;B</code>، والجمع بـ <code class="ltr">+</code> أو <code class="ltr">|</code>، و XOR بـ <code class="ltr">^</code> أو <code class="ltr">⊕</code>، وكذلك الكلمات <code class="ltr">AND</code> و <code class="ltr">OR</code> و <code class="ltr">NOT</code> و <code class="ltr">XOR</code> و <code class="ltr">NAND</code> و <code class="ltr">NOR</code>.</li>
+      <li data-i18n-html="syntaxItem2"><strong>الحدود القانونية:</strong> الحدود الصغرى <code class="ltr">m(2,3,5,7)</code> أو <code class="ltr">Σm(...)</code>، والحدود الكبرى <code class="ltr">M(0,3,5,6)</code> أو <code class="ltr">ΠM(...)</code>، وحالات لا يهم <code class="ltr">+ d(...)</code>.</li>
+    </ul>
+
+    <div class="qm-step-block" style="margin-top:1rem;">
+      <div class="qm-step-title" style="justify-content:space-between;">
+        <span><i class="fas fa-lightbulb" style="color:var(--warn);"></i> <span data-i18n="exHeading">مثال تطبيقي</span></span>
+        <button type="button" class="btn-sm" id="btnLoadMainEx"><i class="fas fa-play"></i> <span data-i18n="btnLoadEx">تطبيق المثال</span></button>
+      </div>
+      <p style="color:var(--mut); font-size:0.9rem;" data-i18n-html="exBody">
+        الدالة <code class="ltr">A'B + AB'C + ABC</code> تُبسَّط إلى <code class="ltr">A'B + AC</code>، لأن الحدين <code class="ltr">AB'C</code> و <code class="ltr">ABC</code> يختلفان في <code class="ltr">B</code> فقط فيندمجان في <code class="ltr">AC</code>. وبصيغة جداء المجاميع تصبح <code class="ltr">(A + B)(A' + C)</code>.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="content-card" aria-labelledby="faqHeading">
+    <h2 id="faqHeading"><i class="fas fa-circle-question"></i> <span data-i18n="faqHeading">الأسئلة الشائعة</span></h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary class="faq-question">
+          <span data-i18n="faq1Q">ما الفرق بين صيغة SOP و صيغة POS؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </summary>
+        <div class="faq-answer" data-i18n="faq1A">
+          صيغة مجموع الجداءات (SOP) تجمع الآحاد (1) باستخدام بوابات AND ثم OR، بينما صيغة جداء المجاميع (POS) تجمع الأصفار (0) باستخدام بوابات OR ثم AND. كلاهما يمثلان نفس الدالة المنطقية تماماً، لكن إحداهما قد تحتاج بوابات أقل حسب توزيع جدول الحقيقة.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span data-i18n="faq2Q">متى أستخدم حالات «لا يهم» (Don't Care — X)؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </summary>
+        <div class="faq-answer" data-i18n="faq2A">
+          تُستخدم حالات X عندما تكون بعض تركيبات المداخل مستحيلة الحدوث عملياً (مثل الأرقام من 10 إلى 15 في شيفرة BCD). تسمح لك هذه الحالات بتكبير مجموعات خريطة كارنو (إلى 4 أو 8 خانات مثلاً) لتبسيط الدائرة وتقليل عدد البوابات، دون تغيير المخرجات المطلوبة.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span data-i18n="faq3Q">كيف تُبنى الدائرة عملياً بشرائح 74HC؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </summary>
+        <div class="faq-answer" data-i18n="faq3A">
+          تتوفر البوابات القياسية في عائلة 74HC مثل: 74HC04 (تحتوي 6 بوابات NOT)، و74HC08 (تحتوي 4 بوابات AND ثنائية المدخل)، و74HC32 (تحتوي 4 بوابات OR ثنائية المدخل). تحسب الحاسبة العدد الدقيق للشرائح اللازمة لبناء الصيغة المبسطة على لوحة التجارب (Breadboard).
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Saved History -->
+  <section class="history-card" aria-labelledby="historyHeading">
+    <div class="history-header">
+      <h3 id="historyHeading"><i class="fas fa-clock-rotate-left"></i> <span data-i18n="historyHeading">الحسابات المحفوظة</span></h3>
+      <div class="history-actions">
+        <button class="btn-sm" id="btnExportJson" type="button"><i class="fas fa-download"></i> <span data-i18n="btnExport">تصدير JSON</span></button>
+        <button class="btn-sm del" id="btnClearHistory" type="button"><i class="fas fa-trash"></i> <span data-i18n="btnClear">مسح الكل</span></button>
+      </div>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </section>
+</main>
+
+<!-- Advanced Tools Modal -->
+<div class="modal-overlay" id="advToolsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="modalTitle"><i class="fas fa-star" style="color:var(--acc);"></i> <span data-i18n="modalTitle">أدوات هندسية ذات صلة</span></h3>
+      <button class="close-modal-btn" id="btnCloseModal" type="button" aria-label="Close"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="tools-grid">
+      <a href="/sites/555-timer-calculator.html" class="tool-tile">
+        <div class="tool-tile-header"><i class="fas fa-stopwatch"></i> 555 Timer IC Calculator</div>
+        <p>Design astable clock oscillators and monostable pulse generators for digital logic circuits.</p>
+      </a>
+      <a href="/sites/adc-calculator.html" class="tool-tile">
+        <div class="tool-tile-header"><i class="fas fa-sliders"></i> ADC Resolution Calculator</div>
+        <p>Convert raw digital ADC counts to analog voltage and design microcontroller input dividers.</p>
+      </a>
+      <a href="/sites/pwm-calculator.html" class="tool-tile">
+        <div class="tool-tile-header"><i class="fas fa-wave-square"></i> PWM &amp; Timer Calculator</div>
+        <p>Calculate PWM duty cycles, periods, and hardware timer register values for Arduino &amp; ESP32.</p>
+      </a>
+      <a href="/sites/lcd-custom-character-generator.html" class="tool-tile">
+        <div class="tool-tile-header"><i class="fas fa-display"></i> LCD Character Generator</div>
+        <p>Visual 5x8 dot-matrix bitmap designer generating hex/binary byte arrays for HD44780 LCDs.</p>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><i class="fas fa-check-circle" style="color:var(--ok);"></i> <span id="toastMsg"></span></div>
+
+<!-- Footer Chrome -->
+<footer class="mta-foot" role="contentinfo">
+  <div class="mta-foot-in">
+    <div class="mta-social">
+      <a href="https://github.com/mohamed22tarek5" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/mohamedtarek225" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="https://www.instagram.com/_m7md_tarek_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/+201090637406" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p class="mta-copy">&copy; <span id="currentYear">2026</span> Mohamed Tarek Abdelhady. All Rights Reserved. | <a href="/">Back to Portfolio</a></p>
+    <div class="mta-actions">
+      <button class="mta-btn" data-mta-toggle type="button" aria-label="Toggle dark/light mode"><i class="fas fa-moon" data-mta-icon></i></button>
+      <button class="mta-btn" id="backToTop" data-mta-top type="button" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  // ==========================================================
+  // 1. I18N DICTIONARY (ARABIC / ENGLISH)
+  // ==========================================================
+  const I18N = {
+    ar: {
+      navHome: 'الرئيسية',
+      navTools: 'الأدوات',
+      navCurrent: 'تبسيط الدوال المنطقية و K-map',
+      langSwitch: 'English',
+      heroBadge: 'تصميم الدوائر الرقمية • خريطة كارنو وطريقة Quine–McCluskey',
+      heroTitle: 'حاسبة تبسيط الدوال المنطقية و<span class="grad">خريطة كارنو (K-map)</span>',
+      heroSubtitle: 'بسّط أي دالة منطقية من متغيرين حتى 8 متغيرات إلى صيغتي SOP و POS بأقل عدد من البوابات، مع خريطة كارنو تفاعلية وخطوات الحل والدائرة المنطقية وكود Verilog.',
+      nutshellTitle: 'باختصار',
+      nutshellBody: 'تبسيط الدالة المنطقية يعني كتابتها بأقل عدد من الحدود والمتغيرات، فتقلّ البوابات اللازمة لبنائها. اكتب الدالة مثل <code>A\'B + AB\'C + ABC</code> أو حدودها الصغرى مثل <code>m(1, 3, 5, 7)</code>، فتعطيك الأداة الصيغة المبسطة بالشكلين <code>SOP</code> و <code>POS</code> مع خريطة كارنو وخطوات الحل والدائرة.',
+      calcHeading: 'الحاسبة',
+      lblExpr: 'الدالة المنطقية (Boolean Expression) أو الحدود الصغرى (Minterms)',
+      lblVars: 'عدد المتغيرات (Variables)',
+      optAuto: 'تلقائي (Auto)',
+      lblDc: 'حالات «لا يهم» (Don\'t Care)',
+      optOptional: 'اختياري',
+      lblExamples: 'أمثلة:',
+      lblEmptyMap: 'خريطة فارغة:',
+      empty2: 'متغيران',
+      empty3: '3 متغيرات',
+      empty4: '4 متغيرات',
+      empty5: '5 متغيرات',
+      btnSave: 'حفظ الحساب',
+      btnPdf: 'تقرير PDF',
+      btnAdvTools: 'أدوات هندسية أخرى',
+      btnReset: 'إعادة ضبط',
+      resHeading: 'نتائج التبسيط',
+      tabSop: 'مجموع جداءات (SOP)',
+      tabPos: 'جداء مجاميع (POS)',
+      lblParsed: 'الدالة كما فُهمت (Boolean Expression)',
+      lblSop: 'الصيغة المبسطة (مجموع جداءات SOP)',
+      lblPos: 'الصيغة المبسطة (جداء مجاميع POS)',
+      lblMinterms: 'الحدود الصغرى (Minterms)',
+      lblVarsOut: 'المتغيرات (Variables)',
+      lblGates: 'عدد البوابات (SOP / POS) دون العواكس',
+      btnCopy: 'نسخ',
+      kmapHeading: 'خريطة كارنو (K-map)',
+      kmapHint: '(اضغط أي خانة لتغيير قيمتها: 0 ← 1 ← X)',
+      circuitHeading: 'الدائرة المنطقية (Logic Circuit)',
+      ttHeading: 'جدول الحقيقة (Truth Table)',
+      btnToggle: 'إظهار / إخفاء',
+      qmHeading: 'خطوات الحل (Quine–McCluskey Method)',
+      verilogHeading: 'كود Verilog',
+      verilogDataflow: 'وصف بالتدفق (Dataflow):',
+      verilogGates: 'وصف بالبوابات (Gate-level):',
+      methodHeading: 'طريقة الحساب وطرق الكتابة المقبولة',
+      methodP1: 'تبدأ الأداة بحساب جدول الحقيقة، ثم تجمع الحدود الصغرى المتجاورة التي تختلف في متغير واحد فقط، لأن:',
+      methodP2: 'تتكرر هذه الخطوة حتى لا يبقى حدّان قابلان للدمج، فتنتج الحدود الأولية. تُختار أولاً الحدود الأولية الأساسية (التي تغطي حداً صغرى لا يغطيه غيرها)، ثم يُكمَل الغطاء بأقل عدد من الحدود (طريقة Petrick). هذه طريقة Quine–McCluskey، وهي النسخة المنهجية من خريطة كارنو.',
+      methodP3: 'في خريطة كارنو تُرتَّب الخانات بترميز Gray، فكل خانتين متجاورتين (ومنها الطرفان المتقابلان) تختلفان في متغير واحد، وتكون المجموعات بأحجام 1 أو 2 أو 4 أو 8 خانات. وكلما كبرت المجموعة قلّت متغيرات الحد الناتج.',
+      syntaxItem1: '<strong>طرق الكتابة المقبولة:</strong> النفي بـ <code class="ltr">A\'</code> أو <code class="ltr">!A</code> أو <code class="ltr">~A</code>، والضرب بالتجاور <code class="ltr">AB</code> أو <code class="ltr">A·B</code> أو <code class="ltr">A&amp;B</code>، والجمع بـ <code class="ltr">+</code> أو <code class="ltr">|</code>، و XOR بـ <code class="ltr">^</code> أو <code class="ltr">⊕</code>، وكذلك الكلمات <code class="ltr">AND</code> و <code class="ltr">OR</code> و <code class="ltr">NOT</code> و <code class="ltr">XOR</code> و <code class="ltr">NAND</code> و <code class="ltr">NOR</code>.',
+      syntaxItem2: '<strong>الحدود القانونية:</strong> الحدود الصغرى <code class="ltr">m(2,3,5,7)</code> أو <code class="ltr">Σm(...)</code>، والحدود الكبرى <code class="ltr">M(0,3,5,6)</code> أو <code class="ltr">ΠM(...)</code>، وحالات لا يهم <code class="ltr">+ d(...)</code>.',
+      exHeading: 'مثال تطبيقي',
+      btnLoadEx: 'تطبيق المثال',
+      exBody: 'الدالة <code class="ltr">A\'B + AB\'C + ABC</code> تُبسَّط إلى <code class="ltr">A\'B + AC</code>، لأن الحدين <code class="ltr">AB\'C</code> و <code class="ltr">ABC</code> يختلفان في <code class="ltr">B</code> فقط فيندمجان في <code class="ltr">AC</code>. وبصيغة جداء المجاميع تصبح <code class="ltr">(A + B)(A\' + C)</code>.',
+      faqHeading: 'الأسئلة الشائعة',
+      faq1Q: 'ما الفرق بين صيغة SOP و صيغة POS؟',
+      faq1A: 'صيغة مجموع الجداءات (SOP) تجمع الآحاد (1) باستخدام بوابات AND ثم OR، بينما صيغة جداء المجاميع (POS) تجمع الأصفار (0) باستخدام بوابات OR ثم AND. كلاهما يمثلان نفس الدالة المنطقية تماماً، لكن إحداهما قد تحتاج بوابات أقل حسب توزيع جدول الحقيقة.',
+      faq2Q: 'متى أستخدم حالات «لا يهم» (Don\'t Care — X)؟',
+      faq2A: 'تُستخدم حالات X عندما تكون بعض تركيبات المداخل مستحيلة الحدوث عملياً (مثل الأرقام من 10 إلى 15 في شيفرة BCD). تسمح لك هذه الحالات بتكبير مجموعات خريطة كارنو (إلى 4 أو 8 خانات مثلاً) لتبسيط الدائرة وتقليل عدد البوابات، دون تغيير المخرجات المطلوبة.',
+      faq3Q: 'كيف تُبنى الدائرة عملياً بشرائح 74HC؟',
+      faq3A: 'تتوفر البوابات القياسية في عائلة 74HC مثل: 74HC04 (تحتوي 6 بوابات NOT)، و74HC08 (تحتوي 4 بوابات AND ثنائية المدخل)، و74HC32 (تحتوي 4 بوابات OR ثنائية المدخل). تحسب الحاسبة العدد الدقيق للشرائح اللازمة لبناء الصيغة المبسطة على لوحة التجارب (Breadboard).',
+      historyHeading: 'الحسابات المحفوظة',
+      btnExport: 'تصدير JSON',
+      btnClear: 'مسح الكل',
+      modalTitle: 'أدوات هندسية ذات صلة',
+      emptyHistory: 'لا توجد حسابات محفوظة بعد. اضغط «حفظ الحساب» بالأعلى لحفظ النتيجة.',
+      kmapOverLimit: 'خريطة كارنو الرسومية تدعم حتى 6 متغيرات بوضوح (2 إلى 6 متغيرات). للدوال ذات {n} متغيرات، يمكنك تعديل المخرجات مباشرة من جدول الحقيقة أدناه، بينما تظل نتائج التبسيط و Quine–McCluskey والدائرة و Verilog فعالة بالكامل.',
+      kmapNoGroups: 'لا توجد مجموعات مختارة (دالة ثابتة).',
+      chipsLine: 'تُبنى بـ {chips} شرائح من عائلة 74HC مع مفاتيح للمداخل وثنائي ضوئي للمخرج.',
+      chipsNone: 'دالة ثابتة لا تحتاج بوابات منطقية (ربط مباشر بـ VCC أو GND أو المدخل).',
+      qmCanonTitle: 'الصيغة القانونية (Canonical Form):',
+      qmCanonOnes: 'نحدد الحدود التي تكون فيها الدالة 1 (الحدود الصغرى Minterms):',
+      qmCanonZeros: 'وفي صيغة جداء المجاميع نحدد الحدود التي تكون فيها الدالة 0 (الحدود الكبرى Maxterms):',
+      qmGroupingTitle: 'التجميع حسب عدد الآحاد (Grouping):',
+      qmGroupingDesc: 'نكتب كل حد بالنظام الثنائي، ثم نقارن كل حدين في مجموعتين متجاورتين؛ إذا اختلفا في خانة واحدة فقط ندمجهما ونضع «-» مكانها. الحد الذي لا يندمج مع غيره يسمّى حداً أولياً (✱).',
+      qmOrigRound: 'الحدود الأصلية',
+      qmMergeRound: 'الدمج رقم {k}',
+      qmColOnes: 'عدد الآحاد',
+      qmColTerms: 'الحدود',
+      qmColPattern: 'النمط',
+      qmChartTitle: 'جدول الحدود الأولية (Prime Implicant Chart):',
+      qmChartDesc: 'كل عمود حد يجب تغطيته. العمود الذي فيه علامة واحدة فقط يجعل حدّه أساسياً (★) لا بد من اختياره، ثم نكمل بأقل عدد من الحدود يغطي الباقي.',
+      qmColPi: 'الحد الأولي',
+      qmSelectedLabel: 'النتيجة: الحدود المختارة:',
+      qmPosSummary: 'وبالطريقة نفسها على أصفار الدالة نحصل على صيغة جداء المجاميع:',
+      qmConstMsg: 'الدالة ثابتة ({val}) ولا تحتاج إلى دمج حدود.',
+      qmAllSameMsg: 'تغطي الدالة جميع الحالات الممكنة، لذا تتبسط مباشرة إلى {val}.',
+      toastCopied: 'تم النسخ إلى الحافظة!',
+      toastSaved: 'تم حفظ الحساب في السجل.',
+      toastLoaded: 'تم تحميل الحساب المحفوظ.',
+      toastDeleted: 'تم حذف العنصر.',
+      toastCleared: 'تم مسح السجل.',
+      toastExported: 'تم تصدير السجل بصيغة JSON.',
+      toastEmptyMap: 'تم تجهيز خريطة كارنو فارغة ({n} متغيرات). اضغط على الخانات لتعبئة القيم.',
+      confirmClear: 'هل أنت متأكد من مسح جميع الحسابات المحفوظة؟',
+      errParse: 'تعذّر تحليل التعبير: ',
+      errTooManyVars: 'الحد الأقصى المدعوم هو 8 متغيرات.',
+      warnBumpedVars: 'تحتوي الدالة على {n} متغيرات؛ تم توسيع عدد المتغيرات تلقائياً ليتسع لها.',
+      interactiveGridLabel: 'خريطة تفاعلية ({n} متغيرات)'
+    },
+    en: {
+      navHome: 'Home',
+      navTools: 'Tools',
+      navCurrent: 'K-Map & Boolean Simplifier',
+      langSwitch: 'العربية',
+      heroBadge: 'Digital Logic Design • Karnaugh Map & Quine–McCluskey',
+      heroTitle: 'Boolean Logic Simplifier &amp; <span class="grad">Karnaugh Map (K-map)</span>',
+      heroSubtitle: 'Minimize any Boolean function (2 to 8 variables) into minimal SOP and POS forms with an interactive K-map, Truth Table, step-by-step Quine–McCluskey solution, SVG circuit, and Verilog code.',
+      nutshellTitle: 'In a Nutshell',
+      nutshellBody: 'Boolean simplification reduces a logic function to the fewest terms and literals, minimizing required logic gates. Enter an expression like <code>A\'B + AB\'C + ABC</code> or minterms like <code>m(1, 3, 5, 7)</code> to get simplified <code>SOP</code> &amp; <code>POS</code> forms, an interactive K-map, solution steps, and circuit schematic.',
+      calcHeading: 'Calculator',
+      lblExpr: 'Boolean Expression or Minterms / Maxterms',
+      lblVars: 'Variables',
+      optAuto: 'Auto',
+      lblDc: 'Don\'t Care (X) Terms',
+      optOptional: 'Optional',
+      lblExamples: 'Examples:',
+      lblEmptyMap: 'Empty K-Map:',
+      empty2: '2 Variables',
+      empty3: '3 Variables',
+      empty4: '4 Variables',
+      empty5: '5 Variables',
+      btnSave: 'Save Calc',
+      btnPdf: 'PDF Report',
+      btnAdvTools: 'Related Tools',
+      btnReset: 'Reset',
+      resHeading: 'Simplified Results',
+      tabSop: 'Sum of Products (SOP)',
+      tabPos: 'Product of Sums (POS)',
+      lblParsed: 'Parsed Boolean Expression',
+      lblSop: 'Simplified Form (SOP)',
+      lblPos: 'Simplified Form (POS)',
+      lblMinterms: 'Minterms',
+      lblVarsOut: 'Variables',
+      lblGates: 'Gate Count (SOP / POS) excl. NOT',
+      btnCopy: 'Copy',
+      kmapHeading: 'Karnaugh Map (K-map)',
+      kmapHint: '(Click any cell to toggle: 0 → 1 → X)',
+      circuitHeading: 'Logic Circuit',
+      ttHeading: 'Truth Table',
+      btnToggle: 'Show / Hide',
+      qmHeading: 'Solution Steps (Quine–McCluskey Method)',
+      verilogHeading: 'Verilog HDL Code',
+      verilogDataflow: 'Dataflow Modeling:',
+      verilogGates: 'Gate-level Modeling:',
+      methodHeading: 'Calculation Method & Accepted Syntax',
+      methodP1: 'The solver first computes the truth table, then combines adjacent minterms differing in exactly one variable using:',
+      methodP2: 'This merging repeats until no two terms can combine, producing Prime Implicants. Essential Prime Implicants (covering a minterm covered by no other implicant) are chosen first, and any remaining minterms are covered minimally via Petrick\'s method.',
+      methodP3: 'In the Karnaugh Map, rows and columns follow Gray code ordering so every adjacent pair (including opposite wrap-around edges) differs by one bit. Group sizes are powers of two (1, 2, 4, 8, ...).',
+      syntaxItem1: '<strong>Accepted Syntax:</strong> Negation with <code class="ltr">A\'</code>, <code class="ltr">!A</code>, or <code class="ltr">~A</code>; AND by juxtaposition <code class="ltr">AB</code>, <code class="ltr">A·B</code>, or <code class="ltr">A&amp;B</code>; OR with <code class="ltr">+</code> or <code class="ltr">|</code>; XOR with <code class="ltr">^</code> or <code class="ltr">⊕</code>; and keywords <code class="ltr">AND</code>, <code class="ltr">OR</code>, <code class="ltr">NOT</code>, <code class="ltr">XOR</code>, <code class="ltr">NAND</code>, <code class="ltr">NOR</code>.',
+      syntaxItem2: '<strong>Canonical Forms:</strong> Minterms <code class="ltr">m(2,3,5,7)</code> or <code class="ltr">Σm(...)</code>, Maxterms <code class="ltr">M(0,3,5,6)</code> or <code class="ltr">ΠM(...)</code>, and Don\'t Cares <code class="ltr">+ d(...)</code>.',
+      exHeading: 'Worked Example',
+      btnLoadEx: 'Load Example',
+      exBody: '<code class="ltr">A\'B + AB\'C + ABC</code> simplifies to <code class="ltr">A\'B + AC</code> because <code class="ltr">AB\'C</code> and <code class="ltr">ABC</code> differ only in <code class="ltr">B</code> and merge into <code class="ltr">AC</code>. In POS form, it becomes <code class="ltr">(A + B)(A\' + C)</code>.',
+      faqHeading: 'Frequently Asked Questions',
+      faq1Q: 'What is the difference between SOP and POS forms?',
+      faq1A: 'Sum of Products (SOP) covers the 1s using AND gates feeding an OR gate, whereas Product of Sums (POS) covers the 0s using OR gates feeding an AND gate. Both represent the exact same Boolean function, though one may require fewer gates.',
+      faq2Q: 'When should I use Don\'t Care (X) conditions?',
+      faq2A: 'Use X conditions when certain input combinations never occur in practice (e.g., codes 10–15 in BCD). Don\'t cares let K-map groups grow larger (4 or 8 cells) to reduce gate count without affecting valid outputs.',
+      faq3Q: 'How is the circuit built using 74HC ICs?',
+      faq3A: 'Standard 74HC logic ICs include 74HC04 (Hex Inverter), 74HC08 (Quad 2-input AND), and 74HC32 (Quad 2-input OR). The calculator computes the exact chip count needed to wire the simplified logic on a breadboard.',
+      historyHeading: 'Saved Calculations',
+      btnExport: 'Export JSON',
+      btnClear: 'Clear All',
+      modalTitle: 'Related Engineering Tools',
+      emptyHistory: 'No saved calculations yet. Click "Save Calc" above to store a function.',
+      kmapOverLimit: 'Visual K-map grids are shown for 2 to 6 variables. For {n} variables, you can click cells directly in the Truth Table below while SOP/POS simplification, Quine–McCluskey steps, Circuit, and Verilog remain fully active.',
+      kmapNoGroups: 'No groups (constant output function).',
+      chipsLine: 'Built with {chips} ICs from the 74HC family plus input switches and an output LED.',
+      chipsNone: 'Constant/wire function requiring 0 logic gate ICs.',
+      qmCanonTitle: 'Canonical Form:',
+      qmCanonOnes: 'Identify rows where F = 1 (Minterms):',
+      qmCanonZeros: 'For POS, identify rows where F = 0 (Maxterms):',
+      qmGroupingTitle: 'Grouping by Number of 1s:',
+      qmGroupingDesc: 'Write each term in binary and compare adjacent groups; pairs differing in 1 bit merge with "-". Unmerged terms become Prime Implicants (✱).',
+      qmOrigRound: 'Initial Terms',
+      qmMergeRound: 'Merge Pass {k}',
+      qmColOnes: '1s',
+      qmColTerms: 'Terms',
+      qmColPattern: 'Pattern',
+      qmChartTitle: 'Prime Implicant Chart:',
+      qmChartDesc: 'Every column must be covered. A column with only one mark makes its Prime Implicant Essential (★); remaining terms are covered minimally.',
+      qmColPi: 'Prime Implicant',
+      qmSelectedLabel: 'Result — Selected Implicants:',
+      qmPosSummary: 'Applying the same method to the 0s yields the Product of Sums (POS) form:',
+      qmConstMsg: 'Function is constant ({val}); no term merging needed.',
+      qmAllSameMsg: 'Covers the entire domain, simplifying directly to {val}.',
+      toastCopied: 'Copied to clipboard!',
+      toastSaved: 'Calculation saved to history.',
+      toastLoaded: 'Loaded saved calculation.',
+      toastDeleted: 'Entry deleted.',
+      toastCleared: 'History cleared.',
+      toastExported: 'Exported history as JSON.',
+      toastEmptyMap: 'Prepared empty {n}-variable K-map. Click cells to toggle values.',
+      confirmClear: 'Are you sure you want to clear all saved calculations?',
+      errParse: 'Parse error: ',
+      errTooManyVars: 'Maximum supported variables is 8.',
+      warnBumpedVars: 'Expression uses {n} variables; variable count adjusted automatically.',
+      interactiveGridLabel: 'Interactive K-map ({n} vars)'
+    }
+  };
+
+  let curLang = 'ar';
+  try {
+    const savedLang = localStorage.getItem('mta-kmap-lang');
+    if (savedLang === 'en' || savedLang === 'ar') curLang = savedLang;
+  } catch (e) {}
+
+  function t(key, vars) {
+    let str = (I18N[curLang] && I18N[curLang][key]) || I18N.en[key] || key;
+    if (vars) {
+      Object.keys(vars).forEach(k => {
+        str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), String(vars[k]));
+      });
+    }
+    return str;
+  }
+
+  function applyLanguage(lang) {
+    curLang = lang;
+    try { localStorage.setItem('mta-kmap-lang', lang); } catch (e) {}
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (I18N[lang][k]) el.textContent = I18N[lang][k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const k = el.getAttribute('data-i18n-html');
+      if (I18N[lang][k]) el.innerHTML = I18N[lang][k];
+    });
+    document.getElementById('langLabel').textContent = I18N[lang].langSwitch;
+    renderHistory();
+    if (lastSolveResult) renderAllOutputs(lastSolveResult);
+  }
+
+  // ==========================================================
+  // 2. BOOLEAN & MINTERM/MAXTERM PARSER
+  // ==========================================================
+  const DEFAULT_VAR_POOL = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+  function parseIndexList(raw) {
+    if (!raw || !raw.trim()) return [];
+    let s = raw.trim();
+    // Strip optional d(...) / D(...) / Σd(...)
+    const m = s.match(/^(?:[Σ∑]?\s*[dDmM])\s*\(([^)]*)\)$/);
+    if (m) s = m[1];
+    if (!s.trim()) return [];
+    const parts = s.split(/[\s,;]+/).filter(Boolean);
+    const nums = [];
+    for (const p of parts) {
+      if (/^\d+\s*-\s*\d+$/.test(p)) {
+        const [a, b] = p.split('-').map(Number);
+        const lo = Math.min(a, b), hi = Math.max(a, b);
+        for (let i = lo; i <= hi && i < 256; i++) nums.push(i);
+      } else if (/^\d+$/.test(p)) {
+        nums.push(parseInt(p, 10));
+      } else {
+        throw new Error(`Invalid index "${p}"`);
+      }
+    }
+    return Array.from(new Set(nums)).sort((a, b) => a - b);
+  }
+
+  function tryParseCanonical(exprRaw, dcRaw, requestedVars) {
+    let s = exprRaw.trim();
+    // Strip optional leading F = or F(A,B,C) =
+    let explicitVars = null;
+    const lhsMatch = s.match(/^[Ff]\s*(?:\(([^)]+)\))?\s*=\s*(.+)$/);
+    if (lhsMatch) {
+      if (lhsMatch[1]) {
+        explicitVars = lhsMatch[1].split(/[\s,]+/).filter(Boolean).map(v => v.toUpperCase());
+      }
+      s = lhsMatch[2].trim();
+    }
+
+    // Match Σm(...) or m(...) or ΠM(...) or M(...) with optional + d(...) or · D(...)
+    const canonRe = /^([Σ∑]?m|[Π∏]?M)\s*\(([^)]*)\)\s*(?:(?:\+|·|\*|&)?\s*([Σ∑]?[dD])\s*\(([^)]*)\))?$/;
+    const match = s.match(canonRe);
+    if (!match) return null;
+
+    const kind = match[1].endsWith('M') ? 'max' : 'min';
+    const mainList = parseIndexList(match[2]);
+    const inlineDc = match[4] ? parseIndexList(match[4]) : [];
+    const boxDc = parseIndexList(dcRaw);
+    const dcSet = new Set([...inlineDc, ...boxDc]);
+
+    const allNums = [...mainList, ...dcSet];
+    const maxIdx = allNums.length ? Math.max(...allNums) : 0;
+    const minVarsNeeded = Math.max(2, Math.ceil(Math.log2(maxIdx + 1)));
+
+    let n = requestedVars === 'auto' ? minVarsNeeded : parseInt(requestedVars, 10);
+    let warn = null;
+    if (minVarsNeeded > n) {
+      if (minVarsNeeded > 8) throw new Error(t('errTooManyVars'));
+      n = minVarsNeeded;
+      warn = t('warnBumpedVars', { n });
+    }
+    if (n > 8) throw new Error(t('errTooManyVars'));
+
+    let vars = explicitVars && explicitVars.length >= n
+      ? explicitVars.slice(0, n)
+      : DEFAULT_VAR_POOL.slice(0, n);
+
+    const total = 1 << n;
+    const truth = new Uint8Array(total);
+    if (kind === 'min') {
+      truth.fill(0);
+      for (const idx of mainList) {
+        if (idx >= 0 && idx < total) truth[idx] = 1;
+      }
+    } else {
+      truth.fill(1);
+      for (const idx of mainList) {
+        if (idx >= 0 && idx < total) truth[idx] = 0;
+      }
+    }
+    for (const idx of dcSet) {
+      if (idx >= 0 && idx < total) truth[idx] = 2;
+    }
+
+    const dcArr = Array.from(dcSet).filter(x => x < total).sort((a, b) => a - b);
+    let parsedStr = kind === 'min'
+      ? `F = Σm(${mainList.join(', ')})`
+      : `F = ΠM(${mainList.join(', ')})`;
+    if (dcArr.length) parsedStr += ` + Σd(${dcArr.join(', ')})`;
+
+    return { vars, truth, parsedStr, warn, sourceKind: kind };
+  }
+
+  function tokenizeBoolean(input) {
+    const tokens = [];
+    let i = 0;
+    const len = input.length;
+    const KEYWORDS = ['XNOR', 'NAND', 'NOR', 'XOR', 'AND', 'NOT', 'OR'];
+
+    while (i < len) {
+      const ch = input[i];
+      if (/\s/.test(ch)) { i++; continue; }
+
+      // Postfix prime / apostrophe
+      if (ch === "'" || ch === '’' || ch === '′') {
+        tokens.push({ type: 'PRIME', val: "'" });
+        i++;
+        continue;
+      }
+      if (ch === '!' || ch === '~' || ch === '¬') {
+        tokens.push({ type: 'NOT' });
+        i++;
+        continue;
+      }
+      if (ch === '(' || ch === '[') {
+        tokens.push({ type: 'LPAREN' });
+        i++;
+        continue;
+      }
+      if (ch === ')' || ch === ']') {
+        tokens.push({ type: 'RPAREN' });
+        i++;
+        continue;
+      }
+      if (ch === '+' || ch === '|' || ch === '∨') {
+        if (ch === '|' && input[i + 1] === '|') i++;
+        tokens.push({ type: 'OR' });
+        i++;
+        continue;
+      }
+      if (ch === '*' || ch === '·' || ch === '•' || ch === '&' || ch === '∧') {
+        if (ch === '&' && input[i + 1] === '&') i++;
+        tokens.push({ type: 'AND' });
+        i++;
+        continue;
+      }
+      if (ch === '^' || ch === '⊕') {
+        tokens.push({ type: 'XOR' });
+        i++;
+        continue;
+      }
+      if (ch === '⊙') {
+        tokens.push({ type: 'XNOR' });
+        i++;
+        continue;
+      }
+      if (ch === '0' || ch === '1') {
+        tokens.push({ type: 'CONST', val: Number(ch) });
+        i++;
+        continue;
+      }
+
+      if (/[A-Za-z]/.test(ch)) {
+        // Check keyword match at word boundary
+        let matchedKw = null;
+        const rest = input.slice(i);
+        for (const kw of KEYWORDS) {
+          const re = new RegExp('^' + kw + '(?![A-Za-z0-9_])', 'i');
+          if (re.test(rest) && (i === 0 || !/[A-Za-z0-9_]/.test(input[i - 1]))) {
+            matchedKw = kw;
+            break;
+          }
+        }
+        if (matchedKw) {
+          tokens.push({ type: matchedKw });
+          i += matchedKw.length;
+          continue;
+        }
+        // Single-letter variable (so AB'C splits into A, B, ', C)
+        tokens.push({ type: 'VAR', val: ch.toUpperCase() });
+        i++;
+        continue;
+      }
+
+      throw new Error(`Unexpected character "${ch}"`);
+    }
+    return tokens;
+  }
+
+  function parseBooleanAst(tokens) {
+    let pos = 0;
+    const peek = () => tokens[pos] || null;
+    const consume = () => tokens[pos++];
+
+    function isAtomStart(tok) {
+      return tok && (tok.type === 'VAR' || tok.type === 'CONST' || tok.type === 'LPAREN' || tok.type === 'NOT');
+    }
+
+    function parseExpr() {
+      return parseOr();
+    }
+
+    function parseOr() {
+      let left = parseXor();
+      while (peek() && (peek().type === 'OR' || peek().type === 'NOR')) {
+        const op = consume().type;
+        const right = parseXor();
+        left = { type: op, left, right };
+      }
+      return left;
+    }
+
+    function parseXor() {
+      let left = parseAnd();
+      while (peek() && (peek().type === 'XOR' || peek().type === 'XNOR')) {
+        const op = consume().type;
+        const right = parseAnd();
+        left = { type: op, left, right };
+      }
+      return left;
+    }
+
+    function parseAnd() {
+      let left = parseUnary();
+      while (true) {
+        const nxt = peek();
+        if (!nxt) break;
+        if (nxt.type === 'AND' || nxt.type === 'NAND') {
+          const op = consume().type;
+          const right = parseUnary();
+          left = { type: op, left, right };
+        } else if (isAtomStart(nxt)) {
+          // Implicit AND (e.g. AB, A'B, (A+B)(A+C'))
+          const right = parseUnary();
+          left = { type: 'AND', left, right };
+        } else {
+          break;
+        }
+      }
+      return left;
+    }
+
+    function parseUnary() {
+      if (peek() && peek().type === 'NOT') {
+        consume();
+        return { type: 'NOT', child: parseUnary() };
+      }
+      return parsePostfix();
+    }
+
+    function parsePostfix() {
+      let node = parsePrimary();
+      while (peek() && peek().type === 'PRIME') {
+        consume();
+        node = { type: 'NOT', child: node };
+      }
+      return node;
+    }
+
+    function parsePrimary() {
+      const tok = peek();
+      if (!tok) throw new Error('Unexpected end of expression');
+      if (tok.type === 'VAR') {
+        consume();
+        return { type: 'VAR', name: tok.val };
+      }
+      if (tok.type === 'CONST') {
+        consume();
+        return { type: 'CONST', val: tok.val };
+      }
+      if (tok.type === 'LPAREN') {
+        consume();
+        const inner = parseExpr();
+        if (!peek() || peek().type !== 'RPAREN') {
+          throw new Error('Missing closing parenthesis ")"');
+        }
+        consume();
+        return inner;
+      }
+      throw new Error(`Unexpected token "${tok.val || tok.type}"`);
+    }
+
+    if (!tokens.length) throw new Error('Empty expression');
+    const ast = parseExpr();
+    if (pos < tokens.length) {
+      throw new Error(`Unexpected token "${tokens[pos].val || tokens[pos].type}"`);
+    }
+    return ast;
+  }
+
+  function collectAstVars(node, set) {
+    if (!node) return;
+    if (node.type === 'VAR') set.add(node.name);
+    if (node.child) collectAstVars(node.child, set);
+    if (node.left) collectAstVars(node.left, set);
+    if (node.right) collectAstVars(node.right, set);
+  }
+
+  function evalAst(node, env) {
+    switch (node.type) {
+      case 'CONST': return node.val;
+      case 'VAR': return env[node.name] ? 1 : 0;
+      case 'NOT': return evalAst(node.child, env) ? 0 : 1;
+      case 'AND': return (evalAst(node.left, env) & evalAst(node.right, env));
+      case 'NAND': return (evalAst(node.left, env) & evalAst(node.right, env)) ? 0 : 1;
+      case 'OR': return (evalAst(node.left, env) | evalAst(node.right, env));
+      case 'NOR': return (evalAst(node.left, env) | evalAst(node.right, env)) ? 0 : 1;
+      case 'XOR': return (evalAst(node.left, env) ^ evalAst(node.right, env));
+      case 'XNOR': return (evalAst(node.left, env) ^ evalAst(node.right, env)) ? 0 : 1;
+      default: return 0;
+    }
+  }
+
+  function formatAst(node, parentPrec = 0) {
+    const PREC = { OR: 1, NOR: 1, XOR: 2, XNOR: 2, AND: 3, NAND: 3, NOT: 4, VAR: 5, CONST: 5 };
+    if (node.type === 'VAR') return node.name;
+    if (node.type === 'CONST') return String(node.val);
+    if (node.type === 'NOT') {
+      if (node.child.type === 'VAR') return node.child.name + "'";
+      return `(${formatAst(node.child, 0)})'`;
+    }
+    const p = PREC[node.type] || 1;
+    const L = formatAst(node.left, p);
+    const R = formatAst(node.right, p);
+    let out = '';
+    if (node.type === 'AND') out = `${L}${R}`;
+    else if (node.type === 'OR') out = `${L} + ${R}`;
+    else if (node.type === 'XOR') out = `${L} ⊕ ${R}`;
+    else if (node.type === 'XNOR') out = `${L} ⊙ ${R}`;
+    else if (node.type === 'NAND') out = `(${L} · ${R})'`;
+    else if (node.type === 'NOR') out = `(${L} + ${R})'`;
+    return p < parentPrec ? `(${out})` : out;
+  }
+
+  function parseInputToTruthTable(exprRaw, dcRaw, requestedVars) {
+    const canon = tryParseCanonical(exprRaw, dcRaw, requestedVars);
+    if (canon) return canon;
+
+    let s = exprRaw.trim();
+    let explicitVars = null;
+    const lhsMatch = s.match(/^[Ff]\s*(?:\(([^)]+)\))?\s*=\s*(.+)$/);
+    if (lhsMatch) {
+      if (lhsMatch[1]) {
+        explicitVars = lhsMatch[1].split(/[\s,]+/).filter(Boolean).map(v => v.toUpperCase());
+      }
+      s = lhsMatch[2].trim();
+    }
+
+    // Check optional trailing + d(...) on Boolean expressions too
+    let inlineDc = [];
+    const dcTrail = s.match(/^(.*?)\s*\+\s*[Σ∑]?[dD]\s*\(([^)]*)\)\s*$/);
+    if (dcTrail) {
+      s = dcTrail[1].trim();
+      inlineDc = parseIndexList(dcTrail[2]);
+    }
+
+    const tokens = tokenizeBoolean(s);
+    const ast = parseBooleanAst(tokens);
+    const varSet = new Set();
+    collectAstVars(ast, varSet);
+    if (explicitVars) explicitVars.forEach(v => varSet.add(v));
+
+    let vars = Array.from(varSet).sort();
+    if (explicitVars && explicitVars.length >= vars.length) {
+      vars = explicitVars;
+    }
+
+    let warn = null;
+    let n;
+    if (requestedVars === 'auto') {
+      n = Math.max(2, vars.length);
+      if (n > 8) throw new Error(t('errTooManyVars'));
+    } else {
+      n = parseInt(requestedVars, 10);
+      if (vars.length > n) {
+        if (vars.length > 8) throw new Error(t('errTooManyVars'));
+        n = vars.length;
+        warn = t('warnBumpedVars', { n });
+      }
+    }
+
+    // Pad variable names if needed (e.g. expression was "A" or "1" with 3 vars)
+    for (const candidate of DEFAULT_VAR_POOL) {
+      if (vars.length >= n) break;
+      if (!vars.includes(candidate)) vars.push(candidate);
+    }
+    if (!explicitVars) vars.sort();
+    vars = vars.slice(0, n);
+
+    const total = 1 << n;
+    const truth = new Uint8Array(total);
+    const env = {};
+    for (let idx = 0; idx < total; idx++) {
+      for (let b = 0; b < n; b++) {
+        env[vars[b]] = (idx >> (n - 1 - b)) & 1;
+      }
+      truth[idx] = evalAst(ast, env);
+    }
+
+    const boxDc = parseIndexList(dcRaw);
+    const dcSet = new Set([...inlineDc, ...boxDc]);
+    for (const idx of dcSet) {
+      if (idx >= 0 && idx < total) truth[idx] = 2;
+    }
+
+    let parsedStr = `F = ${formatAst(ast)}`;
+    const dcArr = Array.from(dcSet).filter(x => x < total).sort((a, b) => a - b);
+    if (dcArr.length) parsedStr += ` + Σd(${dcArr.join(', ')})`;
+
+    return { vars, truth, parsedStr, warn, sourceKind: 'expr' };
+  }
+
+  // ==========================================================
+  // 3. QUINE–MCCLUSKEY + PETRICK / EXACT COVER SOLVER
+  // ==========================================================
+  function popcount(x) {
+    let c = 0;
+    while (x) { x &= x - 1; c++; }
+    return c;
+  }
+
+  function toBinStr(val, mask, n) {
+    let out = '';
+    for (let b = n - 1; b >= 0; b--) {
+      if ((mask >> b) & 1) out += '-';
+      else out += ((val >> b) & 1) ? '1' : '0';
+    }
+    return out;
+  }
+
+  function patternToSopTerm(val, mask, vars) {
+    const n = vars.length;
+    const lits = [];
+    for (let i = 0; i < n; i++) {
+      const bitPos = n - 1 - i;
+      if ((mask >> bitPos) & 1) continue;
+      lits.push(((val >> bitPos) & 1) ? vars[i] : vars[i] + "'");
+    }
+    return lits.length ? lits.join('') : '1';
+  }
+
+  function patternToPosTerm(val, mask, vars) {
+    // val/mask represents a prime implicant of F' (zeros of F).
+    // By De Morgan: bit 1 -> V', bit 0 -> V.
+    const n = vars.length;
+    const lits = [];
+    for (let i = 0; i < n; i++) {
+      const bitPos = n - 1 - i;
+      if ((mask >> bitPos) & 1) continue;
+      lits.push(((val >> bitPos) & 1) ? vars[i] + "'" : vars[i]);
+    }
+    if (!lits.length) return '0';
+    return lits.length > 1 ? `(${lits.join(' + ')})` : lits[0];
+  }
+
+  function implicantLiteralCount(mask, n) {
+    return n - popcount(mask);
+  }
+
+  function solveQuineMcCluskey(targetMinterms, dcMinterms, vars, isPos) {
+    const n = vars.length;
+    const total = 1 << n;
+    const formatFn = isPos ? patternToPosTerm : patternToSopTerm;
+
+    if (targetMinterms.length === 0) {
+      return {
+        isConstant: true,
+        constantVal: isPos ? '1' : '0',
+        rounds: [],
+        primeImplicants: [],
+        selectedImplicants: [],
+        expression: isPos ? '1' : '0',
+        terms: []
+      };
+    }
+
+    if (targetMinterms.length + dcMinterms.length === total) {
+      return {
+        isConstant: true,
+        constantVal: isPos ? '0' : '1',
+        rounds: [],
+        primeImplicants: [],
+        selectedImplicants: [],
+        expression: isPos ? '0' : '1',
+        terms: []
+      };
+    }
+
+    const allCombined = Array.from(new Set([...targetMinterms, ...dcMinterms])).sort((a, b) => a - b);
+
+    // Build initial round items
+    let current = allCombined.map(m => ({
+      val: m,
+      mask: 0,
+      minterms: [m],
+      ones: popcount(m),
+      merged: false,
+      key: m << 8
+    }));
+
+    const rounds = [];
+    const primeImplicants = [];
+    const piSeen = new Set();
+
+    while (current.length > 0) {
+      // Group by ones count
+      const groups = new Map();
+      for (const item of current) {
+        if (!groups.has(item.ones)) groups.set(item.ones, []);
+        groups.get(item.ones).push(item);
+      }
+
+      const sortedOnes = Array.from(groups.keys()).sort((a, b) => a - b);
+      const nextMap = new Map();
+
+      for (let gi = 0; gi < sortedOnes.length - 1; gi++) {
+        const g1Key = sortedOnes[gi];
+        const g2Key = sortedOnes[gi + 1];
+        if (g2Key !== g1Key + 1) continue;
+
+        const list1 = groups.get(g1Key);
+        const list2 = groups.get(g2Key);
+
+        for (const a of list1) {
+          for (const b of list2) {
+            if (a.mask !== b.mask) continue;
+            const diff = (a.val ^ b.val) & (~a.mask & (total - 1));
+            if (diff && (diff & (diff - 1)) === 0) {
+              a.merged = true;
+              b.merged = true;
+              const newMask = a.mask | diff;
+              const newVal = a.val & ~newMask;
+              const key = (newVal << 8) | newMask;
+              if (!nextMap.has(key)) {
+                const mergedTerms = Array.from(new Set([...a.minterms, ...b.minterms])).sort((x, y) => x - y);
+                nextMap.set(key, {
+                  val: newVal,
+                  mask: newMask,
+                  minterms: mergedTerms,
+                  ones: popcount(newVal),
+                  merged: false,
+                  key
+                });
+              }
+            }
+          }
+        }
+      }
+
+      // Save round snapshot (limit display rows for huge 8-var rounds while keeping computation exact)
+      const roundRows = current
+        .slice()
+        .sort((a, b) => a.ones - b.ones || a.minterms[0] - b.minterms[0])
+        .map(item => ({
+          ones: item.ones,
+          termsStr: item.minterms.join(', '),
+          pattern: toBinStr(item.val, item.mask, n),
+          merged: item.merged
+        }));
+      rounds.push(roundRows);
+
+      for (const item of current) {
+        if (!item.merged && !piSeen.has(item.key)) {
+          piSeen.add(item.key);
+          primeImplicants.push({
+            val: item.val,
+            mask: item.mask,
+            minterms: item.minterms,
+            pattern: toBinStr(item.val, item.mask, n),
+            termStr: formatFn(item.val, item.mask, vars),
+            litCount: implicantLiteralCount(item.mask, n),
+            isEssential: false,
+            coveredTargets: new Set(item.minterms.filter(m => targetSetHas(targetMinterms, m)))
+          });
+        }
+      }
+
+      current = Array.from(nextMap.values());
+    }
+
+    function targetSetHas(arr, x) {
+      // targetMinterms is sorted
+      let lo = 0, hi = arr.length - 1;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        if (arr[mid] === x) return true;
+        if (arr[mid] < x) lo = mid + 1;
+        else hi = mid - 1;
+      }
+      return false;
+    }
+
+    // Remove PIs that only cover don't cares
+    const usefulPIs = primeImplicants.filter(pi => pi.coveredTargets.size > 0);
+    // Order deterministically by minterm coverage & literals
+    usefulPIs.sort((a, b) => a.litCount - b.litCount || a.minterms[0] - b.minterms[0]);
+
+    // Step 3: Prime Implicant Chart -> Essential PIs + Reduction + Petrick / Branch-and-Bound
+    const uncovered = new Set(targetMinterms);
+    const selectedIndices = new Set();
+
+    // Identify Essential PIs from the original full chart (for display & initial pick)
+    for (const m of targetMinterms) {
+      const covering = [];
+      for (let i = 0; i < usefulPIs.length; i++) {
+        if (usefulPIs[i].coveredTargets.has(m)) covering.push(i);
+      }
+      if (covering.length === 1) {
+        usefulPIs[covering[0]].isEssential = true;
+        selectedIndices.add(covering[0]);
+      }
+    }
+
+    for (const idx of selectedIndices) {
+      for (const m of usefulPIs[idx].coveredTargets) uncovered.delete(m);
+    }
+
+    // Iterative dominance + Petrick for remaining uncovered minterms
+    if (uncovered.size > 0) {
+      const remSolve = solveExactCover(usefulPIs, Array.from(uncovered), selectedIndices);
+      for (const idx of remSolve) selectedIndices.add(idx);
+    }
+
+    const selectedImplicants = Array.from(selectedIndices)
+      .sort((a, b) => a - b)
+      .map(i => usefulPIs[i]);
+
+    // Sort output cleanly (e.g. A'B + AC or (A+B)(A'+C))
+    selectedImplicants.sort((a, b) => a.minterms[0] - b.minterms[0] || a.litCount - b.litCount);
+
+    const expr = isPos
+      ? selectedImplicants.map(pi => {
+          // Wrap single literal in parens only if there are multiple factors? Wait: (A+B)(A'+C) vs A(B+C).
+          // Standard POS: wrap sums in parens, single literal bare like A(B + C) or (A)
+          return pi.termStr;
+        }).join('')
+      : selectedImplicants.map(pi => pi.termStr).join(' + ');
+
+    return {
+      isConstant: false,
+      constantVal: null,
+      rounds,
+      primeImplicants: usefulPIs,
+      selectedImplicants,
+      expression: expr,
+      terms: selectedImplicants
+    };
+  }
+
+  function solveExactCover(pis, uncoveredArr, alreadySelected) {
+    let uncovered = new Set(uncoveredArr);
+    const chosen = new Set();
+    const activePIs = new Set();
+    for (let i = 0; i < pis.length; i++) {
+      if (!alreadySelected.has(i)) activePIs.add(i);
+    }
+
+    // Iterative EPI + Row Dominance
+    let changed = true;
+    while (changed && uncovered.size > 0) {
+      changed = false;
+
+      // Secondary essential PIs on remaining uncovered
+      for (const m of Array.from(uncovered)) {
+        const cov = [];
+        for (const i of activePIs) {
+          if (pis[i].coveredTargets.has(m)) cov.push(i);
+        }
+        if (cov.length === 1) {
+          const pick = cov[0];
+          chosen.add(pick);
+          activePIs.delete(pick);
+          for (const cm of pis[pick].coveredTargets) uncovered.delete(cm);
+          changed = true;
+        }
+      }
+      if (uncovered.size === 0) break;
+
+      // Prune PIs with 0 uncovered coverage & row dominance
+      const activeList = Array.from(activePIs);
+      for (const i of activeList) {
+        let countI = 0;
+        for (const m of pis[i].coveredTargets) if (uncovered.has(m)) countI++;
+        if (countI === 0) {
+          activePIs.delete(i);
+          changed = true;
+        }
+      }
+
+      const remList = Array.from(activePIs);
+      for (let a = 0; a < remList.length; a++) {
+        const i = remList[a];
+        if (!activePIs.has(i)) continue;
+        for (let b = 0; b < remList.length; b++) {
+          if (a === b) continue;
+          const j = remList[b];
+          if (!activePIs.has(j)) continue;
+          if (pis[i].litCount <= pis[j].litCount) {
+            // Check if i covers all uncovered targets that j covers
+            let iDominatesJ = true;
+            for (const m of pis[j].coveredTargets) {
+              if (uncovered.has(m) && !pis[i].coveredTargets.has(m)) {
+                iDominatesJ = false;
+                break;
+              }
+            }
+            if (iDominatesJ) {
+              activePIs.delete(j);
+              changed = true;
+            }
+          }
+        }
+      }
+    }
+
+    if (uncovered.size === 0) return Array.from(chosen);
+
+    // Petrick's Method (with bounded product pruning for worst-case 7-8 var cyclic cores)
+    const remMinterms = Array.from(uncovered);
+    // Start with clauses for each minterm
+    const clauses = remMinterms.map(m => {
+      const c = [];
+      for (const i of activePIs) {
+        if (pis[i].coveredTargets.has(m)) c.push(i);
+      }
+      return c;
+    });
+
+    // Multiply SOPs of clauses: each candidate cover is a sorted array of PI indices
+    let covers = clauses[0].map(pi => [pi]);
+    const MAX_COVERS = 300;
+
+    for (let ci = 1; ci < clauses.length; ci++) {
+      const clause = clauses[ci];
+      const nextCovers = [];
+      const seenKey = new Set();
+
+      for (const cov of covers) {
+        // Fast check: if cov already contains any PI in clause, no expansion needed!
+        let alreadyHit = false;
+        for (const pi of clause) {
+          if (cov.includes(pi)) { alreadyHit = true; break; }
+        }
+        if (alreadyHit) {
+          const key = cov.join(',');
+          if (!seenKey.has(key)) { seenKey.add(key); nextCovers.push(cov); }
+        } else {
+          for (const pi of clause) {
+            const expanded = [...cov, pi].sort((a, b) => a - b);
+            const key = expanded.join(',');
+            if (!seenKey.has(key)) { seenKey.add(key); nextCovers.push(expanded); }
+          }
+        }
+      }
+
+      // Sort by (number of PIs, total literal cost) and prune if needed
+      nextCovers.sort((a, b) => {
+        if (a.length !== b.length) return a.length - b.length;
+        const litA = a.reduce((s, idx) => s + pis[idx].litCount, 0);
+        const litB = b.reduce((s, idx) => s + pis[idx].litCount, 0);
+        return litA - litB;
+      });
+      covers = nextCovers.length > MAX_COVERS ? nextCovers.slice(0, MAX_COVERS) : nextCovers;
+    }
+
+    if (covers.length > 0) {
+      for (const pi of covers[0]) chosen.add(pi);
+    }
+    return Array.from(chosen);
+  }
+
+  // ==========================================================
+  // 4. GATE COUNT, 74HC CHIPS & VERILOG GENERATORS
+  // ==========================================================
+  function computeGateMetrics(solution, isPos) {
+    if (solution.isConstant) {
+      return { gateCount: 0, notCount: 0, primaryGates: [], finalGateInputs: 0, chips74: 0, chipList: [] };
+    }
+    const terms = solution.selectedImplicants;
+    const primaryGates = [];
+    const invertedVars = new Set();
+    const n = currentVars.length;
+
+    for (const pi of terms) {
+      let lits = 0;
+      for (let i = 0; i < n; i++) {
+        const bitPos = n - 1 - i;
+        if ((pi.mask >> bitPos) & 1) continue;
+        lits++;
+        const bit = (pi.val >> bitPos) & 1;
+        // SOP: bit 0 is inverted; POS: bit 1 is inverted
+        if ((!isPos && bit === 0) || (isPos && bit === 1)) {
+          invertedVars.add(currentVars[i]);
+        }
+      }
+      if (lits >= 2) primaryGates.push(lits);
+    }
+
+    const finalGateInputs = terms.length >= 2 ? terms.length : 0;
+    const gateCount = primaryGates.length + (finalGateInputs >= 2 ? 1 : 0);
+    const notCount = invertedVars.size;
+
+    // 74HC chip count: decompose k-input gates into 2-input gates (k - 1) for quad 74HC08 / 74HC32
+    let twoInAnd = 0;
+    let twoInOr = 0;
+    for (const k of primaryGates) {
+      if (isPos) twoInOr += (k - 1);
+      else twoInAnd += (k - 1);
+    }
+    if (finalGateInputs >= 2) {
+      if (isPos) twoInAnd += (finalGateInputs - 1);
+      else twoInOr += (finalGateInputs - 1);
+    }
+
+    const chip7404 = notCount > 0 ? Math.ceil(notCount / 6) : 0;
+    const chip7408 = twoInAnd > 0 ? Math.ceil(twoInAnd / 4) : 0;
+    const chip7432 = twoInOr > 0 ? Math.ceil(twoInOr / 4) : 0;
+    const chips74 = chip7404 + chip7408 + chip7432;
+
+    const chipList = [];
+    if (chip7404) chipList.push(`${chip7404}× 74HC04 (NOT)`);
+    if (chip7408) chipList.push(`${chip7408}× 74HC08 (AND)`);
+    if (chip7432) chipList.push(`${chip7432}× 74HC32 (OR)`);
+
+    return { gateCount, notCount, primaryGates, finalGateInputs, chips74, chipList };
+  }
+
+  function generateVerilog(solution, vars, isPos) {
+    const varList = vars.join(', ');
+
+    if (solution.isConstant) {
+      const c = solution.constantVal;
+      const df = `module logic_fn (\n  input ${varList},\n  output F\n);\n  assign F = 1'b${c};\nendmodule`;
+      const gl = `module logic_fn_gates (\n  input ${varList},\n  output F\n);\n  assign F = 1'b${c};\nendmodule`;
+      return { df, gl };
+    }
+
+    const terms = solution.selectedImplicants;
+    const n = vars.length;
+    const termData = terms.map(pi => {
+      const lits = [];
+      for (let i = 0; i < n; i++) {
+        const bitPos = n - 1 - i;
+        if ((pi.mask >> bitPos) & 1) continue;
+        const bit = (pi.val >> bitPos) & 1;
+        const isInv = (!isPos && bit === 0) || (isPos && bit === 1);
+        lits.push({ name: vars[i], isInv });
+      }
+      return lits;
+    });
+
+    // Dataflow
+    const termExprs = termData.map(lits => {
+      const parts = lits.map(l => (l.isInv ? `~${l.name}` : l.name));
+      if (parts.length === 1) return parts[0];
+      return `(${parts.join(isPos ? ' | ' : ' & ')})`;
+    });
+    const assignExpr = termExprs.join(isPos ? ' & ' : ' | ');
+    const df = `module logic_fn (\n  input ${varList},\n  output F\n);\n  assign F = ${assignExpr};\nendmodule`;
+
+    // Gate-level
+    const neededInvs = new Set();
+    termData.forEach(lits => lits.forEach(l => { if (l.isInv) neededInvs.add(l.name); }));
+    const wires = [];
+    const stmts = [];
+    let gIdx = 0;
+
+    for (const v of vars) {
+      if (neededInvs.has(v)) {
+        const w = `n${v}`;
+        wires.push(w);
+        stmts.push(`  not g${gIdx++} (${w}, ${v});`);
+      }
+    }
+
+    const termRefs = [];
+    let tIdx = 1;
+    for (const lits of termData) {
+      const sigs = lits.map(l => (l.isInv ? `n${l.name}` : l.name));
+      if (sigs.length === 1) {
+        termRefs.push(sigs[0]);
+      } else {
+        const tw = `t${tIdx++}`;
+        wires.push(tw);
+        const gateName = isPos ? 'or' : 'and';
+        if (terms.length === 1) {
+          // Single term drives F directly
+          stmts.push(`  ${gateName} g${gIdx++} (F, ${sigs.join(', ')});`);
+          wires.pop();
+          termRefs.push('F');
+        } else {
+          stmts.push(`  ${gateName} g${gIdx++} (${tw}, ${sigs.join(', ')});`);
+          termRefs.push(tw);
+        }
+      }
+    }
+
+    if (terms.length === 1 && termData[0].length === 1) {
+      stmts.push(`  buf g${gIdx++} (F, ${termRefs[0]});`);
+    } else if (terms.length >= 2) {
+      const finalGate = isPos ? 'and' : 'or';
+      stmts.push(`  ${finalGate} g${gIdx++} (F, ${termRefs.join(', ')});`);
+    }
+
+    const wireLine = wires.length ? `  wire ${wires.join(', ')};\n` : '';
+    const gl = `module logic_fn_gates (\n  input ${varList},\n  output F\n);\n${wireLine}${stmts.join('\n')}\nendmodule`;
+    return { df, gl };
+  }
+
+  // ==========================================================
+  // 5. K-MAP RENDERER (2 TO 6 VARIABLES + GROUP OVERLAYS)
+  // ==========================================================
+  const GRAY2 = [0, 1, 3, 2];
+  const GRAY2_LABELS = ['00', '01', '11', '10'];
+  const GROUP_COLORS = [
+    { stroke: '#3b82f6', fill: 'rgba(59, 130, 246, 0.16)' },
+    { stroke: '#22c55e', fill: 'rgba(34, 197, 94, 0.16)' },
+    { stroke: '#f59e0b', fill: 'rgba(245, 158, 11, 0.16)' },
+    { stroke: '#ec4899', fill: 'rgba(236, 72, 153, 0.16)' },
+    { stroke: '#06b6d4', fill: 'rgba(6, 182, 212, 0.16)' },
+    { stroke: '#a855f7', fill: 'rgba(168, 85, 247, 0.16)' },
+    { stroke: '#ef4444', fill: 'rgba(239, 68, 68, 0.16)' },
+    { stroke: '#84cc16', fill: 'rgba(132, 204, 22, 0.16)' }
+  ];
+
+  function contiguousRuns(indices, maxLen) {
+    // Given sorted indices in 0..maxLen-1, split into contiguous runs,
+    // and check wrap-around if [0, ..., maxLen-1]
+    if (!indices.length) return [];
+    if (indices.length === maxLen) return [{ start: 0, end: maxLen - 1, wrapLeft: false, wrapRight: false }];
+    const runs = [];
+    let start = indices[0], prev = indices[0];
+    for (let i = 1; i < indices.length; i++) {
+      if (indices[i] === prev + 1) {
+        prev = indices[i];
+      } else {
+        runs.push({ start, end: prev, wrapLeft: false, wrapRight: false });
+        start = prev = indices[i];
+      }
+    }
+    runs.push({ start, end: prev, wrapLeft: false, wrapRight: false });
+
+    // Wrap-around styling if first run starts at 0 and last run ends at maxLen - 1
+    if (runs.length === 2 && runs[0].start === 0 && runs[1].end === maxLen - 1) {
+      runs[0].wrapLeft = true;
+      runs[1].wrapRight = true;
+    }
+    return runs;
+  }
+
+  function renderKmap(vars, truth, activeSolution) {
+    const n = vars.length;
+    const container = document.getElementById('kmapContainer');
+    const legend = document.getElementById('kmapLegend');
+    container.innerHTML = '';
+    legend.innerHTML = '';
+
+    if (n > 6) {
+      container.innerHTML = `<div class="kmap-note">${t('kmapOverLimit', { n })}</div>`;
+      return;
+    }
+
+    // Determine plane count & row/col specs
+    let planeVarsCount = 0;
+    if (n === 5) planeVarsCount = 1;
+    if (n === 6) planeVarsCount = 2;
+
+    const gridVarsCount = n - planeVarsCount;
+    const rowBits = Math.floor(gridVarsCount / 2); // 2->1, 3->1, 4->2
+    const colBits = gridVarsCount - rowBits;       // 2->1, 3->2, 4->2
+    const rowCodes = rowBits === 1 ? [0, 1] : GRAY2;
+    const rowLabels = rowBits === 1 ? ['0', '1'] : GRAY2_LABELS;
+    const colCodes = colBits === 1 ? [0, 1] : GRAY2;
+    const colLabels = colBits === 1 ? ['0', '1'] : GRAY2_LABELS;
+
+    const planeVars = vars.slice(0, planeVarsCount);
+    const rowVars = vars.slice(planeVarsCount, planeVarsCount + rowBits);
+    const colVars = vars.slice(planeVarsCount + rowBits);
+
+    const planeCodes = planeVarsCount === 0 ? [0] : (planeVarsCount === 1 ? [0, 1] : GRAY2);
+    const planeLabels = planeVarsCount === 0 ? [''] : (planeVarsCount === 1 ? ['0', '1'] : GRAY2_LABELS);
+
+    const planesWrap = document.createElement('div');
+    planesWrap.className = 'kmap-planes';
+
+    const selected = activeSolution.selectedImplicants || [];
+
+    planeCodes.forEach((pCode, pIdx) => {
+      const planeBox = document.createElement('div');
+      planeBox.className = 'kmap-plane-box';
+
+      if (planeVarsCount > 0) {
+        const title = document.createElement('div');
+        title.className = 'kmap-plane-title';
+        title.textContent = `${planeVars.join('')} = ${planeLabels[pIdx]}`;
+        planeBox.appendChild(title);
+      }
+
+      const gridWrap = document.createElement('div');
+      gridWrap.className = 'kmap-grid-wrap';
+      gridWrap.style.gridTemplateColumns = `auto repeat(${colCodes.length}, 1fr)`;
+
+      const corner = document.createElement('div');
+      corner.className = 'kmap-corner';
+      corner.textContent = `${rowVars.join('')}\\${colVars.join('')}`;
+      gridWrap.appendChild(corner);
+
+      colLabels.forEach(cl => {
+        const ch = document.createElement('div');
+        ch.className = 'kmap-col-hdr';
+        ch.textContent = cl;
+        gridWrap.appendChild(ch);
+      });
+
+      // Row headers + Matrix container
+      const rowsHeaderCol = document.createElement('div');
+      rowsHeaderCol.style.display = 'flex';
+      rowsHeaderCol.style.flexDirection = 'column';
+      rowLabels.forEach(rl => {
+        const rh = document.createElement('div');
+        rh.className = 'kmap-row-hdr';
+        rh.textContent = rl;
+        rowsHeaderCol.appendChild(rh);
+      });
+      gridWrap.appendChild(rowsHeaderCol);
+
+      const matrix = document.createElement('div');
+      matrix.className = 'kmap-matrix';
+      matrix.style.gridColumn = `2 / span ${colCodes.length}`;
+      matrix.style.gridTemplateColumns = `repeat(${colCodes.length}, auto)`;
+
+      const cellGrid = [];
+      for (let r = 0; r < rowCodes.length; r++) {
+        cellGrid[r] = [];
+        for (let c = 0; c < colCodes.length; c++) {
+          const minterm = (pCode << gridVarsCount) | (rowCodes[r] << colBits) | colCodes[c];
+          const v = truth[minterm];
+          const vChar = v === 1 ? '1' : (v === 2 ? 'X' : '0');
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'kmap-cell';
+          btn.setAttribute('data-val', vChar);
+          btn.setAttribute('data-m', String(minterm));
+          btn.setAttribute('aria-label', `m${minterm} = ${vChar}`);
+          btn.innerHTML = `<span class="kval">${vChar}</span><span class="kidx">${minterm}</span>`;
+          btn.addEventListener('click', () => cycleTruthCell(minterm));
+          matrix.appendChild(btn);
+          cellGrid[r][c] = minterm;
+        }
+      }
+
+      // Group Overlay inside matrix
+      const overlay = document.createElement('div');
+      overlay.className = 'kmap-overlay';
+
+      selected.forEach((pi, gIdx) => {
+        const color = GROUP_COLORS[gIdx % GROUP_COLORS.length];
+        const minSet = new Set(pi.minterms);
+
+        // Find matching rows and cols in this plane
+        const matchedRows = [];
+        const matchedCols = [];
+        for (let r = 0; r < rowCodes.length; r++) {
+          let rowMatches = false;
+          for (let c = 0; c < colCodes.length; c++) {
+            if (minSet.has(cellGrid[r][c])) { rowMatches = true; break; }
+          }
+          if (rowMatches) matchedRows.push(r);
+        }
+        for (let c = 0; c < colCodes.length; c++) {
+          let colMatches = false;
+          for (let r = 0; r < rowCodes.length; r++) {
+            if (minSet.has(cellGrid[r][c])) { colMatches = true; break; }
+          }
+          if (colMatches) matchedCols.push(c);
+        }
+
+        if (!matchedRows.length || !matchedCols.length) return;
+
+        const rRuns = contiguousRuns(matchedRows, rowCodes.length);
+        const cRuns = contiguousRuns(matchedCols, colCodes.length);
+        const pad = 4 + (gIdx % 4) * 3;
+        const rPct = 100 / rowCodes.length;
+        const cPct = 100 / colCodes.length;
+
+        rRuns.forEach(rr => {
+          cRuns.forEach(cc => {
+            const box = document.createElement('div');
+            box.className = 'kmap-group-rect';
+            box.style.borderColor = color.stroke;
+            box.style.background = color.fill;
+            box.style.top = `calc(${rr.start * rPct}% + ${rr.wrapLeft ? 0 : pad}px)`;
+            box.style.height = `calc(${(rr.end - rr.start + 1) * rPct}% - ${(rr.wrapLeft ? 0 : pad) + (rr.wrapRight ? 0 : pad)}px)`;
+            box.style.left = `calc(${cc.start * cPct}% + ${cc.wrapLeft ? 0 : pad}px)`;
+            box.style.width = `calc(${(cc.end - cc.start + 1) * cPct}% - ${(cc.wrapLeft ? 0 : pad) + (cc.wrapRight ? 0 : pad)}px)`;
+
+            if (cc.wrapLeft) { box.style.borderLeftWidth = '0'; box.style.borderTopLeftRadius = '0'; box.style.borderBottomLeftRadius = '0'; }
+            if (cc.wrapRight) { box.style.borderRightWidth = '0'; box.style.borderTopRightRadius = '0'; box.style.borderBottomRightRadius = '0'; }
+            if (rr.wrapLeft) { box.style.borderTopWidth = '0'; box.style.borderTopLeftRadius = '0'; box.style.borderTopRightRadius = '0'; }
+            if (rr.wrapRight) { box.style.borderBottomWidth = '0'; box.style.borderBottomLeftRadius = '0'; box.style.borderBottomRightRadius = '0'; }
+
+            overlay.appendChild(box);
+          });
+        });
+      });
+
+      matrix.appendChild(overlay);
+      gridWrap.appendChild(matrix);
+      planeBox.appendChild(gridWrap);
+      planesWrap.appendChild(planeBox);
+    });
+
+    container.appendChild(planesWrap);
+
+    if (!selected.length) {
+      legend.innerHTML = `<span style="color:var(--mut2); font-size:0.84rem;">${t('kmapNoGroups')}</span>`;
+    } else {
+      selected.forEach((pi, idx) => {
+        const color = GROUP_COLORS[idx % GROUP_COLORS.length];
+        const pill = document.createElement('span');
+        pill.className = 'kmap-legend-pill';
+        pill.style.borderColor = color.stroke;
+        pill.style.color = color.stroke;
+        pill.innerHTML = `<span class="kmap-legend-dot" style="background:${color.stroke};"></span>${escapeHtml(pi.termStr)}`;
+        legend.appendChild(pill);
+      });
+    }
+  }
+
+  // ==========================================================
+  // 6. SVG LOGIC CIRCUIT RENDERER
+  // ==========================================================
+  function renderCircuit(vars, solution, isPos) {
+    const box = document.getElementById('circuitBox');
+    const icSummary = document.getElementById('icSummary');
+    const modeTag = document.getElementById('circuitModeTag');
+    modeTag.textContent = isPos ? 'POS' : 'SOP';
+
+    const metrics = computeGateMetrics(solution, isPos);
+
+    if (solution.isConstant) {
+      const c = solution.constantVal;
+      box.innerHTML = `
+        <svg viewBox="0 0 380 120" width="380" height="120" role="img" aria-label="Constant output F = ${c}">
+          <rect x="30" y="36" width="80" height="44" rx="10" fill="rgba(59,130,246,0.14)" stroke="#3b82f6" stroke-width="2"/>
+          <text x="70" y="64" text-anchor="middle" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-weight="700" font-size="16">${c === '1' ? 'VCC (1)' : 'GND (0)'}</text>
+          <line x1="110" y1="58" x2="290" y2="58" stroke="#22c55e" stroke-width="3"/>
+          <circle cx="300" cy="58" r="10" fill="${c === '1' ? '#22c55e' : '#64748b'}" stroke="#e2e8f0" stroke-width="2"/>
+          <text x="332" y="64" fill="currentColor" font-family="JetBrains Mono, monospace" font-weight="800" font-size="18">F = ${c}</text>
+        </svg>`;
+      icSummary.innerHTML = `<span>${t('chipsNone')}</span>`;
+      return;
+    }
+
+    const terms = solution.selectedImplicants;
+    const n = vars.length;
+    const termData = terms.map(pi => {
+      const lits = [];
+      for (let i = 0; i < n; i++) {
+        const bitPos = n - 1 - i;
+        if ((pi.mask >> bitPos) & 1) continue;
+        const bit = (pi.val >> bitPos) & 1;
+        const isInv = (!isPos && bit === 0) || (isPos && bit === 1);
+        lits.push({ name: vars[i], isInv });
+      }
+      return lits;
+    });
+
+    // Determine which variables need inverted rails
+    const needInv = new Set();
+    termData.forEach(lits => lits.forEach(l => { if (l.isInv) needInv.add(l.name); }));
+
+    const rails = [];
+    let railX = 48;
+    const railStep = 24;
+    const railMap = {};
+
+    vars.forEach(v => {
+      rails.push({ label: v, x: railX, isInv: false, srcX: railX });
+      railMap[v] = railX;
+      railX += railStep;
+      if (needInv.has(v)) {
+        rails.push({ label: v + "'", x: railX, isInv: true, srcX: railX - railStep });
+        railMap[v + "'"] = railX;
+        railX += railStep;
+      }
+    });
+
+    const gateColX = Math.max(railX + 60, 220);
+    const gateW = 54;
+    const gateH = 40;
+    const rowSpacing = Math.max(58, 38 + Math.max(...termData.map(l => l.length)) * 8);
+    const topPad = 62;
+    const bodyHeight = Math.max(160, topPad + terms.length * rowSpacing + 30);
+    const finalGateX = terms.length >= 2 ? gateColX + 145 : gateColX + 95;
+    const svgW = Math.max(460, finalGateX + 135);
+
+    const svgParts = [];
+    const wirePalette = ['#3b82f6', '#06b6d4', '#22c55e', '#f59e0b', '#a855f7', '#ec4899'];
+
+    // Draw vertical input rails at top
+    const railTopY = 26;
+    const railBotY = bodyHeight - 22;
+
+    rails.forEach((r, idx) => {
+      const col = r.isInv ? '#f59e0b' : '#94a3b8';
+      svgParts.push(`<text x="${r.x}" y="18" text-anchor="middle" fill="${r.isInv ? '#f59e0b' : 'currentColor'}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13">${escapeHtml(r.label)}</text>`);
+      if (!r.isInv) {
+        svgParts.push(`<line x1="${r.x}" y1="${railTopY}" x2="${r.x}" y2="${railBotY}" stroke="${col}" stroke-width="1.8" opacity="0.65"/>`);
+      } else {
+        // Draw tap from normal rail through mini NOT gate at y=36
+        const ny = 38;
+        svgParts.push(`<circle cx="${r.srcX}" cy="${ny}" r="2.8" fill="#94a3b8"/>`);
+        svgParts.push(`<line x1="${r.srcX}" y1="${ny}" x2="${r.x - 12}" y2="${ny}" stroke="#94a3b8" stroke-width="1.5"/>`);
+        // Mini NOT triangle pointing down or right -> let's place NOT triangle horizontally at top and drop down
+        svgParts.push(`<polygon points="${r.x - 12},${ny - 6} ${r.x - 12},${ny + 6} ${r.x - 2},${ny}" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="1.5"/>`);
+        svgParts.push(`<circle cx="${r.x}" cy="${ny}" r="2.5" fill="var(--bg2, #0f1322)" stroke="#f59e0b" stroke-width="1.5"/>`);
+        svgParts.push(`<line x1="${r.x}" y1="${ny + 2.5}" x2="${r.x}" y2="${railBotY}" stroke="${col}" stroke-width="1.6" stroke-dasharray="4 2" opacity="0.75"/>`);
+      }
+    });
+
+    function drawAndGate(x, y, w, h, label, color) {
+      const top = y - h / 2, bot = y + h / 2, r = h / 2;
+      const d = `M ${x} ${top} L ${x + w - r} ${top} A ${r} ${r} 0 0 1 ${x + w - r} ${bot} L ${x} ${bot} Z`;
+      return `<path d="${d}" fill="rgba(59,130,246,0.16)" stroke="${color}" stroke-width="2.2"/>
+              <text x="${x + w * 0.44}" y="${y + 4}" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">${label}</text>`;
+    }
+
+    function drawOrGate(x, y, w, h, label, color) {
+      const top = y - h / 2, bot = y + h / 2;
+      const d = `M ${x} ${top} Q ${x + w * 0.25} ${y} ${x} ${bot} Q ${x + w * 0.65} ${bot} ${x + w} ${y} Q ${x + w * 0.65} ${top} ${x} ${top} Z`;
+      return `<path d="${d}" fill="rgba(6,182,212,0.16)" stroke="${color}" stroke-width="2.2"/>
+              <text x="${x + w * 0.52}" y="${y + 4}" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">${label}</text>`;
+    }
+
+    const termOutputYs = [];
+
+    termData.forEach((lits, tIdx) => {
+      const cy = topPad + tIdx * rowSpacing + 18;
+      termOutputYs.push(cy);
+      const wColor = wirePalette[tIdx % wirePalette.length];
+
+      if (lits.length === 1) {
+        const key = lits[0].isInv ? lits[0].name + "'" : lits[0].name;
+        const rx = railMap[key];
+        const midX = gateColX + gateW + 25 + (tIdx % 3) * 10;
+        const targetX = terms.length >= 2 ? midX : finalGateX - 10;
+        svgParts.push(`<circle cx="${rx}" cy="${cy}" r="3.5" fill="${wColor}"/>`);
+        svgParts.push(`<line x1="${rx}" y1="${cy}" x2="${targetX}" y2="${cy}" stroke="${wColor}" stroke-width="2"/>`);
+      } else {
+        // Draw primary gate (AND for SOP, OR for POS)
+        const gateHtml = isPos
+          ? drawOrGate(gateColX, cy, gateW, gateH, 'OR', wColor)
+          : drawAndGate(gateColX, cy, gateW, gateH, 'AND', wColor);
+
+        const pinSpan = gateH - 12;
+        lits.forEach((l, li) => {
+          const py = lits.length === 1 ? cy : (cy - pinSpan / 2) + (li * pinSpan) / (lits.length - 1);
+          const key = l.isInv ? l.name + "'" : l.name;
+          const rx = railMap[key];
+          const gateInX = isPos ? gateColX + 6 : gateColX;
+          svgParts.push(`<circle cx="${rx}" cy="${py}" r="3.2" fill="${wColor}"/>`);
+          svgParts.push(`<line x1="${rx}" y1="${py}" x2="${gateInX}" y2="${py}" stroke="${wColor}" stroke-width="1.9"/>`);
+        });
+        svgParts.push(gateHtml);
+
+        const outStartX = gateColX + gateW;
+        if (terms.length >= 2) {
+          const midX = gateColX + gateW + 25 + (tIdx % 3) * 10;
+          const fPinSpan = 42;
+          const fy = (topPad + (terms.length - 1) * rowSpacing / 2 + 18) - fPinSpan / 2 + (tIdx * fPinSpan) / (terms.length - 1);
+          const fInX = isPos ? finalGateX : finalGateX + 7;
+          svgParts.push(`<polyline points="${outStartX},${cy} ${midX},${cy} ${midX},${fy} ${fInX},${fy}" fill="none" stroke="${wColor}" stroke-width="2"/>`);
+        } else {
+          svgParts.push(`<line x1="${outStartX}" y1="${cy}" x2="${finalGateX - 10}" y2="${cy}" stroke="#22c55e" stroke-width="2.5"/>`);
+        }
+      }
+    });
+
+    const finalY = termOutputYs.reduce((a, b) => a + b, 0) / termOutputYs.length;
+    if (terms.length >= 2) {
+      // Connect single-literal lines to final gate
+      termData.forEach((lits, tIdx) => {
+        if (lits.length === 1) {
+          const cy = termOutputYs[tIdx];
+          const fPinSpan = 42;
+          const fy = finalY - fPinSpan / 2 + (tIdx * fPinSpan) / (terms.length - 1);
+          const midX = gateColX + gateW + 25 + (tIdx % 3) * 10;
+          const fInX = isPos ? finalGateX : finalGateX + 7;
+          const wColor = wirePalette[tIdx % wirePalette.length];
+          svgParts.push(`<polyline points="${midX},${cy} ${midX},${fy} ${fInX},${fy}" fill="none" stroke="${wColor}" stroke-width="2"/>`);
+        }
+      });
+
+      const fGateHtml = isPos
+        ? drawAndGate(finalGateX, finalY, 58, 54, 'AND', '#22c55e')
+        : drawOrGate(finalGateX, finalY, 58, 54, 'OR', '#22c55e');
+      svgParts.push(fGateHtml);
+      svgParts.push(`<line x1="${finalGateX + 58}" y1="${finalY}" x2="${finalGateX + 94}" y2="${finalY}" stroke="#22c55e" stroke-width="2.6"/>`);
+      svgParts.push(`<circle cx="${finalGateX + 100}" cy="${finalY}" r="7" fill="#22c55e" stroke="#e2e8f0" stroke-width="1.5"/>`);
+      svgParts.push(`<text x="${finalGateX + 118}" y="${finalY + 5}" fill="currentColor" font-family="JetBrains Mono, monospace" font-weight="800" font-size="16">F</text>`);
+    } else {
+      svgParts.push(`<circle cx="${finalGateX}" cy="${finalY}" r="7" fill="#22c55e" stroke="#e2e8f0" stroke-width="1.5"/>`);
+      svgParts.push(`<text x="${finalGateX + 18}" y="${finalY + 5}" fill="currentColor" font-family="JetBrains Mono, monospace" font-weight="800" font-size="16">F</text>`);
+    }
+
+    box.innerHTML = `<svg viewBox="0 0 ${svgW} ${bodyHeight}" width="${svgW}" height="${bodyHeight}" role="img" aria-label="Logic Circuit Schematic">${svgParts.join('')}</svg>`;
+
+    const chipLine = metrics.chips74 > 0
+      ? t('chipsLine', { chips: metrics.chips74 })
+      : t('chipsNone');
+    const badges = metrics.chipList.map(c => `<span class="ic-badge ltr">${escapeHtml(c)}</span>`).join('');
+    icSummary.innerHTML = `<span>${chipLine}</span>${badges ? `<div class="ic-chips-list">${badges}</div>` : ''}`;
+  }
+
+  // ==========================================================
+  // 7. TRUTH TABLE & QUINE–MCCLUSKEY STEPS RENDERERS
+  // ==========================================================
+  function renderTruthTable(vars, truth) {
+    const n = vars.length;
+    const total = 1 << n;
+    const container = document.getElementById('ttContainer');
+
+    let hdr = '<th>m</th>' + vars.map(v => `<th>${escapeHtml(v)}</th>`).join('') + '<th>F</th>';
+    let rows = '';
+    for (let i = 0; i < total; i++) {
+      const v = truth[i];
+      const vChar = v === 1 ? '1' : (v === 2 ? 'X' : '0');
+      let bits = '';
+      for (let b = n - 1; b >= 0; b--) {
+        bits += `<td>${(i >> b) & 1}</td>`;
+      }
+      rows += `<tr><td>${i}</td>${bits}<td><button type="button" class="tt-btn" data-val="${vChar}" data-tt-m="${i}">${vChar}</button></td></tr>`;
+    }
+
+    container.innerHTML = `<table class="calc-table"><thead><tr>${hdr}</tr></thead><tbody>${rows}</tbody></table>`;
+    container.querySelectorAll('.tt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = parseInt(btn.getAttribute('data-tt-m'), 10);
+        cycleTruthCell(m);
+      });
+    });
+  }
+
+  function renderQuineMcCluskeySteps(vars, truth, sopSol, posSol, activeMode) {
+    const container = document.getElementById('qmStepsContainer');
+    const total = 1 << vars.length;
+    const ones = [], zeros = [], dcs = [];
+    for (let i = 0; i < total; i++) {
+      if (truth[i] === 1) ones.push(i);
+      else if (truth[i] === 0) zeros.push(i);
+      else dcs.push(i);
+    }
+
+    const activeSol = activeMode === 'pos' ? posSol : sopSol;
+    const targetList = activeMode === 'pos' ? zeros : ones;
+
+    let html = '';
+
+    // Step 1: Canonical Form
+    const minStr = `F(${vars.join(', ')}) = Σm(${ones.join(', ')})` + (dcs.length ? ` + Σd(${dcs.join(', ')})` : '');
+    const maxStr = `F = ΠM(${zeros.join(', ')})` + (dcs.length ? ` · ΠD(${dcs.join(', ')})` : '');
+    html += `
+      <div class="qm-step-block">
+        <div class="qm-step-title"><i class="fas fa-1" style="color:var(--acc);"></i> <span>${t('qmCanonTitle')}</span></div>
+        <p style="color:var(--mut); font-size:0.88rem;">${t('qmCanonOnes')}</p>
+        <div class="formula-box" style="text-align:left;">${escapeHtml(minStr)}</div>
+        <p style="color:var(--mut); font-size:0.88rem;">${t('qmCanonZeros')}</p>
+        <div class="formula-box" style="text-align:left;">${escapeHtml(maxStr)}</div>
+      </div>`;
+
+    if (activeSol.isConstant) {
+      html += `
+        <div class="qm-step-block">
+          <p style="color:var(--mut); font-size:0.9rem;">${t('qmConstMsg', { val: activeSol.constantVal })}</p>
+        </div>`;
+      container.innerHTML = html;
+      return;
+    }
+
+    // Step 2: Grouping & Merging Rounds
+    html += `
+      <div class="qm-step-block">
+        <div class="qm-step-title"><i class="fas fa-2" style="color:var(--acc);"></i> <span>${t('qmGroupingTitle')}</span></div>
+        <p style="color:var(--mut); font-size:0.88rem;">${t('qmGroupingDesc')}</p>
+        <div class="qm-rounds-grid">`;
+
+    activeSol.rounds.forEach((rows, rIdx) => {
+      const roundTitle = rIdx === 0 ? t('qmOrigRound') : t('qmMergeRound', { k: rIdx });
+      const displayRows = rows.slice(0, 64); // Keep UI responsive for huge 8-var functions
+      let tbody = '';
+      displayRows.forEach(r => {
+        const statusHtml = r.merged
+          ? `<span class="qm-status-merged">✓</span>`
+          : `<span class="qm-status-pi">✱</span>`;
+        tbody += `<tr><td>${r.ones}</td><td>${escapeHtml(r.termsStr)}</td><td>${escapeHtml(r.pattern)}</td><td>${statusHtml}</td></tr>`;
+      });
+      if (rows.length > 64) {
+        tbody += `<tr><td colspan="4" style="color:var(--mut2);">... +${rows.length - 64} more rows</td></tr>`;
+      }
+      html += `
+        <div class="qm-round-card">
+          <h4>${escapeHtml(roundTitle)}</h4>
+          <div class="table-scroll" style="margin:0; border:none; border-radius:0;">
+            <table class="calc-table">
+              <thead><tr><th>${t('qmColOnes')}</th><th>${t('qmColTerms')}</th><th>${t('qmColPattern')}</th><th></th></tr></thead>
+              <tbody>${tbody}</tbody>
+            </table>
+          </div>
+        </div>`;
+    });
+    html += `</div></div>`;
+
+    // Step 3: Prime Implicant Chart
+    const showCols = targetList.slice(0, 32);
+    const colHdrs = showCols.map(m => `<th>${m}</th>`).join('') + (targetList.length > 32 ? '<th>...</th>' : '');
+    const selectedSet = new Set(activeSol.selectedImplicants);
+
+    let chartRows = '';
+    activeSol.primeImplicants.forEach(pi => {
+      const rowCls = selectedSet.has(pi) ? ' class="qm-epi-row"' : '';
+      const star = pi.isEssential ? '★ ' : '';
+      const cells = showCols.map(m => `<td>${pi.coveredTargets.has(m) ? '✕' : ''}</td>`).join('')
+        + (targetList.length > 32 ? '<td>…</td>' : '');
+      chartRows += `<tr${rowCls}><td style="text-align:left; font-weight:700; white-space:nowrap;">${star}${escapeHtml(pi.termStr)}</td>${cells}</tr>`;
+    });
+
+    const chosenNames = activeSol.selectedImplicants.map(pi => `${pi.termStr}${pi.isEssential ? ' ★' : ''}`).join(' , ');
+    const otherFormNote = activeMode === 'sop'
+      ? `${t('qmPosSummary')} <code class="ltr">F = ${escapeHtml(posSol.expression)}</code>`
+      : `SOP: <code class="ltr">F = ${escapeHtml(sopSol.expression)}</code>`;
+
+    html += `
+      <div class="qm-step-block">
+        <div class="qm-step-title"><i class="fas fa-3" style="color:var(--acc);"></i> <span>${t('qmChartTitle')}</span></div>
+        <p style="color:var(--mut); font-size:0.88rem;">${t('qmChartDesc')}</p>
+        <div class="table-scroll">
+          <table class="calc-table">
+            <thead><tr><th>${t('qmColPi')}</th>${colHdrs}</tr></thead>
+            <tbody>${chartRows}</tbody>
+          </table>
+        </div>
+        <div style="margin-top:0.85rem; font-size:0.9rem; color:var(--txt);">
+          <strong>${t('qmSelectedLabel')}</strong> <span class="ltr" style="font-family:var(--mono); color:var(--cyan);">${escapeHtml(chosenNames)}</span>
+        </div>
+        <div class="formula-box" style="text-align:left; font-size:1rem;">F = ${escapeHtml(activeSol.expression)}</div>
+        <p style="color:var(--mut); font-size:0.88rem;">${otherFormNote}</p>
+      </div>`;
+
+    container.innerHTML = html;
+  }
+
+  // ==========================================================
+  // 8. CONTROLLER, INTERACTIVE STATE & PERSISTENCE
+  // ==========================================================
+  const STORAGE_KEY = 'mta_kmap_history_v1';
+  let currentVars = ['A', 'B', 'C'];
+  let currentTruth = new Uint8Array([0, 0, 1, 1, 0, 1, 0, 1]);
+  let currentParsedStr = "F = A'B + AB'C + ABC";
+  let currentMode = 'sop';
+  let lastSolveResult = null;
+
+  const inpExpr = document.getElementById('inpExpr');
+  const selVars = document.getElementById('selVars');
+  const inpDc = document.getElementById('inpDc');
+  const errBanner = document.getElementById('errBanner');
+  const errText = document.getElementById('errText');
+  const warnBanner = document.getElementById('warnBanner');
+  const warnText = document.getElementById('warnText');
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  function solveAndRenderFromTruth(vars, truth, parsedStr, warnMsg) {
+    currentVars = vars;
+    currentTruth = truth;
+    currentParsedStr = parsedStr;
+
+    if (warnMsg) {
+      warnText.textContent = warnMsg;
+      warnBanner.classList.add('show');
+    } else {
+      warnBanner.classList.remove('show');
+    }
+    errBanner.classList.remove('show');
+
+    const total = 1 << vars.length;
+    const ones = [], zeros = [], dcs = [];
+    for (let i = 0; i < total; i++) {
+      if (truth[i] === 1) ones.push(i);
+      else if (truth[i] === 0) zeros.push(i);
+      else dcs.push(i);
+    }
+
+    const sopSol = solveQuineMcCluskey(ones, dcs, vars, false);
+    const posSol = solveQuineMcCluskey(zeros, dcs, vars, true);
+
+    lastSolveResult = { vars, truth, parsedStr, ones, zeros, dcs, sopSol, posSol };
+    renderAllOutputs(lastSolveResult);
+  }
+
+  function renderAllOutputs(res) {
+    const { vars, truth, parsedStr, ones, dcs, sopSol, posSol } = res;
+    const activeSol = currentMode === 'pos' ? posSol : sopSol;
+    const isPos = currentMode === 'pos';
+
+    document.getElementById('outParsed').textContent = parsedStr;
+    document.getElementById('outSop').textContent = `F = ${sopSol.expression}`;
+    document.getElementById('outPos').textContent = `F = ${posSol.expression}`;
+
+    let mStr = `Σm(${ones.join(', ')})`;
+    if (dcs.length) mStr += ` + Σd(${dcs.join(', ')})`;
+    document.getElementById('outMinterms').textContent = mStr;
+    document.getElementById('outVars').textContent = vars.join(', ');
+
+    const sopMetrics = computeGateMetrics(sopSol, false);
+    const posMetrics = computeGateMetrics(posSol, true);
+    document.getElementById('outGates').textContent = `${sopMetrics.gateCount} / ${posMetrics.gateCount}`;
+
+    renderKmap(vars, truth, activeSol);
+    renderCircuit(vars, activeSol, isPos);
+    renderTruthTable(vars, truth);
+    renderQuineMcCluskeySteps(vars, truth, sopSol, posSol, currentMode);
+
+    const verilog = generateVerilog(activeSol, vars, isPos);
+    document.getElementById('codeDataflow').textContent = verilog.df;
+    document.getElementById('codeGates').textContent = verilog.gl;
+  }
+
+  function runFromInputs() {
+    try {
+      const parsed = parseInputToTruthTable(inpExpr.value, inpDc.value, selVars.value);
+      solveAndRenderFromTruth(parsed.vars, parsed.truth, parsed.parsedStr, parsed.warn);
+    } catch (err) {
+      errText.textContent = t('errParse') + err.message;
+      errBanner.classList.add('show');
+      warnBanner.classList.remove('show');
+    }
+  }
+
+  function cycleTruthCell(minterm) {
+    const cur = currentTruth[minterm];
+    // Cycle 0 -> 1 -> X(2) -> 0
+    currentTruth[minterm] = cur === 0 ? 1 : (cur === 1 ? 2 : 0);
+
+    const total = 1 << currentVars.length;
+    const ones = [], dcs = [];
+    for (let i = 0; i < total; i++) {
+      if (currentTruth[i] === 1) ones.push(i);
+      else if (currentTruth[i] === 2) dcs.push(i);
+    }
+
+    const newExpr = `Σm(${ones.join(', ')})`;
+    inpExpr.value = newExpr;
+    inpDc.value = dcs.join(', ');
+    if (selVars.value === 'auto') selVars.value = String(currentVars.length);
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+
+    const parsedStr = `F = ${newExpr}` + (dcs.length ? ` + Σd(${dcs.join(', ')})` : '');
+    solveAndRenderFromTruth(currentVars, currentTruth, parsedStr, null);
+  }
+
+  // Event Bindings
+  let debounceTimer = null;
+  function scheduleRun() {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(runFromInputs, 120);
+  }
+
+  inpExpr.addEventListener('input', () => {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    scheduleRun();
+  });
+  inpDc.addEventListener('input', scheduleRun);
+  selVars.addEventListener('change', runFromInputs);
+
+  // Example buttons
+  document.querySelectorAll('.preset-btn[data-expr]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      inpExpr.value = btn.getAttribute('data-expr');
+      inpDc.value = btn.getAttribute('data-dc') || '';
+      selVars.value = 'auto';
+      runFromInputs();
+    });
+  });
+
+  // Empty map buttons
+  document.querySelectorAll('.preset-btn[data-empty]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const n = parseInt(btn.getAttribute('data-empty'), 10);
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const vars = DEFAULT_VAR_POOL.slice(0, n);
+      const truth = new Uint8Array(1 << n);
+      selVars.value = String(n);
+      inpExpr.value = 'Σm()';
+      inpDc.value = '';
+      solveAndRenderFromTruth(vars, truth, t('interactiveGridLabel', { n }), null);
+      showToast(t('toastEmptyMap', { n }));
+    });
+  });
+
+  // SOP / POS Tabs
+  document.querySelectorAll('.seg-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.seg-tab').forEach(x => {
+        x.classList.remove('active');
+        x.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      currentMode = tab.getAttribute('data-mode');
+      if (lastSolveResult) renderAllOutputs(lastSolveResult);
+    });
+  });
+
+  // Truth Table Toggle
+  document.getElementById('ttToggleHdr').addEventListener('click', () => {
+    const body = document.getElementById('ttBody');
+    body.style.display = body.style.display === 'none' ? 'block' : 'none';
+  });
+
+  // Copy buttons
+  document.querySelectorAll('.copy-mini[data-copy]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-copy');
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      navigator.clipboard.writeText(el.textContent).then(() => showToast(t('toastCopied'))).catch(() => {});
+    });
+  });
+
+  // Load worked example button
+  document.getElementById('btnLoadMainEx').addEventListener('click', () => {
+    inpExpr.value = "A'B + AB'C + ABC";
+    inpDc.value = '';
+    selVars.value = 'auto';
+    runFromInputs();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Reset
+  document.getElementById('btnReset').addEventListener('click', () => {
+    inpExpr.value = "A'B + AB'C + ABC";
+    inpDc.value = '';
+    selVars.value = 'auto';
+    currentMode = 'sop';
+    document.querySelectorAll('.seg-tab').forEach(x => {
+      const active = x.getAttribute('data-mode') === 'sop';
+      x.classList.toggle('active', active);
+      x.setAttribute('aria-selected', String(active));
+    });
+    runFromInputs();
+  });
+
+  // PDF Print
+  document.getElementById('btnPrintPdf').addEventListener('click', () => {
+    document.getElementById('printDate').textContent = new Date().toLocaleString();
+    window.print();
+  });
+
+  // Modal
+  const advModal = document.getElementById('advToolsModal');
+  document.getElementById('btnAdvTools').addEventListener('click', () => advModal.classList.add('open'));
+  document.getElementById('btnCloseModal').addEventListener('click', () => advModal.classList.remove('open'));
+  advModal.addEventListener('click', e => { if (e.target === advModal) advModal.classList.remove('open'); });
+
+  // Language Toggle
+  document.getElementById('btnLangToggle').addEventListener('click', () => {
+    applyLanguage(curLang === 'ar' ? 'en' : 'ar');
+  });
+
+  // Saved History
+  function getHistory() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch (e) { return []; }
+  }
+
+  function renderHistory() {
+    const list = getHistory();
+    const el = document.getElementById('historyList');
+    if (!list.length) {
+      el.innerHTML = `<div class="empty-state">${t('emptyHistory')}</div>`;
+      return;
+    }
+    el.innerHTML = list.map((item, idx) => `
+      <div class="history-item">
+        <div class="history-meta">
+          <strong class="ltr">${escapeHtml(item.expr)}</strong>
+          <span class="ltr">SOP: ${escapeHtml(item.sop)} • POS: ${escapeHtml(item.pos)} • ${escapeHtml(item.timestamp)}</span>
+        </div>
+        <div style="display:flex; gap:0.4rem;">
+          <button type="button" class="btn-sm" data-load-idx="${idx}"><i class="fas fa-arrow-rotate-left"></i></button>
+          <button type="button" class="btn-sm del" data-del-idx="${idx}"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    `).join('');
+
+    el.querySelectorAll('[data-load-idx]').forEach(b => {
+      b.addEventListener('click', () => {
+        const item = getHistory()[Number(b.getAttribute('data-load-idx'))];
+        if (!item) return;
+        inpExpr.value = item.expr;
+        inpDc.value = item.dc || '';
+        selVars.value = item.varSel || 'auto';
+        runFromInputs();
+        showToast(t('toastLoaded'));
+      });
+    });
+
+    el.querySelectorAll('[data-del-idx]').forEach(b => {
+      b.addEventListener('click', () => {
+        const arr = getHistory();
+        arr.splice(Number(b.getAttribute('data-del-idx')), 1);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+        renderHistory();
+        showToast(t('toastDeleted'));
+      });
+    });
+  }
+
+  document.getElementById('btnSaveCalc').addEventListener('click', () => {
+    if (!lastSolveResult) return;
+    const arr = getHistory();
+    arr.unshift({
+      expr: inpExpr.value,
+      dc: inpDc.value,
+      varSel: selVars.value,
+      sop: lastSolveResult.sopSol.expression,
+      pos: lastSolveResult.posSol.expression,
+      timestamp: new Date().toLocaleString()
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 25)));
+    renderHistory();
+    showToast(t('toastSaved'));
+  });
+
+  document.getElementById('btnExportJson').addEventListener('click', () => {
+    const arr = getHistory();
+    if (!arr.length) return;
+    const blob = new Blob([JSON.stringify(arr, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'kmap-boolean-history.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(t('toastExported'));
+  });
+
+  document.getElementById('btnClearHistory').addEventListener('click', () => {
+    if (confirm(t('confirmClear'))) {
+      localStorage.removeItem(STORAGE_KEY);
+      renderHistory();
+      showToast(t('toastCleared'));
+    }
+  });
+
+  // Init
+  applyLanguage(curLang);
+  runFromInputs();
+})();
+</script>
+
+<script src="/pwa.js" defer></script>
+<script src="mta-chrome.js" defer></script>
+<!-- Vercel Speed Insights -->
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>
