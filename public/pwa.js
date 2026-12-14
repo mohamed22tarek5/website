@@ -107,6 +107,7 @@
           visibility: visible;
         }
 
+        body:has(#pwa-floating-install-btn.visible) { padding-bottom: 84px; }
         .pwa-floating-btn:hover {
           transform: translateY(-2px);
           box-shadow: 0 8px 28px rgba(37, 99, 235, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.2);
@@ -487,6 +488,22 @@
     }
 
     showInstallUI() {
+      // Reveal only after scrolling a bit so the floating button never
+      // covers hero/content on load (audit #19).
+      if (window.scrollY <= 350 && !this._installRevealed) {
+        if (!this._installScrollBound) {
+          this._installScrollBound = true;
+          const onScroll = () => {
+            if (window.scrollY > 350) {
+              window.removeEventListener('scroll', onScroll);
+              this.showInstallUI();
+            }
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+        }
+        return;
+      }
+      this._installRevealed = true;
       // 1. Reveal page-level install buttons if present
       const inPageBtns = document.querySelectorAll('#pwaInstallBtn, [data-pwa-install]');
       inPageBtns.forEach((btn) => {
@@ -496,7 +513,7 @@
 
       // 2. Reveal or create floating button
       let floatBtn = document.getElementById('pwa-floating-install-btn');
-      if (!floatBtn && !this.isStandaloneMode) {
+      if (!floatBtn && !this.isStandaloneMode && inPageBtns.length === 0) {
         floatBtn = document.createElement('button');
         floatBtn.id = 'pwa-floating-install-btn';
         floatBtn.className = 'pwa-floating-btn';

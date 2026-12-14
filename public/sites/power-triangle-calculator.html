@@ -40,8 +40,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="mta-chrome.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -1791,16 +1791,16 @@
     <section class="main-content" aria-label="Calculator">
       <div class="container">
         <div class="mode-selector" role="radiogroup" aria-label="Input mode selection">
-          <button class="mode-btn active" role="radio" aria-checked="true" onclick="setInputMode('pq')">
+          <button class="mode-btn active" role="radio" aria-checked="true" onclick="setInputMode('pq', event)">
             <i class="fas fa-wave-square"></i> P & Q
           </button>
-          <button class="mode-btn" role="radio" aria-checked="false" onclick="setInputMode('ps')">
+          <button class="mode-btn" role="radio" aria-checked="false" onclick="setInputMode('ps', event)">
             <i class="fas fa-bolt"></i> P & S
           </button>
-          <button class="mode-btn" role="radio" aria-checked="false" onclick="setInputMode('qs')">
+          <button class="mode-btn" role="radio" aria-checked="false" onclick="setInputMode('qs', event)">
             <i class="fas fa-rotate"></i> Q & S
           </button>
-          <button class="mode-btn" role="radio" aria-checked="false" onclick="setInputMode('pf')">
+          <button class="mode-btn" role="radio" aria-checked="false" onclick="setInputMode('pf', event)">
             <i class="fas fa-gauge-high"></i> P & PF
           </button>
         </div>
@@ -1975,14 +1975,17 @@
         setTimeout(() => toast.classList.remove('show'), 3000);
       }
 
-      function setInputMode(mode) {
+      function setInputMode(mode, ev) {
         currentInputMode = mode;
         document.querySelectorAll('.mode-btn').forEach(btn => {
           btn.classList.remove('active');
           btn.setAttribute('aria-checked', 'false');
         });
-        event.currentTarget.classList.add('active');
-        event.currentTarget.setAttribute('aria-checked', 'true');
+        const btn = (ev && ev.currentTarget) || document.querySelector('.mode-btn[onclick*="' + mode + '"]');
+        if (btn) {
+          btn.classList.add('active');
+          btn.setAttribute('aria-checked', 'true');
+        }
         updateInputFields();
       }
 
@@ -2205,6 +2208,9 @@
       updateInputFields();
       calculatePowerTriangle();
       document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      window.calculatePowerTriangle = calculatePowerTriangle;
+      window.setInputMode = setInputMode;
     })();
   </script>
 <script src="/pwa.js" defer></script>

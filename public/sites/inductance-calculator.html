@@ -40,8 +40,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="mta-chrome.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -2515,6 +2515,7 @@
 
         function buildLegend(containerId, clickFn) {
           const c = document.getElementById(containerId);
+          if (!c) return;
           c.innerHTML = '';
           colors.forEach((col, idx) => {
             const item = document.createElement('div');
@@ -2808,12 +2809,14 @@
           return 'Calculation';
         }
 
-        loadHistory();
-        updateColorCodeResult();
-        updateColorCodeResult5();
-        calculateInductance('series');
-        calculateInductance('parallel');
-        calculateInductorDesign();
+        try {
+          loadHistory();
+          updateColorCodeResult();
+          updateColorCodeResult5();
+          calculateInductance('series');
+          calculateInductance('parallel');
+          calculateInductorDesign();
+        } catch (e) { console.warn('Inductance init:', e); }
 
         return {
           addInductor,
@@ -2826,6 +2829,12 @@
       })();
 
       window.calcCalc = calcCalc;
+      window.calculateInductance = calcCalc.calculateInductance;
+      window.addInductor = calcCalc.addInductor;
+      window.removeInductor = calcCalc.removeInductor;
+      window.saveCalculation = calcCalc.saveCalculation;
+      window.convertUnits = calcCalc.convertUnits;
+      window.calculateInductorDesign = calcCalc.calculateInductorDesign;
     })();
   </script>
 <script src="/pwa.js" defer></script>

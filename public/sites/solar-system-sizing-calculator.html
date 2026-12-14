@@ -40,8 +40,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="mta-chrome.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -2239,7 +2239,7 @@
 <main class="wrap" id="main">
   <!-- Print Header -->
   <div class="print-header">
-    <h1>Mohamed Tarek Abdelhady — Solar PV Engineering Sizing Report</h1>
+    <h2>Mohamed Tarek Abdelhady — Solar PV Engineering Sizing Report</h2>
     <p><strong>Tool:</strong> Solar Photovoltaic System Sizing (Panels, Batteries &amp; Inverter)</p>
     <p><strong>Date Generated:</strong> <span id="printDate"></span></p>
   </div>
@@ -2888,10 +2888,10 @@
     outControllerCurrent.textContent = `≥ ${controllerA} A`;
     outControllerCalc.textContent = `Installed: ${installedWp} Wp / ${battVolt} V × 1.25`;
 
-    const coverageRatio = Math.round((installedWp / requiredWp) * 100);
-    outCoverageRatio.textContent = `${coverageRatio}% (${installedWp} Wp installed / ${Math.round(requiredWp)} Wp required)`;
+    const coverageRatio = requiredWp > 0 ? Math.round((installedWp / requiredWp) * 100) : 0;
+    outCoverageRatio.textContent = requiredWp > 0 ? `${coverageRatio}% (${installedWp} Wp installed / ${Math.round(requiredWp)} Wp required)` : '— (add appliances with values above 0)';
 
-    const rechargeHours = (batteryKwh * 1000 / (installedWp * sysEff)).toFixed(1);
+    const rechargeHours = (installedWp > 0 && sysEff > 0) ? (batteryKwh * 1000 / (installedWp * sysEff)).toFixed(1) : '—';
     outRechargeTime.textContent = `~${rechargeHours} Peak Sun Hours`;
 
     // Cache state for saving

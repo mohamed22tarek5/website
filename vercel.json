@@ -888,17 +888,6 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "website-mohamed.vercel.app"
-        }
-      ],
-      "destination": "https://mohamed-tarek-abdelhady.vercel.app/:path*",
-      "permanent": true
-    },
-    {
       "source": "/Mohamed%20-%20CV.html",
       "destination": "/cv.html",
       "permanent": true

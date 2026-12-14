@@ -797,6 +797,8 @@ section {
   transform: translateY(0);
 }
 
+body:has(.pwa-install-btn.show) { padding-bottom: 84px; }
+
 .pwa-install-btn:hover {
   background: var(--color-accent-hover);
   transform: translateY(-2px);
@@ -815,11 +817,14 @@ section {
   font-weight: 500;
   z-index: 10000;
   opacity: 0;
-  transition: all var(--transition-base);
+  visibility: hidden;
+  transition: all var(--transition-base), visibility 0s linear 0.25s;
 }
 
 .offline-indicator.show {
   opacity: 1;
+  visibility: visible;
+  transition: all var(--transition-base);
   transform: translateX(-50%) translateY(0);
 }
 
