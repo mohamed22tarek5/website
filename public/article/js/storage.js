@@ -19,21 +19,25 @@ function slugify(s){
 }
 function uid(p){ return (p||'id')+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
 
-var CURRENT_DB_VERSION = '3.0.0_empty_all';
+var CURRENT_DB_VERSION = '3.1.0_seeded';
+
+function demoCopy(v){
+  try{ return JSON.parse(JSON.stringify(v || [])); }catch(e){ return []; }
+}
 
 function seed(){
   var storedVersion = localStorage.getItem('mta_lab_v');
   if (storedVersion !== CURRENT_DB_VERSION) {
-    // Purge all previous default/demo content and categories across all devices
-    write(K.resources, []);
-    write(K.categories, []);
-    write(K.analytics, {views:{}, copies:{}, downloads:{}, visits:0});
-    write(K.saved, {resources:[], prompts:[]});
+    // (Re)seed the built-in demo content once per DB version so a fresh
+    // install always shows articles/tools/prompts/resources. User-saved
+    // items and analytics are preserved (only created when missing below).
+    write(K.resources, demoCopy(window.DEMO_RESOURCES));
+    write(K.categories, demoCopy(window.DEMO_CATEGORIES));
     localStorage.setItem('mta_lab_v', CURRENT_DB_VERSION);
   }
 
-  if(!localStorage.getItem(K.resources)) write(K.resources, []);
-  if(!localStorage.getItem(K.categories)) write(K.categories, []);
+  if(!localStorage.getItem(K.resources)) write(K.resources, demoCopy(window.DEMO_RESOURCES));
+  if(!localStorage.getItem(K.categories)) write(K.categories, demoCopy(window.DEMO_CATEGORIES));
   if(!localStorage.getItem(K.settings)) write(K.settings, window.DEMO_SETTINGS || {});
   if(!localStorage.getItem(K.analytics)) write(K.analytics, {views:{}, copies:{}, downloads:{}, visits:0});
   if(!localStorage.getItem(K.saved)) write(K.saved, {resources:[], prompts:[]});

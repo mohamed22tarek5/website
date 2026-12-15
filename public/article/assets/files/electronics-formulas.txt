@@ -1,0 +1,30 @@
+Electronics Quick Formulas — M.T.A. Lab
+==========================================
+
+Ohm's Law
+- V = I x R
+- P = V x I = I^2 x R = V^2 / R
+
+Series / Parallel Resistors
+- Series:    Rtotal = R1 + R2 + ...
+- Parallel:  1/Rtotal = 1/R1 + 1/R2 + ...
+
+RC Filter
+- Cutoff frequency: fc = 1 / (2 x pi x R x C)
+- Time constant:    tau = R x C
+- Example: R = 1k ohm, C = 1uF -> fc = 159.15 Hz, tau = 1 ms
+
+LC Resonance
+- Resonant frequency: fr = 1 / (2 x pi x sqrt(L x C))
+- Angular frequency:  omega = 2 x pi x fr = 1 / sqrt(L x C)
+- Period: T = 1 / fr
+- Example: L = 1mH, C = 0.1uF -> fr = 15.92 kHz
+
+LED Resistor
+- R = (Vsupply - Vled) / Iled
+- Always use the LED maximum current if unsure, and use a standard value >= calculated.
+
+Transformer Turns (approx.)
+- N = V / (4.44 x f x Bmax x A)   (V in volts, A in m^2 or consistent units)
+- Turns ratio = Vin / Vout
+- Wire current capability: choose a gauge rated for at least 1.2x the current.

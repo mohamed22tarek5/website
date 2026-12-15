@@ -215,21 +215,9 @@
   <script>
     (function(){
       try {
-        var V = '3.0.0_empty_all';
-        if (localStorage.getItem('mta_lab_v') !== V) {
-          localStorage.setItem('resources', '[]');
-          localStorage.setItem('categories', '[]');
-          localStorage.setItem('analytics', '{"views":{},"copies":{},"downloads":{},"visits":0}');
-          localStorage.setItem('saved', '{"resources":[],"prompts":[]}');
-          localStorage.setItem('mta_lab_v', V);
-          if ('caches' in window) {
-            caches.keys().then(function(keys){
-              keys.forEach(function(k){
-                if (k.indexOf('v2.0.0') >= 0) caches.delete(k).catch(function(){});
-              });
-            }).catch(function(){});
-          }
-        }
+        // NOTE: localStorage seeding (resources/categories from
+        // demo-data.js) lives in Storage.seed() (storage.js) — do not
+        // wipe keys here, this script runs before demo-data.js loads.
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.getRegistrations().then(function(regs){
             regs.forEach(function(r){ r.update().catch(function(){}); });
@@ -238,8 +226,8 @@
       } catch(e) {}
     })();
   </script>
-  <script src="/article/data/demo-data.js?v=3.0.0"></script>
-  <script src="/article/js/storage.js?v=3.0.0"></script>
+  <script src="/article/data/demo-data.js?v=3.1.0"></script>
+  <script src="/article/js/storage.js?v=3.1.0"></script>
   <script src="/article/js/i18n.js?v=3.0.0"></script>
   <script src="/article/js/analytics.js?v=3.0.0"></script>
   <script src="/article/js/ui.js?v=3.0.0"></script>
