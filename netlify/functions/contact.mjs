@@ -40,7 +40,12 @@ export default async function handler(req) {
 
   let data;
   try {
-    data = await req.json();
+    const ct = req.headers.get('content-type') || '';
+    if (ct.includes('application/x-www-form-urlencoded')) {
+      data = Object.fromEntries(new URLSearchParams(await req.text()));
+    } else {
+      data = await req.json();
+    }
   } catch {
     return json({ ok: false, error: 'invalid-json' }, 400);
   }

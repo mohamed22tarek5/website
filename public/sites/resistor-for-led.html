@@ -2212,6 +2212,7 @@
       function updateLEDValues() {
         const ledType = document.getElementById('ledConfig').value;
         const ledData = ledTypes[ledType];
+        if (!ledData) return; // unknown LED type in select — keep last valid values
         document.getElementById('ledVoltage').value = ledData.voltage;
         drawCircuit();
       }
@@ -2219,6 +2220,7 @@
       function updateMultiLEDValues() {
         const ledType = document.getElementById('multiLedConfig').value;
         const ledData = ledTypes[ledType];
+        if (!ledData) return; // unknown LED type in select — keep last valid values
         document.getElementById('multiLedVoltage').value = ledData.voltage;
         drawMultiCircuit();
       }

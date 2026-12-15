@@ -44,9 +44,18 @@ function rateLimited(ip) {
   return arr.length > RATE_LIMIT;
 }
 
+function parseBody(raw, contentType) {
+  if (!raw) return {};
+  if ((contentType || '').includes('application/x-www-form-urlencoded')) {
+    return Object.fromEntries(new URLSearchParams(raw));
+  }
+  return JSON.parse(raw);
+}
+
 async function readBody(req) {
+  const contentType = (req.headers && req.headers['content-type']) || '';
   if (req.body !== undefined && req.body !== null) {
-    return typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+    return typeof req.body === 'string' ? parseBody(req.body, contentType) : req.body;
   }
   const chunks = [];
   let size = 0;
@@ -56,7 +65,7 @@ async function readBody(req) {
     chunks.push(chunk);
   }
   const raw = Buffer.concat(chunks).toString('utf-8');
-  return raw ? JSON.parse(raw) : {};
+  return parseBody(raw, contentType);
 }
 
 export default async function handler(req, res) {

@@ -2236,6 +2236,7 @@
           power: ['Voltage', 'Volts (V)', 'Current', 'Amperes (A)']
         };
         const cfg = configs[calcType];
+        if (!cfg || !cfg[0]) { showError('Please select a valid calculation type first.'); return; }
         document.getElementById('param1-label').textContent = cfg[0];
         document.getElementById('param1-unit').textContent = cfg[1];
         document.getElementById('param2-label').textContent = cfg[2];

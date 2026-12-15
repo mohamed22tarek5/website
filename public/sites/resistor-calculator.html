@@ -2011,7 +2011,7 @@
                 </div>
 
                 <div class="result-display" id="colorResult" aria-live="polite">
-                  Resistance: 0&#937; &plusmn;0%
+                  Resistance: —
                 </div>
                 <div id="tempCoeff" style="margin-top: var(--space-sm); font-size: 0.8125rem; color: var(--color-text-tertiary); font-style: italic;"></div>
 
@@ -2050,7 +2050,7 @@
                 <h3><i class="fas fa-calculator"></i> SMD Result</h3>
 
                 <div class="result-display" id="smdResult" aria-live="polite">
-                  Resistance: 0&#937;
+                  Resistance: —
                 </div>
 
                 <div class="info-box" style="margin-top: var(--space-xl);">
@@ -2581,6 +2581,19 @@
       function init() {
         loadHistory();
         updateBands();
+        // Preload a real example (brown/black/red/gold = 1kΩ, SMD 103 = 10kΩ)
+        // so the first paint shows true values instead of 0.00Ω (audit #13).
+        const bc = document.getElementById('bandCount').value;
+        const example = { '4': ['brown','black','red','gold'], '5': ['brown','black','black','red','gold'], '6': ['brown','black','black','red','gold','brown'] }[bc];
+        if (example) {
+          example.forEach((color, i) => {
+            const sel = document.getElementById('band' + i);
+            if (sel && Array.from(sel.options).some(o => o.value === color)) sel.value = color;
+          });
+          calculateResistance();
+        }
+        const smd = document.getElementById('smdCode');
+        if (smd && !smd.value) { smd.value = '103'; calculateSMD(); }
         calculateVoltageDivider();
       }
 
@@ -2716,7 +2729,7 @@
 
       function calculateSMD() {
         const code = document.getElementById('smdCode').value.toUpperCase();
-        if (code.length < 2) return;
+        if (code.length < 2) { document.getElementById('smdResult').textContent = 'Resistance: —'; return; }
 
         let resistance = 0;
 

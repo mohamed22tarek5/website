@@ -142,7 +142,7 @@
       "displayName": "M.T.A. Lab — Technical Articles, AI Tools & Prompts Hub",
       "description": "Personal technical knowledge hub by Eng. Mohamed Tarek Abdelhady covering engineering articles, AI tools, copy-ready prompts, PCB design, Arduino, embedded systems, and practical workflows in Arabic and English.",
       "type": "text/html",
-      "url": "https://mohamed-tarek-abdelhady.vercel.app/article/",
+      "url": "https://mohamed-tarek-abdelhady.vercel.app/article",
       "representativeQueries": [
         "M.T.A. Lab Mohamed Tarek Abdelhady",
         "MTA Lab AI tools prompts engineering articles",

@@ -1884,6 +1884,20 @@
     .txt-injected li{color:var(--mut);font-size:0.9rem;margin-bottom:0.4rem}
     .txt-injected strong{color:var(--txt)}
   </style>
+
+<style>
+/* Mobile overflow hardening (audit round 2) */
+@media (max-width: 640px) {
+  svg { max-width: 100%; }
+  [class*="grid"] > *, [class*="result"] > * { min-width: 0; }
+  .container > *, main > * { min-width: 0; }
+  table { max-width: 100%; }
+  .table-wrap, .table-scroll, .app-table-wrap, .table-container { overflow-x: auto; max-width: 100%; }
+  pre, .formula-code { overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+  input, select, textarea { max-width: 100%; }
+  .calc-box { max-width: 100%; box-sizing: border-box; padding: 1rem; }
+}
+</style>
 </head>
 <body>
 

@@ -422,10 +422,14 @@
         }
       });
 
-      // Reload on controllerchange when updated
+      // Reload on controllerchange only when an older SW was already
+      // controlling the page. On first visit the freshly activated SW
+      // claims the page and fires controllerchange too — reloading then
+      // is a pointless flash; the update banner covers real updates.
+      const hadController = !!navigator.serviceWorker.controller;
       let refreshing = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!refreshing) {
+        if (hadController && !refreshing) {
           refreshing = true;
           window.location.reload();
         }
