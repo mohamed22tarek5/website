@@ -2816,10 +2816,13 @@
       };
 
       window.updateConverterUnits = function() {
-        const category = document.getElementById('convCategory').value;
-        const units = converterUnits[category];
+        const categoryEl = document.getElementById('convCategory');
         const fromSelect = document.getElementById('convFrom');
         const toSelect = document.getElementById('convTo');
+        if (!categoryEl || !fromSelect || !toSelect) return;
+
+        const category = String(categoryEl.value || '').trim().toLowerCase();
+        const units = converterUnits[category] || converterUnits.voltage;
 
         fromSelect.innerHTML = '';
         toSelect.innerHTML = '';
@@ -2831,11 +2834,16 @@
       };
 
       window.convertUnits = function() {
-        const value = parseFloat(document.getElementById('convValue').value);
-        const from = parseFloat(document.getElementById('convFrom').value);
-        const to = parseFloat(document.getElementById('convTo').value);
+        const convValueEl = document.getElementById('convValue');
+        const convFromEl = document.getElementById('convFrom');
+        const convToEl = document.getElementById('convTo');
+        if (!convValueEl || !convFromEl || !convToEl) return;
 
-        if (isNaN(value)) {
+        const value = parseFloat(convValueEl.value);
+        const from = parseFloat(convFromEl.value);
+        const to = parseFloat(convToEl.value);
+
+        if (isNaN(value) || isNaN(from) || isNaN(to) || to === 0) {
           showToast('Please enter a valid number', 'error');
           return;
         }
@@ -2843,8 +2851,8 @@
         const baseValue = value * from;
         const result = baseValue / to;
 
-        const fromText = document.getElementById('convFrom').options[document.getElementById('convFrom').selectedIndex].text;
-        const toText = document.getElementById('convTo').options[document.getElementById('convTo').selectedIndex].text;
+        const fromText = convFromEl.options[convFromEl.selectedIndex]?.text || '';
+        const toText = convToEl.options[convToEl.selectedIndex]?.text || '';
 
         document.getElementById('convInputDisplay').textContent = value.toFixed(6).replace(/\.?0+$/, '');
         document.getElementById('convFromUnit').textContent = fromText;

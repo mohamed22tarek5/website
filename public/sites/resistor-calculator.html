@@ -1584,12 +1584,13 @@
     }
 
     .calc-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: var(--space-xl); margin-bottom: var(--space-xl);
     }
-    @media (max-width: 992px) { .calc-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 992px) { .calc-grid { grid-template-columns: minmax(0, 1fr); } }
 
     .calc-box {
+      min-width: 0;
       padding: var(--space-xl); background: var(--color-bg-secondary);
       border: 1px solid var(--color-border); border-radius: var(--radius-lg);
       transition: all var(--transition-base);
@@ -1711,7 +1712,7 @@
       border-radius: var(--radius-lg);
     }
     .resistor-display {
-      width: 350px; height: 80px; margin: var(--space-md) auto;
+      width: min(350px, 100%); max-width: 100%; height: 80px; margin: var(--space-md) auto;
       position: relative; background: #8b5a2b;
       border-radius: 40px; box-shadow: var(--shadow-md);
       transition: background var(--transition-fast);
@@ -1723,7 +1724,7 @@
       transition: background-color var(--transition-fast);
     }
     .band-labels {
-      display: flex; gap: 30px; margin-top: var(--space-sm);
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: var(--space-sm);
     }
     .band-label {
       font-size: 0.75rem; color: var(--color-text-tertiary);
@@ -1889,13 +1890,13 @@
     }
 
     @media (max-width: 768px) {
-      .calc-grid { grid-template-columns: 1fr; }
+      .calc-grid { grid-template-columns: minmax(0, 1fr); }
       .tabs { flex-direction: column; }
       .tab { border-bottom: 1px solid var(--color-border); border-right: none; border-bottom-width: 1px; }
       .tab.active { border-bottom-color: var(--color-accent); }
       .results-grid { grid-template-columns: 1fr 1fr; }
       .btn-group { grid-template-columns: 1fr; }
-      .resistor-display { width: 280px; height: 60px; }
+      .resistor-display { width: min(280px, 100%); height: 60px; }
       .band { height: 60px; }
       .comparison-table { font-size: 0.8125rem; }
       .comparison-table th, .comparison-table td { padding: var(--space-sm) var(--space-md); }
@@ -1904,6 +1905,9 @@
     }
     @media (max-width: 480px) {
       .results-grid { grid-template-columns: 1fr; }
+      .calc-box { padding: var(--space-md); }
+      .resistor-display-container, .info-box, .explanation, .circuit-diagram { padding: var(--space-md); }
+      .comparison-table td { overflow-wrap: anywhere; }
     }
   
 
@@ -1914,7 +1918,7 @@
     input[type="number"]{width:100%;padding:0.7rem 0.9rem;background:var(--bg2);border:1px solid var(--br);border-radius:var(--r-sm);color:var(--txt);font-size:0.95rem;font-family:var(--mono);transition:border-color 150ms ease,box-shadow 150ms ease}
     input[type="number"]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-subtle)}
     select option{background:var(--card);color:var(--txt)}
-    .fields-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;align-items:start}
+    .fields-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:1rem;align-items:start}
     html[lang="en"] .i18n-ar{display:none!important}
     html[lang="ar"] .i18n-en{display:none!important}
     .txt-injected{line-height:1.8}
@@ -2679,7 +2683,7 @@
         const resistorDisplay = document.getElementById('resistorDisplay');
         resistorDisplay.innerHTML = '';
 
-        const displayWidth = window.innerWidth <= 768 ? 280 : 350;
+        const displayWidth = resistorDisplay.clientWidth || (window.innerWidth <= 768 ? 280 : 350);
         const bandWidth = window.innerWidth <= 768 ? 16 : 20;
         const startX = displayWidth * 0.14;
 

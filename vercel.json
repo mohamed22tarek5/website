@@ -888,6 +888,11 @@
   ],
   "redirects": [
     {
+      "source": "/article/",
+      "destination": "/article",
+      "permanent": true
+    },
+    {
       "source": "/Mohamed%20-%20CV.html",
       "destination": "/cv.html",
       "permanent": true

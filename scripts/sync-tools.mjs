@@ -1114,7 +1114,7 @@ const toolsPageHtml = `<!DOCTYPE html>
         <a href="/about.html" class="nav-link">About</a>
         <a href="/services.html" class="nav-link">Services</a>
         <a href="/projects.html" class="nav-link">Projects</a>
-        <a href="/article/" class="nav-link">M.T.A. Lab</a>
+        <a href="/article" class="nav-link">M.T.A. Lab</a>
         <a href="/tools.html" class="nav-link active" aria-current="page">Tools &amp; Calculators</a>
         <a href="/certificates.html" class="nav-link">Certificates</a>
         <a href="/cv.html" class="nav-cta">CV</a>

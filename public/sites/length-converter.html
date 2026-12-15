@@ -2051,8 +2051,9 @@
     const Formatter = {
         formatDecimal: function(num) {
             if (num === 0) return '0';
+            if (!isFinite(num)) return '--';
             const absNum = Math.abs(num);
-            if (absNum >= 1000 || absNum < 0.001) {
+            if (absNum >= 1e15 || absNum < 1e-6) {
                 return num.toExponential(6).replace(/(\.\d*?[1-9])0+e/, '$1e').replace(/\.?0+e/, 'e');
             }
             return num.toFixed(10).replace(/\.?0+$/, '');

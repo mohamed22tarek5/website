@@ -2474,8 +2474,9 @@
           ctx.lineWidth = 2;
           ctx.stroke();
 
-          const ledType = document.getElementById('multiLedConfig').value;
-          const ledColor = ledTypes[ledType].color;
+          const ledTypeEl = document.getElementById('multiLedConfig');
+          const ledType = ledTypeEl ? String(ledTypeEl.value || '').trim().toLowerCase() : '';
+          const ledColor = (ledTypes[ledType] && ledTypes[ledType].color) || ledTypes.custom.color;
 
           ctx.beginPath();
           ctx.moveTo(x, 50);
@@ -2552,8 +2553,9 @@
           ctx.lineWidth = 2;
           ctx.stroke();
 
-          const ledType = document.getElementById('multiLedConfig').value;
-          const ledColor = ledTypes[ledType].color;
+          const ledTypeEl = document.getElementById('multiLedConfig');
+          const ledType = ledTypeEl ? String(ledTypeEl.value || '').trim().toLowerCase() : '';
+          const ledColor = (ledTypes[ledType] && ledTypes[ledType].color) || ledTypes.custom.color;
 
           ctx.beginPath();
           ctx.moveTo(200, y);

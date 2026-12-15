@@ -2474,10 +2474,20 @@
         const efficiency = parseFloat(document.getElementById('efficiency').value) / 100;
         const dod = parseFloat(document.getElementById('dod').value) / 100;
 
-        if (isNaN(loadWatts) || loadWatts <= 0 || isNaN(batteryAh) || batteryAh <= 0) {
+        if (isNaN(loadWatts) || loadWatts <= 0 || isNaN(batteryAh) || batteryAh <= 0 ||
+            isNaN(batteryVoltage) || batteryVoltage <= 0 || isNaN(efficiency) || efficiency <= 0 ||
+            isNaN(dod) || dod <= 0) {
           document.querySelectorAll('#loadWatts, #batteryAh').forEach(f => {
             f.classList.toggle('error', isNaN(parseFloat(f.value)) || parseFloat(f.value) <= 0);
           });
+          ['runtimeResult', 'energyResult', 'usableEnergy', 'currentResult', 'dischargeRate', 'energyPerDay'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = '--';
+          });
+          const batteryPercentageEl = document.getElementById('batteryPercentage');
+          if (batteryPercentageEl) batteryPercentageEl.textContent = '--';
+          const batteryLevelEl = document.getElementById('batteryLevel');
+          if (batteryLevelEl) batteryLevelEl.style.width = '0%';
           showToast('Please check your input values!', 'error');
           return;
         }
@@ -2516,7 +2526,14 @@
         const load = parseFloat(document.getElementById('requiredLoadWatts').value);
         const voltage = parseFloat(document.getElementById('requiredVoltage').value);
         const dod = parseFloat(document.getElementById('requiredDod').value) / 100;
-        if (isNaN(rt) || rt <= 0 || isNaN(load) || load <= 0) { showToast('Please enter valid values!', 'error'); return; }
+        if (isNaN(rt) || rt <= 0 || isNaN(load) || load <= 0 || isNaN(voltage) || voltage <= 0 || isNaN(dod) || dod <= 0) {
+          ['requiredCapacity', 'requiredEnergy', 'recommendedBattery', 'batteryCount'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = '--';
+          });
+          showToast('Please enter valid values!', 'error');
+          return;
+        }
         const reqEnergy = load * rt;
         const reqCap = reqEnergy / (voltage * dod * 0.85);
         const recBattery = Math.ceil(reqCap / 10) * 10;
@@ -2533,7 +2550,14 @@
         const sun = parseFloat(document.getElementById('sunHours').value);
         const eff = parseFloat(document.getElementById('panelEfficiency').value) / 100;
         const auto = parseFloat(document.getElementById('autonomyDays').value);
-        if (isNaN(daily) || daily <= 0) { showToast('Please enter valid daily consumption!', 'error'); return; }
+        if (isNaN(daily) || daily <= 0 || isNaN(sun) || sun <= 0 || isNaN(eff) || eff <= 0 || isNaN(auto) || auto <= 0) {
+          ['solarPower', 'solarBattery', 'panelCount', 'dailyGeneration'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = '--';
+          });
+          showToast('Please enter valid daily consumption!', 'error');
+          return;
+        }
         const solar = daily / (sun * eff);
         const bat = (daily * auto) / (12 * 0.5 * 0.85);
         const panels = Math.ceil(solar / 300);

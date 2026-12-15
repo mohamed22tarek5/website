@@ -20,25 +20,25 @@ for (const file of files) {
 
   // 1. Navigation Link in <nav ... id="navMenu">...</nav>
   const navMatch = content.match(/<nav[^>]*id="navMenu"[^>]*>([\s\S]*?)<\/nav>/i);
-  if (navMatch && !navMatch[1].includes('href="/article/"')) {
+  if (navMatch && !navMatch[1].includes('href="/article"')) {
     let navHtml = navMatch[1];
     if (file === 'public/index.html') {
       navHtml = navHtml.replace(
         /(<a href="#projects" class="nav-link">Projects<\/a>)/i,
-        `$1\r\n        <a href="/article/" class="nav-link">M.T.A. Lab</a>`
+        `$1\r\n        <a href="/article" class="nav-link">M.T.A. Lab</a>`
       );
     } else {
       navHtml = navHtml.replace(
         /(<a href="(?:projects\.html|\/projects\.html)" class="nav-link[^"]*">Projects<\/a>)/i,
-        `$1\r\n        <a href="/article/" class="nav-link">M.T.A. Lab</a>`
+        `$1\r\n        <a href="/article" class="nav-link">M.T.A. Lab</a>`
       );
     }
     content = content.replace(navMatch[1], navHtml);
   } else if (file === 'public/404.html') {
-    if (!content.includes('href="/article/"')) {
+    if (!content.includes('href="/article"')) {
       content = content.replace(
         /(<a href="\/projects\.html">Projects<\/a>)/i,
-        `$1\r\n      <a href="/article/">M.T.A. Lab</a>`
+        `$1\r\n      <a href="/article">M.T.A. Lab</a>`
       );
     }
   }
@@ -48,7 +48,7 @@ for (const file of files) {
     content = content.replace(
       /(<a href="\/(?:cv|about|tools)\.html">[^<]+<\/a>\s*<\/div>)/i,
       (match) => {
-        return `  <a href="/article/">M.T.A. Lab &amp; Articles</a>\r\n          </div>`;
+        return `  <a href="/article">M.T.A. Lab &amp; Articles</a>\r\n          </div>`;
       }
     );
   }

@@ -205,13 +205,14 @@
        ============================================ */
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: 1rem;
     }
 
     .info-item {
       display: flex;
       align-items: center;
+      min-width: 0;
       gap: 0.75rem;
       padding: 0.875rem 1rem;
       background: var(--color-bg-tertiary);
@@ -235,6 +236,8 @@
     .info-item span {
       font-size: 0.9375rem;
       color: var(--color-text-secondary);
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .info-item strong {
@@ -446,13 +449,14 @@
        ============================================ */
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: 1rem;
     }
 
     .contact-item {
       display: flex;
       align-items: center;
+      min-width: 0;
       gap: 0.75rem;
       padding: 1rem 1.25rem;
       background: var(--color-bg-tertiary);
@@ -476,11 +480,15 @@
     .contact-item span {
       font-size: 0.9375rem;
       color: var(--color-text-secondary);
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .contact-item a {
       color: var(--color-accent);
       font-weight: 500;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .contact-item a:hover { color: var(--color-accent-light); }
@@ -569,7 +577,7 @@
         <a href="/tools.html" class="nav-link">Tools</a>
         <a href="certificates.html" class="nav-link">Certificates</a>
         <a href="cv.html" class="nav-link">CV</a>
-        <a href="/article/" class="nav-cta">M.T.A. Lab</a>
+        <a href="/article" class="nav-cta">M.T.A. Lab</a>
       </nav>
     </div>
   </header>
@@ -807,7 +815,7 @@
             <a href="/services.html">Services</a>
             <a href="/projects.html">Projects</a>
             <a href="/certificates.html">Certificates</a>
-              <a href="/article/">M.T.A. Lab &amp; Articles</a>
+              <a href="/article">M.T.A. Lab &amp; Articles</a>
           </div>
         </div>
         <div class="footer-col">

@@ -2357,13 +2357,15 @@
 
       function initializeUnitConverter() { updateUnitConverter(); }
       window.updateUnitConverter = function() {
-        const type=document.getElementById('converter-type').value;
-        const units=getUnits(type);
+        const typeEl=document.getElementById('converter-type');
         const from=document.getElementById('from-unit'), to=document.getElementById('to-unit');
+        if (!typeEl || !from || !to) return;
+        const units=getUnits(typeEl.value);
+        if (!units.length) return;
         from.innerHTML=''; to.innerHTML='';
         units.forEach(u => { from.innerHTML+=`<option value="${u.symbol}">${u.name} (${u.symbol})</option>`; to.innerHTML+=`<option value="${u.symbol}">${u.name} (${u.symbol})</option>`; });
         from.value=units[0].symbol; to.value=units[1]?units[1].symbol:units[0].symbol;
-        updateUnitTable(type,units); convertUnits();
+        updateUnitTable(typeEl.value,units); convertUnits();
       };
 
       function getUnits(type) {
@@ -2375,23 +2377,25 @@
           voltage: [{name:'Volt',symbol:'V',multiplier:1},{name:'Kilovolt',symbol:'kV',multiplier:1000},{name:'Millivolt',symbol:'mV',multiplier:0.001},{name:'Microvolt',symbol:'uV',multiplier:1e-6}],
           current: [{name:'Ampere',symbol:'A',multiplier:1},{name:'Milliampere',symbol:'mA',multiplier:0.001},{name:'Microampere',symbol:'uA',multiplier:1e-6},{name:'Kiloampere',symbol:'kA',multiplier:1000}]
         };
-        return map[type]||[];
+        return map[String(type || '').trim().toLowerCase()] || map.resistance;
       }
 
       function updateUnitTable(type, units) {
-        const t=document.getElementById('unit-table'); t.innerHTML='';
+        const t=document.getElementById('unit-table'); if (!t) return; t.innerHTML='';
         units.forEach(u => { t.innerHTML+=`<tr><td>${u.name}</td><td>${u.symbol}</td><td>1 ${u.symbol} = ${(1/u.multiplier).toExponential(3)} base units</td></tr>`; });
       }
 
       window.convertUnits = function() {
-        const val=parseFloat(document.getElementById('from-value').value);
-        const fu=document.getElementById('from-unit').value, tu=document.getElementById('to-unit').value;
-        const type=document.getElementById('converter-type').value;
-        if (isNaN(val)) { document.getElementById('to-value').value=''; return; }
+        const fromValueEl=document.getElementById('from-value'), fromEl=document.getElementById('from-unit'), toEl=document.getElementById('to-unit'), toValueEl=document.getElementById('to-value'), typeEl=document.getElementById('converter-type');
+        if (!fromValueEl || !fromEl || !toEl || !toValueEl || !typeEl) return;
+        const val=parseFloat(fromValueEl.value);
+        const fu=fromEl.value, tu=toEl.value;
+        const type=typeEl.value;
+        if (isNaN(val)) { toValueEl.value=''; return; }
         const units=getUnits(type);
         const fm=units.find(u=>u.symbol===fu)?.multiplier||1;
         const tm=units.find(u=>u.symbol===tu)?.multiplier||1;
-        document.getElementById('to-value').value=(val*fm/tm).toFixed(6);
+        toValueEl.value=(val*fm/tm).toFixed(6);
       };
 
       window.onload = function() { updateCalculation(); generateResistorInputs(); initializeUnitConverter(); };

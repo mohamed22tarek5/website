@@ -2365,6 +2365,13 @@
         return String(parseFloat(v.toPrecision(3)));
       }
 
+      function clearConverterResults() {
+        ['resultDuty', 'resultInductor', 'resultCapacitor', 'resultCurrent'].forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = '--';
+        });
+      }
+
       function calculateConverter(silent) {
         const converterType = document.getElementById('converterType').value;
         const Vin = parseFloat(document.getElementById('vin').value);
@@ -2373,18 +2380,21 @@
         const fsw_kHz = parseFloat(document.getElementById('frequency').value);
         const efficiency = parseFloat(document.getElementById('efficiency').value);
 
-        if (!Vin || !Vout || !Pout || !fsw_kHz ||
-            Vin <= 0 || Vout <= 0 || Pout <= 0 || fsw_kHz <= 0) {
+        if (!Vin || !Vout || !Pout || !fsw_kHz || !efficiency ||
+            Vin <= 0 || Vout <= 0 || Pout <= 0 || fsw_kHz <= 0 || efficiency <= 0) {
+          clearConverterResults();
           if (silent) return;
           showError('Please enter valid positive numbers for all fields');
           return;
         }
         if (converterType === 'buck' && Vout >= Vin) {
+          clearConverterResults();
           if (silent) return;
           showError('For Buck converter, Vout must be less than Vin');
           return;
         }
         if (converterType === 'boost' && Vout <= Vin) {
+          clearConverterResults();
           if (silent) return;
           showError('For Boost converter, Vout must be greater than Vin');
           return;
@@ -2814,6 +2824,17 @@
         const mosfetRds = parseFloat(document.getElementById('mosfetRds').value);
         const Pout = parseFloat(document.getElementById('power').value);
         const efficiency = parseFloat(document.getElementById('efficiency').value);
+        const voutValue = parseFloat(document.getElementById('vout').value);
+
+        if (isNaN(ambientTemp) || isNaN(maxTemp) || isNaN(mosfetRds) || mosfetRds <= 0 ||
+            isNaN(Pout) || Pout <= 0 || isNaN(efficiency) || efficiency <= 0 ||
+            isNaN(voutValue) || voutValue <= 0) {
+          document.getElementById('powerLoss').textContent = '--';
+          document.getElementById('heatDissipation').textContent = '--';
+          document.getElementById('heatsink').textContent = '--';
+          showToast('Please enter valid values for thermal analysis', 'error');
+          return;
+        }
 
         const Pin = Pout / efficiency;
         const totalLoss = Pin - Pout;

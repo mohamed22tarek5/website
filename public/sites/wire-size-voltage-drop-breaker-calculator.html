@@ -2904,7 +2904,7 @@
   let powerUpdating = false;
   inpPower.addEventListener('input', () => {
     powerUpdating = true;
-    const p = parseFloat(inpPower.value) * parseFloat(selPowerUnit.value);
+    const p = parseFloat(inpPower.value) * (parseFloat(selPowerUnit?.value) || 1);
     const v = parseFloat(inpVolt.value);
     let pf = parseFloat(inpPf.value) || 0.9;
     if (currentSystem === 'dc') pf = 1.0;
@@ -3130,7 +3130,7 @@
       system: currentSystem.toUpperCase(),
       voltage: v,
       current: iLoad,
-      power: inpPower.value ? inpPower.value + ' ' + selPowerUnit.options[selPowerUnit.selectedIndex].text : '–',
+      power: inpPower.value ? inpPower.value + ' ' + (selPowerUnit?.options[selPowerUnit.selectedIndex]?.text || selPowerUnit?.value || 'W') : '–',
       length: l,
       maxDrop: maxDropPct,
       selectedWire: recommendedCable.name,

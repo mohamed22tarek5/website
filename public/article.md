@@ -2,7 +2,7 @@
 
 **M.T.A. Lab** (مختبر M.T.A.) is the personal technical publishing platform and knowledge hub built by **Eng. Mohamed Tarek Abdelhady** (Communication & Electronics Engineer, PCB Designer, Embedded Systems & IoT Developer, and Web Developer).
 
-- **Live URL**: https://mohamed-tarek-abdelhady.vercel.app/article/
+- **Live URL**: https://mohamed-tarek-abdelhady.vercel.app/article
 - **Portfolio**: https://mohamed-tarek-abdelhady.vercel.app/
 - **Languages**: Arabic (`ar`) and English (`en`)
 
